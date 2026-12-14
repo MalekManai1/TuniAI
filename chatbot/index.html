@@ -1,0 +1,2013 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tunisie, pas à pas — Assistant d'itinéraires</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600&family=DM+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<style>
+  /* Identité Sidi Bou Saïd : chaux blanche, bleu cobalt, touche d'ocre.
+     Grille de 4 px ; trois rôles de texte ; un accent (cobalt) ; filets à ~12 % de l'encre. */
+  :root {
+    --accent: #1B4F9C; --accent-fonce: #163F7D; --ocre: #E3A72F;
+    --encre: #10233F; --texte-2: #33435A; --discret: #47566B;
+    --chaux: #F2F6FB; --blanc: #FFFFFF;
+    --ligne: rgba(16, 35, 63, .12);   /* filets des cartes et séparateurs */
+    --bord: #8C9AAE;                  /* contour des champs et boutons (contraste 3:1) */
+    --pied-texte: #C9D3E0;
+    --titre: "El Messiri", Georgia, serif;
+    --courbe: cubic-bezier(.22, 1, .36, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--blanc); color: var(--encre);
+         font: 16px/1.55 "DM Sans", system-ui, "Segoe UI", sans-serif; }
+  button, input { font: inherit; color: inherit; }
+  button, a, input, select { transition: color 150ms var(--courbe), background-color 150ms var(--courbe),
+                                         border-color 150ms var(--courbe); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  a { color: var(--encre); } a:hover { color: var(--accent); }
+  h1, h2, h3 { font-family: var(--titre); font-weight: 500; margin: 0; }
+  h2 { font-size: 36px; line-height: 1.15; }
+  .page { max-width: 1200px; margin: 0 auto; padding-inline: 24px; }
+  .masque { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  header.page { padding-block: 16px; display: flex; flex-wrap: wrap; align-items: center;
+                justify-content: space-between; gap: 16px; }
+  .marque { display: flex; align-items: center; gap: 12px; }
+  .marque strong { display: block; font-family: var(--titre); font-weight: 600; font-size: 20px; line-height: 1.2; }
+  .marque span { font-size: 13px; color: var(--discret); }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  nav a { padding: 8px 12px; border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 15px; }
+  .contour { min-height: 40px; padding: 0 16px; border: 1px solid var(--bord); border-radius: 10px;
+             background: var(--blanc); font-weight: 500; cursor: pointer; }
+  .contour:hover { border-color: var(--accent); color: var(--accent); }
+
+  .accueil { background: var(--chaux); }
+  .accueil .page { padding-block: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
+  .accroche { flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .surtitre { margin: 0; font-size: 15px; font-weight: 500; color: var(--accent); }
+  .surtitre span { font-family: var(--titre); font-size: 20px; }
+  h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.05; font-weight: 600; letter-spacing: -.01em; }
+  .chapo { margin: 0; max-width: 560px; font-size: 19px; line-height: 1.5; color: var(--texte-2); }
+  .saisie { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; }
+  .saisie input { flex: 1 1 240px; min-width: 0; min-height: 48px; padding: 0 12px; outline-offset: 4px; }
+  .saisie button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--accent);
+                   color: var(--blanc); font-weight: 500; cursor: pointer;
+                   display: flex; align-items: center; gap: 8px; }
+  .saisie button:hover { background: var(--accent-fonce); }
+  .saisie button:active { transform: scale(.98); }
+  .saisie button:disabled { opacity: .55; cursor: default; }
+  .saisie.grande { background: var(--blanc); border: 1px solid var(--bord); border-radius: 16px; max-width: 620px;
+                   box-shadow: 0 1px 2px rgba(16, 35, 63, .05); }
+  .saisie.grande:focus-within { border-color: var(--accent); }
+  .saisie.grande input { border: 0; background: transparent; font-size: 17px; }
+  .idees { display: flex; flex-wrap: wrap; gap: 8px; }
+  .idees button { min-height: 40px; padding: 0 12px; border: 1px solid var(--ligne); border-radius: 10px;
+                  background: var(--blanc); color: var(--texte-2); font-size: 15px; cursor: pointer; }
+  .idees button:hover { border-color: var(--accent); color: var(--accent); }
+  .porte { flex: 1 1 320px; min-width: 0; display: flex; justify-content: center; }
+  .porte svg { width: 100%; max-width: 380px; height: auto; }
+  .frise { display: block; }
+
+  #regions { padding-block: 64px 24px; display: flex; flex-direction: column; gap: 32px; }
+  .intro { max-width: 720px; display: flex; flex-direction: column; gap: 8px; }
+  .intro p { margin: 0; font-size: 18px; color: var(--texte-2); }
+  .regions { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .regions article { padding: 24px; background: var(--chaux); border-radius: 16px;
+                     display: flex; flex-direction: column; gap: 8px; }
+  .regions .surtitre { font-size: 14px; color: var(--discret); }
+  .regions h3 { font-size: 26px; line-height: 1.2; }
+  .regions p { margin: 0; color: var(--texte-2); }
+  .regions button { margin-top: auto; align-self: flex-start; min-height: 44px; padding: 0; border: 0;
+                    background: none; color: var(--accent); font-weight: 500; text-decoration: underline;
+                    text-underline-offset: 4px; cursor: pointer; }
+  .regions button:hover { color: var(--accent-fonce); }
+
+  #assistant { padding-block: 64px 80px; display: flex; flex-direction: column; gap: 32px; }
+  .colonnes { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px; }
+  .conversation { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  #fil { display: flex; flex-direction: column; gap: 16px; }
+  .memoire { margin: 0; padding: 12px 16px; border: 1px solid var(--ligne); border-radius: 12px;
+             display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; font-size: 14px; }
+  .memoire-titre { flex: 1 1 100%; margin: 0; font-weight: 500; color: var(--encre); }
+  .memoire div { display: flex; gap: 4px; }
+  .memoire dt { color: var(--discret); }
+  .memoire dt::after { content: " :"; }
+  .memoire dd { margin: 0; color: var(--encre); }
+  #vide { margin: 0; padding: 24px; border: 1px dashed var(--bord); border-radius: 16px; color: var(--discret); }
+  .msg { overflow-wrap: anywhere; }
+  .user { align-self: flex-end; max-width: 85%; padding: 12px 16px; background: var(--accent);
+          color: var(--blanc); border-radius: 16px 16px 4px 16px; white-space: pre-wrap; }
+  .assistant { max-width: 94%; padding: 24px; background: var(--blanc); border: 1px solid var(--ligne);
+               border-radius: 16px 16px 16px 4px; }
+  .assistant.erreur { border-color: #B4532A; }
+  .assistant > :first-child { margin-top: 0; } .assistant > :last-child { margin-bottom: 0; }
+  .assistant h1, .assistant h2, .assistant h3 { font-size: 22px; line-height: 1.25; margin: 20px 0 8px; }
+  .assistant table { border-collapse: collapse; display: block; overflow-x: auto; }
+  .assistant th, .assistant td { border: 1px solid var(--ligne); padding: 4px 8px; }
+  .attente { color: var(--discret); }
+  .attente .etat-flux { margin: 0; font-size: 14px; }
+  .attente .brouillon { white-space: pre-wrap; color: var(--encre); }
+  .attente .brouillon:not(:empty) { margin-top: 12px; }
+  .outils { margin-bottom: 12px; font-size: 14px; color: var(--discret); }
+  .outils > summary { cursor: pointer; padding: 4px 0; }
+  /* Explicabilité (XAI) et métriques RAG, repliées sous chaque réponse */
+  .xai { margin-top: 12px; font-size: 14px; color: var(--texte-2); }
+  .msg .compris { display: block; margin-top: 6px; font-size: 13px; opacity: .85; }
+  .xai > summary { cursor: pointer; padding: 4px 0; color: var(--discret); }
+  .xai h4 { margin: 12px 0 4px; font: 600 14px "DM Sans", sans-serif; color: var(--encre); }
+  .xai ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+  .xai .mesures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 4px 0; }
+  .xai .mesure { background: var(--chaux); border-radius: 8px; padding: 8px 12px; }
+  .xai .mesure strong { display: block; font-size: 18px; color: var(--encre); font-variant-numeric: tabular-nums; }
+  .xai .mesure span { font-size: 12px; }
+  .xai .ok { color: #2E7D32; } .xai .alerte { color: #C62828; }
+  .xai .mot { display: inline-block; padding: 0 6px; margin: 0 2px; border-radius: 4px; background: var(--chaux); font-size: 13px; }
+  .xai .barre { display: inline-block; height: 6px; border-radius: 3px; background: var(--accent); vertical-align: middle; margin-right: 6px; }
+  .recherches { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+  .bulle-site { display: flex; flex-direction: column; gap: 4px; font: 14px/1.4 "DM Sans", sans-serif; }
+  .bulle-site button { margin-top: 4px; min-height: 32px; padding: 0 12px; border: 0; border-radius: 8px;
+                       background: var(--accent); color: var(--blanc); font: 500 13px "DM Sans", sans-serif; cursor: pointer; }
+  .bulle-site button:hover { background: var(--accent-fonce); }
+  .outil { background: var(--chaux); border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
+  .outil summary { cursor: pointer; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .outil pre { margin: 8px 0 0; max-height: 220px; overflow: auto; white-space: pre-wrap; font-size: 12px; }
+  .trajet { margin: 0 0 16px; padding: 16px; background: var(--chaux); border-radius: 12px; }
+  .trajet-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 4px; }
+  .trajet-tete strong { font-family: var(--titre); font-weight: 600; font-size: 30px; line-height: 1.1;
+                        font-variant-numeric: tabular-nums; }
+  .trajet-tete span, .trajet-parcours { font-size: 14px; color: var(--discret); }
+  .trajet-parcours { margin: 0 0 12px; }
+  .trajet ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .trajet li { display: flex; gap: 12px; align-items: flex-start; }
+  .badge { flex: none; min-width: 84px; padding: 4px 8px; border-radius: 6px; color: #fff; font-weight: 500;
+           font-size: 13px; text-align: center; }
+  .trajet li strong { display: block; font-weight: 500; }
+  .trajet li span.detail { font-size: 14px; color: var(--texte-2); }
+  .trajet details { font-size: 13px; color: var(--discret); }
+  .trajet summary { cursor: pointer; padding: 4px 0; }
+  .taxi table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 14px; background: var(--blanc); border-radius: 8px; }
+  .taxi th, .taxi td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--ligne); }
+  .taxi td:last-child, .taxi th:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .taxi .ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0; font-size: 14px; }
+  .taxi input, .taxi select { min-height: 40px; padding: 0 8px; border: 1px solid var(--bord); border-radius: 8px;
+                              font: inherit; background: var(--blanc); color: var(--encre); }
+  .taxi input { width: 7em; }
+  .taxi select { width: auto; max-width: 100%; }
+  .verdict { margin: 8px 0; padding: 12px 16px; border-radius: 8px; border-left: 4px solid; background: var(--blanc); font-size: 15px; }
+  .verdict.normal { border-color: #2E7D32; } .verdict.cher { border-color: #E3A72F; } .verdict.abus { border-color: #C62828; }
+  .verdict strong { display: block; }
+  .taxi ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; color: var(--texte-2); }
+  .taxi .petit { font-size: 13px; color: var(--discret); margin: 8px 0 0; }
+  .compteur-taxi { font-family: ui-monospace, Consolas, monospace; font-size: 22px; font-weight: 600; padding: 4px 10px;
+                   background: #10233F; color: #E3A72F; border-radius: 6px; font-variant-numeric: tabular-nums; }
+  .offres { margin-top: 16px; padding: 16px; background: var(--chaux); border-radius: 12px; }
+  .offres h3 { font-size: 20px; margin: 0 0 4px; }
+  .offres > p { margin: 0 0 12px; font-size: 14px; color: var(--discret); }
+  .offres ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .offres li { padding: 12px 16px; background: var(--blanc); border-radius: 8px; display: flex; flex-wrap: wrap;
+               align-items: center; justify-content: space-between; gap: 8px 16px; }
+  .offres li > div { flex: 1 1 220px; min-width: 0; }
+  .offres li strong { display: block; font-weight: 500; }
+  .offres .detail { font-size: 14px; color: var(--texte-2); }
+  .offres .prix { font-family: var(--titre); font-weight: 600; font-size: 22px; white-space: nowrap;
+                  font-variant-numeric: tabular-nums; }
+  .offres .prix small { font-family: "DM Sans", sans-serif; font-weight: 400; font-size: 13px; color: var(--discret); }
+  .liens { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bouton { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 8px;
+            background: var(--accent); color: var(--blanc); font-weight: 500; text-decoration: none; }
+  .bouton:hover { color: var(--blanc); background: var(--accent-fonce); }
+  .bouton.second { background: var(--blanc); color: var(--encre); border: 1px solid var(--bord); }
+  .bouton.second:hover { color: var(--accent); border-color: var(--accent); background: var(--blanc); }
+  .saisie .micro { padding: 0; width: 48px; justify-content: center; background: var(--blanc); color: var(--texte-2);
+                   border: 1px solid var(--bord); }
+  .saisie .micro:hover { background: var(--blanc); border-color: var(--accent); color: var(--accent); }
+  .saisie .micro[aria-pressed="true"] { background: #B4532A; border-color: #B4532A; color: var(--blanc); }
+  .voix { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; color: var(--discret); }
+  .voix select { min-height: 36px; padding: 0 8px; border: 1px solid var(--bord); border-radius: 8px;
+                 background: var(--blanc); font: inherit; color: var(--encre); }
+  #etat-voix { flex: 1 1 200px; min-height: 1.5em; }
+  .ecouter { margin-top: 16px; min-height: 36px; padding: 0 12px; border: 1px solid var(--ligne); border-radius: 8px;
+             background: var(--blanc); color: var(--texte-2); font-size: 14px; cursor: pointer;
+             display: inline-flex; align-items: center; gap: 8px; }
+  .ecouter:hover { border-color: var(--accent); color: var(--accent); }
+  .icone { flex: none; width: 16px; height: 16px; }
+  .pieces { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+  .piece { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; padding: 4px 4px 4px 8px;
+           border: 1px solid var(--ligne); border-radius: 10px; background: var(--blanc); font-size: 14px;
+           color: var(--texte-2); }
+  .piece:has(img) { padding-left: 4px; }
+  .piece img { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; }
+  .piece span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 200px; }
+  .saisie .piece button { min-height: 32px; width: 32px; padding: 0; border-radius: 6px; background: transparent;
+                          color: var(--discret); font-size: 18px; justify-content: center; }
+  .saisie .piece button:hover { background: var(--chaux); color: var(--encre); }
+  .saisie.depot { outline: 2px dashed var(--accent); outline-offset: 4px; }
+  .msg.user .joints { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .msg.user .joints img { max-width: 160px; max-height: 120px; border-radius: 8px; display: block; }
+  .msg.user .joints span { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 6px;
+                           background: rgba(255, 255, 255, .16); font-size: 13px; }
+  .signes { margin-top: 12px; padding: 16px; background: var(--chaux); border-radius: 16px;
+            display: flex; flex-wrap: wrap; gap: 16px; }
+  .signes-video { flex: 1 1 280px; min-width: 0; }
+  .signes-video canvas { width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; background: #1F2A3C; display: block; }
+  .signes-cote { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+  .signes-lettre { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 0; }
+  .signes-lettre strong { font-family: var(--titre); font-weight: 600; font-size: 44px; line-height: 1.1; overflow-wrap: anywhere;
+                          color: var(--accent); min-width: 1ch; }
+  .signes-lettre small { color: var(--discret); }
+  .signes-texte { min-height: 44px; margin: 0; padding: 8px 12px; border: 1px solid var(--bord); border-radius: 10px;
+                  background: var(--blanc); font-size: 18px; letter-spacing: .12em; overflow-wrap: anywhere; }
+  .signes-texte::after { content: "▏"; color: var(--accent); }
+  .signes button { min-height: 40px; padding: 0 12px; border: 1px solid var(--bord); border-radius: 8px;
+                   background: var(--blanc); color: var(--encre); font: inherit; cursor: pointer; }
+  .signes button:hover { border-color: var(--accent); color: var(--accent); }
+  .signes button.principal { background: var(--accent); border-color: var(--accent); color: var(--blanc); font-weight: 500; }
+  .signes button.principal:hover { background: var(--accent-fonce); color: var(--blanc); }
+  .signes select { max-width: 100%; min-width: 0; min-height: 36px; padding: 0 8px; border: 1px solid var(--bord); border-radius: 8px;
+                   background: var(--blanc); font: inherit; color: var(--encre); }
+  .signes details { border-top: 1px solid var(--ligne); padding-top: 8px; }
+  .signes summary { cursor: pointer; font-weight: 500; }
+  .signes .ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+  .signes .aide { color: var(--discret); margin: 0; }
+  .signes label.case { flex-wrap: nowrap; align-items: flex-start; }
+  .signes label.case input { margin-top: 4px; flex: none; }
+  .saisie.message { background: var(--chaux); border-radius: 16px; }
+  .saisie.message input { border: 1px solid var(--bord); border-radius: 10px; background: var(--blanc); padding: 0 16px; }
+  .saisie.message input:focus { border-color: var(--accent); }
+
+  aside { flex: 1 1 380px; min-width: 0; padding: 16px; background: var(--chaux); border-radius: 16px;
+          display: flex; flex-direction: column; gap: 12px; position: sticky; top: 16px; }
+  #carte { height: 400px; border-radius: 8px; z-index: 0; background: #CFE3F1; }
+  #carte-vide { height: 400px; border-radius: 8px; background: #CFE3F1; display: flex; flex-direction: column;
+                align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center;
+                color: var(--texte-2); }
+  .chiffres { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chiffres div { flex: 1 1 110px; padding: 12px 16px; background: var(--blanc); border-radius: 8px; }
+  .chiffres p { margin: 0; font-size: 13px; color: var(--discret); }
+  .chiffres strong { font-family: var(--titre); font-weight: 600; font-size: 24px; line-height: 1.3; white-space: nowrap;
+                     font-variant-numeric: tabular-nums; }
+  #carte-info { margin: 0; font-size: 13px; color: var(--discret); }
+  .pastille { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px;
+              border-radius: 50%; color: #fff; font-weight: 500; font-size: 13px;
+              border: 2px solid #fff; box-shadow: 0 1px 3px rgba(16, 35, 63, .35); }
+  [hidden] { display: none !important; }
+
+  footer { background: var(--encre); color: var(--blanc); }
+  footer .page { padding-block: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
+  footer div > div { flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px; }
+  footer p { margin: 0; font-size: 14px; color: var(--pied-texte); }
+  footer .nom { font-family: var(--titre); font-weight: 600; font-size: 22px; color: var(--blanc); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="page">
+  <div class="marque">
+    <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><rect x="7" y="7" width="22" height="22" fill="#1B4F9C"/><rect x="7" y="7" width="22" height="22" fill="#1B4F9C" transform="rotate(45 18 18)"/><circle cx="18" cy="18" r="5" fill="#fff"/></svg>
+    <div><strong>Tunisie, pas à pas</strong><span>Assistant d'itinéraires</span></div>
+  </div>
+  <nav aria-label="Navigation principale">
+    <a href="#regions">Régions</a>
+    <a href="#assistant">Assistant</a>
+    <a href="#sources">Sources</a>
+    <button type="button" class="contour" id="nouvelle">Nouvelle conversation</button>
+  </nav>
+</header>
+
+<main>
+<section class="accueil">
+  <div class="page">
+    <div class="accroche">
+      <p class="surtitre"><bdi lang="ar" dir="rtl"><span>مرحبا</span></bdi> · 48 sites, de Bizerte à Tozeur</p>
+      <h1>De la Méditerranée au Sahara, votre route en Tunisie</h1>
+      <p class="chapo">Décrivez votre voyage : durée, envies, budget. L'assistant cherche parmi 48 sites, calcule les trajets et trace l'itinéraire sur la carte.</p>
+      <form class="saisie grande" data-envoi>
+        <label for="voyage" class="masque">Votre voyage</label>
+        <input id="voyage" type="text" autocomplete="off" placeholder="5 jours dans le Sud en automne, désert et villages berbères">
+        <button type="submit">Tracer ma route<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <div class="idees">
+        <button type="button" data-question="Week-end culturel de 2 jours à petit budget depuis Tunis : quels sites antiques ?">Week-end antique depuis Tunis</button>
+        <button type="button" data-question="Fais-moi un itinéraire d'une journée à Djerba : Houmt Souk, Djerbahood, la Ghriba et Guellala.">Une journée à Djerba</button>
+        <button type="button" data-question="Comment aller du musée du Bardo à Sidi Bou Saïd en transport en commun ?">Du Bardo à Sidi Bou Saïd en métro</button>
+        <button type="button" data-question="Je cherche un hôtel à Djerba du 10 au 13 décembre 2026 pour 2 adultes, et une voiture de location sur les mêmes dates.">Hôtel et voiture à Djerba</button>
+        <button type="button" data-question="Deux jours dans les oasis de montagne près de Tozeur : Chebika, Tamerza, Midès.">Oasis de montagne près de Tozeur</button>
+      </div>
+    </div>
+    <div class="porte">
+      <svg role="img" aria-label="Porte cloutée bleue de Sidi Bou Saïd, dans un mur blanchi à la chaux" viewBox="0 0 360 470">
+        <defs><pattern id="clous" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="2.6" fill="#10233F"/></pattern></defs>
+        <rect width="360" height="470" rx="24" fill="#fff"/>
+        <path d="M52 440V182a128 128 0 0 1 256 0v258Z" fill="#E3A72F"/>
+        <path d="M66 440V182a114 114 0 0 1 228 0v258Z" fill="#fff"/>
+        <path d="M80 440V184a100 100 0 0 1 200 0v256Z" fill="#1B4F9C"/>
+        <path d="M80 196h200M180 196v244" stroke="#10233F" stroke-width="3" opacity=".55"/>
+        <g fill="none" stroke="#10233F" stroke-width="6" stroke-linecap="round">
+          <circle cx="180" cy="146" r="34" stroke-dasharray="0.1 13.3"/>
+          <circle cx="180" cy="146" r="14" stroke-dasharray="0.1 11"/>
+          <path d="M104 176a80 80 0 0 1 152 0" stroke-dasharray="0.1 14"/>
+          <path d="M130 300l30 36-30 36-30-36ZM230 300l30 36-30 36-30-36Z" stroke-dasharray="0.1 11.5"/>
+        </g>
+        <g fill="url(#clous)"><rect x="96" y="212" width="68" height="64"/><rect x="196" y="212" width="68" height="64"/><rect x="96" y="394" width="68" height="32"/><rect x="196" y="394" width="68" height="32"/></g>
+        <circle cx="130" cy="336" r="6" fill="#10233F"/><circle cx="230" cy="336" r="6" fill="#10233F"/>
+        <g fill="none" stroke="#10233F" stroke-width="3.5"><circle cx="170" cy="290" r="9"/><circle cx="190" cy="290" r="9"/></g>
+        <rect x="36" y="440" width="288" height="12" fill="#C9D3E0"/><rect x="20" y="452" width="320" height="12" fill="#B8C4D4"/>
+      </svg>
+    </div>
+  </div>
+  <svg class="frise" aria-hidden="true" width="100%" height="28">
+    <defs><pattern id="frise" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#1B4F9C"/><rect x="8" y="8" width="12" height="12" fill="#fff"/><rect x="8" y="8" width="12" height="12" fill="#fff" transform="rotate(45 14 14)"/><circle cx="14" cy="14" r="3" fill="#E3A72F"/></pattern></defs>
+    <rect width="100%" height="28" fill="url(#frise)"/>
+  </svg>
+</section>
+
+<section id="regions" class="page">
+  <div class="intro">
+    <h2>Un pays, six voyages</h2>
+    <p>Médinas classées, cités romaines, plages du Sahel, ksour et oasis : choisissez un point de départ, l'assistant construit le reste.</p>
+  </div>
+  <div class="regions">
+    <article><p class="surtitre">Nord-Est</p><h3>Tunis et le golfe</h3><p>Médina de Tunis, musée du Bardo, Carthage, Sidi Bou Saïd, temple des Eaux de Zaghouan.</p><button type="button" data-question="Propose-moi un itinéraire de 2 jours autour de Tunis et du golfe : médina, Bardo, Carthage, Sidi Bou Saïd.">Partir d'ici</button></article>
+    <article><p class="surtitre">Nord et Nord-Ouest</p><h3>Forêts et cités romaines</h3><p>Bizerte, lac Ichkeul, Tabarka, Aïn Draham, Bulla Regia, Dougga, Le Kef.</p><button type="button" data-question="Propose-moi un itinéraire de 3 jours dans le Nord et le Nord-Ouest : forêts, côte et cités romaines.">Partir d'ici</button></article>
+    <article><p class="surtitre">Cap Bon</p><h3>La presqu'île des jardins</h3><p>Hammamet, Nabeul, Kélibia, Kerkouane, grottes d'El Haouaria, Korbous.</p><button type="button" data-question="Propose-moi un itinéraire de 2 jours au Cap Bon : plages, poterie et site punique.">Partir d'ici</button></article>
+    <article><p class="surtitre">Sahel et Centre</p><h3>Ribats, mosaïques et amphithéâtre</h3><p>Sousse, Monastir, Mahdia, El Jem, Kairouan, Sbeïtla, Sfax, îles Kerkennah.</p><button type="button" data-question="Propose-moi un itinéraire de 3 jours dans le Sahel et le Centre : Sousse, Monastir, El Jem, Kairouan.">Partir d'ici</button></article>
+    <article><p class="surtitre">Sud-Est</p><h3>Djerba et les ksour</h3><p>Houmt Souk, Djerbahood, synagogue de la Ghriba, Guellala, Chenini, Ksar Ouled Soltane.</p><button type="button" data-question="Propose-moi un itinéraire de 3 jours dans le Sud-Est : Djerba puis les ksour de Tataouine.">Partir d'ici</button></article>
+    <article><p class="surtitre">Sud et Sud-Ouest</p><h3>Dunes, chotts et oasis</h3><p>Tozeur, Chebika, Tamerza, Chott el-Jérid, Douz, Ksar Ghilane, Matmata.</p><button type="button" data-question="Propose-moi un itinéraire de 4 jours dans le Sud et le Sud-Ouest : oasis, chott et dunes.">Partir d'ici</button></article>
+  </div>
+</section>
+
+<section id="assistant" class="page">
+  <h2>Votre conversation</h2>
+  <div class="colonnes">
+    <div class="conversation">
+      <dl id="memoire" class="memoire" hidden aria-label="Ce que l'assistant a retenu de votre voyage"></dl>
+      <div id="fil" aria-live="polite">
+        <p id="vide">Posez votre première question ci-dessous, ou choisissez une région : la réponse s'affichera ici et l'itinéraire sur la carte.</p>
+      </div>
+      <form class="saisie message" data-envoi>
+        <label for="message" class="masque">Votre message</label>
+        <div id="pieces" class="pieces" hidden></div>
+        <input id="message" type="text" autocomplete="off" placeholder="Où voulez-vous aller ?">
+        <input id="fichier" type="file" multiple hidden accept="image/*,.pdf,.txt,.csv,.json,.md,.gpx,.kml,.xml">
+        <button type="button" class="micro" id="joindre" aria-label="Joindre des images ou des fichiers" title="Joindre une image ou un fichier"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l8-8"/></svg></button>
+        <button type="button" class="micro" id="signer" aria-pressed="false" aria-controls="signes" aria-label="Parler en langue des signes (webcam)" title="Langue des signes"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/></svg></button>
+        <button type="button" class="micro" id="micro" aria-pressed="false" aria-label="Parler : démarrer ou arrêter l'enregistrement" title="Parler"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <button type="submit">Envoyer</button>
+      </form>
+      <div class="voix">
+        <label for="langue-voix">Langue parlée</label>
+        <select id="langue-voix">
+          <option value="french">Français</option>
+          <option value="arabic">العربية</option>
+          <option value="english">English</option>
+        </select>
+        <span id="etat-voix" aria-live="polite"></span>
+      </div>
+      <section id="signes" class="signes" hidden aria-label="Parler en langue des signes">
+        <div class="signes-video">
+          <video id="signes-video" playsinline muted hidden></video>
+          <canvas id="signes-trace" width="640" height="480" aria-label="Image de la webcam avec la main détectée"></canvas>
+        </div>
+        <div class="signes-cote">
+          <p class="signes-lettre"><strong id="signes-lettre">–</strong><small id="signes-confiance">Montrez un signe ASL</small></p>
+          <div id="signes-choix" class="ligne" aria-live="polite" aria-label="Signes proposés"></div>
+          <p id="signes-texte" class="signes-texte" aria-live="polite" aria-label="Texte signé"></p>
+          <div class="ligne">
+            <button type="button" id="signes-valider" class="principal">Ajouter le signe</button>
+            <button type="button" id="signes-espace">Espace</button>
+            <button type="button" id="signes-effacer">Effacer</button>
+          </div>
+          <div class="ligne">
+            <button type="button" id="signes-inserer" class="principal">Mettre dans le message</button>
+            <button type="button" id="signes-fermer">Fermer la caméra</button>
+          </div>
+          <label class="ligne case"><input type="checkbox" id="signes-auto" checked> Ajouter seul un signe reconnu avec assez de certitude</label>
+          <label class="ligne">Reconnaissance
+            <select id="signes-mode">
+              <option value="mots">Mots (voyage)</option>
+              <option value="lettres">Lettres, J et Z compris (mouvement)</option>
+              <option value="deux">Lettres : SignFrame + mes signes</option>
+              <option value="cnn">Lettres : SignFrame seul</option>
+              <option value="knn">Lettres : mes signes seuls</option>
+            </select>
+          </label>
+          <details>
+            <summary>Apprendre mes signes</summary>
+            <p class="aide">Si une lettre est mal reconnue, montrez-la ici quelques secondes : vos exemples, gardés dans ce navigateur, corrigent le modèle pour votre main.</p>
+            <div class="ligne">
+              <label for="signes-a-apprendre">Lettre</label>
+              <select id="signes-a-apprendre"></select>
+              <button type="button" id="signes-enregistrer">Enregistrer (3 s)</button>
+              <button type="button" id="signes-oublier">Tout oublier</button>
+            </div>
+            <p id="signes-appris" class="aide"></p>
+          </details>
+          <p class="aide" id="signes-aide"></p>
+          <details>
+            <summary>Mots reconnus</summary>
+            <p class="aide" id="signes-vocabulaire">Chargement…</p>
+          </details>
+          <p class="aide">L'image reste dans votre navigateur.</p>
+        </div>
+      </section>
+    </div>
+    <aside aria-label="Carte de l'itinéraire">
+      <div id="carte-vide">
+        <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1B4F9C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.900-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <span>La carte de votre itinéraire s'affichera ici.</span>
+      </div>
+      <div id="carte" hidden></div>
+      <div class="chiffres" id="chiffres" hidden>
+        <div><p id="l-1">Route réelle</p><strong id="c-km">…</strong></div>
+        <div><p id="l-2">Conduite</p><strong id="c-duree">…</strong></div>
+        <div><p id="l-3">Étapes</p><strong id="c-etapes">…</strong></div>
+      </div>
+      <p id="carte-info" hidden></p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer id="sources">
+  <div class="page">
+    <div><p class="nom">Tunisie, pas à pas</p><p>48 sites dans 10 régions, 223 hôtels avec prix, 1 370 restaurants</p></div>
+    <div>
+      <p>Cartes, restaurants, métro, TGM et RFR : © contributeurs OpenStreetMap ; tracés routiers OSRM.</p>
+      <p>Taux de change : <a href="https://www.exchangerate-api.com" style="color: inherit">Rates By Exchange Rate API</a> ; monnaies par pays : REST Countries.</p>
+      <p>Louages : tarifs officiels du ministère du Transport (transport.tn) ; trains : horaires SNCFT relevés pour le 1er décembre 2026 ; grilles horaires Transtu ; fiches pratiques : destination-tunis.fr.</p>
+      <p>Prix des hôtels : en direct via Xotelo (source TripAdvisor) ; à défaut TunisieBooking, avril 2025.</p>
+      <p>Voix : Whisper (reconnaissance) et Piper (synthèse), modèles open source exécutés dans votre navigateur. Lecture des PDF : pdf.js (Mozilla).</p>
+      <p>Langue des signes : MediaPipe (Google, Apache 2.0), modèle entraîné pour ce projet sur <a href="https://huggingface.co/datasets/ZahidYasinMittha/American-Sign-Language-Dataset" style="color: inherit">American Sign Language Dataset</a> (Z. Y. Mittha), et modèle de lettres <a href="https://github.com/tayyabastack/signframe-ai" style="color: inherit">SignFrame AI</a> (T. Ilyas), exécutés dans votre navigateur.</p>
+      <p>Réponses rédigées par {{MODEL}} à partir de la base ; distances et durées estimées, sans horaires réels.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+let sessionId = crypto.randomUUID();
+let occupe = false;
+let carte = null;
+const fil = document.getElementById("fil");
+const boutonsEnvoi = document.querySelectorAll("[data-envoi] button");
+
+function ajouter(classe, texte) {
+  document.getElementById("vide")?.remove();
+  const div = document.createElement("div");
+  div.className = "msg " + classe;
+  div.textContent = texte;
+  fil.appendChild(div);
+  return div;
+}
+
+function joli(json) {
+  try { return JSON.stringify(JSON.parse(json), null, 2); } catch { return json; }
+}
+
+// Une recherche faite pendant le tour, dite en clair (sans nom d'outil ni JSON).
+function decrireRecherche(o) {
+  const a = o.arguments || {};
+  let resultat = null;
+  try { resultat = JSON.parse(o.resultat); } catch { /* message d'erreur en texte */ }
+  const nb = Array.isArray(resultat) ? resultat.length
+           : resultat?.hotels ? resultat.hotels.length : resultat?.offres ? resultat.offres.length
+           : resultat?.trains ? resultat.trains.length : resultat?.tarifs ? resultat.tarifs.length : null;
+  const nomLieu = id => (LIEUX_CARTE.find(l => l.id === id) || {}).nom || "un site";
+  const quoi = {
+    rechercher_lieux: "Lieux" + (a.region ? " en " + a.region : "") + (a.requete ? " (" + a.requete + ")" : ""),
+    rechercher_hotels: "Hôtels du catalogue" + (a.destination ? " à " + a.destination : a.pres_de_lieu_id ? " près de " + nomLieu(a.pres_de_lieu_id) : "")
+                       + (a.gamme_prix ? ", gamme " + a.gamme_prix.replaceAll("_", " ") : ""),
+    offres_hotels: "Prix du moment" + (a.date_arrivee ? " du " + a.date_arrivee + " au " + a.date_depart : ""),
+    planifier_itineraire: "Itinéraire de " + (a.nb_jours || "?") + " jour(s) sur " + (a.lieu_ids || []).length + " sites",
+    calculer_trajet: "Trajet en voiture", trajet_transport_commun: "Trajet en transport en commun",
+    lignes_transport: "Lignes de métro et de train", rechercher_restaurants: "Restaurants à proximité",
+    location_voiture: "Location de voiture" + (a.date_debut ? " du " + a.date_debut + " au " + a.date_fin : ""),
+    convertir_devise: "Conversion " + (a.montant ?? "") + " " + (a.de || "") + " → " + (a.vers || ""),
+    estimer_taxi: "Course de taxi" + (a.depart ? " : " + a.depart + " → " + a.arrivee : ""),
+    tarif_louage: "Tarif officiel du louage" + (a.depart ? " : " + a.depart + " → " + a.arrivee : "")
+                  + (resultat && resultat.trouve === false ? " (non publié)" : ""),
+    horaires_train: "Horaires SNCFT" + (a.depart ? " : " + a.depart + " → " + a.arrivee : "") + (a.apres ? " après " + a.apres : ""),
+    rechercher_infos_transport: "Fiches pratiques de transport",
+  }[o.nom] || NOMS_OUTILS[o.nom] || "Recherche";
+  if (o.erreur) return quoi + " : sans résultat (" + String(o.resultat).slice(0, 120) + ")";
+  return quoi + (nb != null ? " : " + nb + " résultat" + (nb > 1 ? "s" : "") : "");
+}
+
+function afficherReponse(div, r) {
+  div.className = "msg assistant" + (r.erreur ? " erreur" : "");
+  div.textContent = "";
+  if (r.outils.length) {
+    const bloc = document.createElement("details");
+    bloc.className = "outils";
+    bloc.appendChild(document.createElement("summary")).textContent =
+      "Vérifié dans la base : " + r.outils.length + " recherche" + (r.outils.length > 1 ? "s" : "");
+    const debug = new URLSearchParams(location.search).has("debug");
+    const liste = bloc.appendChild(el("ul", "recherches"));
+    for (const o of r.outils) {
+      const li = liste.appendChild(el("li", "", decrireRecherche(o)));
+      if (debug) {  // détail technique (appel et JSON) seulement avec ?debug dans l'adresse
+        const d = li.appendChild(el("details", "outil"));
+        d.appendChild(el("summary", "", o.nom + "(" + JSON.stringify(o.arguments) + ")"));
+        d.appendChild(el("pre", "", joli(o.resultat)));
+      }
+    }
+    div.appendChild(bloc);
+  }
+  if (r.carte?.type === "transport") div.appendChild(ficheTrajet(r.carte));
+  for (const o of r.outils) {
+    if (o.erreur || !["tarif_louage", "horaires_train"].includes(o.nom)) continue;
+    try {
+      const res = JSON.parse(o.resultat);
+      div.appendChild(o.nom === "tarif_louage" ? ficheLouage(res) : ficheTrain(res));
+    } catch { /* résultat illisible : seul le texte s'affiche */ }
+  }
+  const fTaxi = r.carte?.type === "taxi" ? div.appendChild(ficheTaxi(r.carte)) : null;
+  const corps = document.createElement("div");
+  if (window.marked && window.DOMPurify) corps.innerHTML = DOMPurify.sanitize(marked.parse(r.texte));
+  else { corps.style.whiteSpace = "pre-wrap"; corps.textContent = r.texte; }
+  div.append(...corps.childNodes);
+  if (!r.erreur && r.explication?.xai) div.appendChild(ficheExplication(r.explication));
+  if (!r.erreur && r.texte) {
+    const ecouter = div.appendChild(el("button", "ecouter", "Écouter"));
+    ecouter.type = "button";
+    ecouter.addEventListener("click", () => ecouter.dataset.lecture ? arreterLecture() : lire(r.texte, ecouter));
+  }
+  for (const o of r.offres || []) div.appendChild(o.type === "offres_hotels" ? ficheHotels(o) : ficheVoiture(o));
+  if (r.carte?.type === "route") afficherCarte(r.carte.points, r.carte.hotels);
+  if (r.carte?.type === "lieux") {
+    // Seulement des hôtels (ex. demande de réservation) : on les ajoute à la carte en cours,
+    // sans effacer l'itinéraire déjà tracé.
+    if (!r.carte.points.length && carte) marqueursHotels(r.carte.hotels, carte);
+    else afficherLieux(r.carte);
+  }
+  if (r.carte?.type === "transport") afficherTransport(r.carte);
+  if (fTaxi) afficherTaxi(r.carte, fTaxi);
+}
+
+function el(balise, classe, texte) {
+  const e = document.createElement(balise);
+  if (classe) e.className = classe;
+  if (texte != null) e.textContent = texte;
+  return e;
+}
+
+function lien(texte, url, classe) {
+  const a = el("a", "bouton" + (classe ? " " + classe : ""), texte);
+  // Seuls les liens https renvoyés par le serveur sont rendus cliquables.
+  if (/^https:\/\//.test(url || "")) a.href = url;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  return a;
+}
+
+const jour = iso => new Date(iso + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+
+// Fiche des prix d'hôtels en direct (Xotelo) avec bouton de réservation.
+function ficheHotels(o) {
+  const fiche = el("section", "offres");
+  fiche.appendChild(el("h3", "", "Hôtels à " + o.destination));
+  fiche.appendChild(el("p", "", "Du " + jour(o.date_arrivee) + " au " + jour(o.date_depart) + " · " +
+    pluriel(o.nuits, "nuit") + " · " + pluriel(o.adultes, "adulte") + " · prix relevés à l'instant"));
+  if (!o.offres.length) { fiche.appendChild(el("p", "", "Aucun tarif disponible pour ces dates.")); return fiche; }
+  const liste = fiche.appendChild(el("ul"));
+  for (const h of o.offres) {
+    const li = liste.appendChild(el("li"));
+    const texte = li.appendChild(el("div"));
+    texte.appendChild(el("strong", "", h.nom));
+    texte.appendChild(el("span", "detail",
+      (h.note_tripadvisor ? "Note " + h.note_tripadvisor + "/5 (" + h.nb_avis + " avis) · " : "") +
+      "meilleur prix chez " + h.vendeur + " · " + h.total_sejour_eur + " € le séjour"));
+    const prix = li.appendChild(el("span", "prix", h.prix_nuit_eur + " € "));
+    prix.appendChild(el("small", "", "/ nuit"));
+    const liens = li.appendChild(el("div", "liens"));
+    liens.appendChild(lien("Réserver", h.lien_reservation));
+    if (h.lien_avis) liens.appendChild(lien("Avis", h.lien_avis, "second"));
+  }
+  return fiche;
+}
+
+// Fiche de location de voiture : liens de comparateurs préremplis, sans prix.
+function ficheVoiture(o) {
+  const fiche = el("section", "offres");
+  fiche.appendChild(el("h3", "", "Location de voiture"));
+  fiche.appendChild(el("p", "", "Prise en charge à l'" + o.prise_en_charge + " · du " + jour(o.date_debut) +
+    " au " + jour(o.date_fin) + " · " + pluriel(o.jours, "jour")));
+  const li = fiche.appendChild(el("ul")).appendChild(el("li"));
+  const texte = li.appendChild(el("div"));
+  texte.appendChild(el("strong", "", "Comparer les loueurs"));
+  texte.appendChild(el("span", "detail", "Les prix s'affichent sur le site du comparateur."));
+  const liens = li.appendChild(el("div", "liens"));
+  o.liens.forEach((l, i) => liens.appendChild(lien(l.site, l.url, i ? "second" : "")));
+  return fiche;
+}
+
+const pluriel = (n, mot) => n + " " + mot + (n > 1 ? "s" : "");
+
+// Fiche du trajet en transport en commun : une ligne par étape, pastille à la couleur de la ligne.
+function ficheTrajet(t) {
+  const fiche = el("section", "trajet");
+  fiche.setAttribute("aria-label", "Trajet en transport en commun");
+  const tete = fiche.appendChild(el("div", "trajet-tete"));
+  tete.appendChild(el("strong", "", t.duree_totale_min + " min"));
+  tete.appendChild(el("span", "", "durée estimée · " +
+    (t.nb_correspondances ? pluriel(t.nb_correspondances, "correspondance") : "sans correspondance")));
+  fiche.appendChild(el("p", "trajet-parcours", t.depart + " → " + t.arrivee));
+  const liste = fiche.appendChild(el("ol"));
+  for (const e of t.etapes) {
+    const li = liste.appendChild(el("li"));
+    const badge = li.appendChild(el("span", "badge",
+      e.type === "transport" ? e.ligne : e.type === "marche" ? "À pied" : "Changer"));
+    badge.style.background = e.couleur;
+    const corps = li.appendChild(el("div"));
+    if (e.type === "transport") {
+      corps.appendChild(el("strong", "", e.de + " → " + e.a));
+      corps.appendChild(el("span", "detail",
+        "Direction " + e.direction + " · " + pluriel(e.nb_arrets, "arrêt") + " · " + e.duree_min + " min"));
+      if (e.arrets_intermediaires.length) {
+        const d = corps.appendChild(el("details"));
+        d.appendChild(el("summary", "", "Arrêts traversés"));
+        d.appendChild(el("div", "", e.arrets_intermediaires.join(" · ")));
+      }
+    } else if (e.type === "marche") {
+      corps.appendChild(el("strong", "", e.de + " → " + e.a));
+      corps.appendChild(el("span", "detail", e.distance_m + " m · " + e.duree_min + " min"));
+    } else {
+      corps.appendChild(el("strong", "", "Correspondance vers " + e.vers_ligne));
+      corps.appendChild(el("span", "detail", "À " + e.a + " · " + e.distance_m + " m à pied, attente comprise · " + e.duree_min + " min"));
+    }
+  }
+  return fiche;
+}
+
+// Prépare le panneau carte et renvoie une carte Leaflet vide (remplace la précédente).
+function nouvelleCarte(chiffres) {
+  const zone = document.getElementById("carte");
+  document.getElementById("carte-vide").hidden = true;
+  zone.hidden = document.getElementById("carte-info").hidden = document.getElementById("chiffres").hidden = false;
+  chiffres.forEach(([libelle, valeur], i) => {
+    document.getElementById("l-" + (i + 1)).textContent = libelle;
+    document.getElementById(["c-km", "c-duree", "c-etapes"][i]).textContent = valeur;
+  });
+  return creerCarte();
+}
+
+// --------------------------------------------------------------------------
+// Carte interactive Leaflet (OpenStreetMap), affichée dès l'ouverture de la page :
+// zoom, déplacement, fonds plan ou relief, échelle, et les 48 sites cliquables.
+// La molette ne zoome qu'après un clic sur la carte, pour ne pas gêner le défilement.
+// --------------------------------------------------------------------------
+const TUNISIE = [[30.2, 7.5], [37.6, 11.7]];
+let generation = 0;  // numéro de l'affichage en cours sur la carte
+let LIEUX_CARTE = [];
+
+function creerCarte() {
+  const zone = document.getElementById("carte");
+  generation++;  // les calculs en cours (tracé OSRM, points) d'un affichage précédent s'arrêtent
+  if (carte) {
+    // Une seule carte pour toute la page : on efface tracés et marqueurs, on garde fond et contrôles.
+    // (Détruire puis recréer la carte pendant une animation provoque l'erreur « _leaflet_pos ».)
+    carte.stop();
+    carte.eachLayer(couche => { if (!(couche instanceof L.TileLayer)) carte.removeLayer(couche); });
+    carte.closePopup();
+    return carte;
+  }
+  carte = L.map(zone, { scrollWheelZoom: false, zoomSnap: 0.5 });
+  const plan = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }).addTo(carte);
+  const relief = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
+    maxZoom: 17, attribution: '&copy; OpenStreetMap, <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
+  });
+  // Une tuile peut échouer ponctuellement (réseau, limite du serveur) : Leaflet ne réessaie pas,
+  // ce qui laisse des trous dans la carte. On réessaie deux fois, avec un délai.
+  for (const couche of [plan, relief]) couche.on("tileerror", ({ tile }) => {
+    const essais = (tile.dataset.essais | 0) + 1;
+    if (essais > 2) return;
+    tile.dataset.essais = essais;
+    setTimeout(() => { tile.src = tile.src.split("?")[0] + "?essai=" + essais; }, 800 * essais);
+  });
+  L.control.layers({ "Plan": plan, "Relief (randonnée)": relief }, null, { position: "topright" }).addTo(carte);
+  L.control.scale({ imperial: false }).addTo(carte);
+  carte.on("click focus", () => carte.scrollWheelZoom.enable());
+  zone.onmouseleave = () => carte && carte.scrollWheelZoom.disable();
+  // Le cadre change de taille (affichage, mise en page, fenêtre) : Leaflet doit le savoir.
+  if (!zone._observateur) {
+    zone._observateur = new ResizeObserver(() => {
+      try { if (carte && carte._loaded) carte.invalidateSize({ pan: false }); } catch { /* carte en cours de remplacement */ }
+    });
+    zone._observateur.observe(zone);
+  }
+  return carte;
+}
+
+// Point d'un site de la base, avec un bouton qui pose la question au chatbot.
+function pointSite(lieu, laCarte) {
+  const bulle = el("div", "bulle-site");
+  bulle.appendChild(el("strong", "", lieu.nom));
+  bulle.appendChild(el("div", "", lieu.ville + " · " + lieu.region));
+  const bouton = bulle.appendChild(el("button", "", "Ajouter à mon voyage"));
+  bouton.type = "button";
+  bouton.addEventListener("click", () => envoyer("Je veux visiter " + lieu.nom + " (" + lieu.ville + ") : intègre-le à mon voyage."));
+  return L.circleMarker([lieu.lat, lieu.lon], { radius: 5, color: "#1B4F9C", weight: 2, fillColor: "#fff", fillOpacity: 1 })
+    .addTo(laCarte).bindPopup(bulle).bindTooltip(lieu.nom);
+}
+
+async function carteInitiale() {
+  const vide = document.getElementById("carte-vide");
+  if (!window.L) { vide.hidden = false; return; }  // Leaflet non chargé : on garde le message
+  vide.hidden = true;
+  document.getElementById("carte").hidden = false;
+  document.getElementById("chiffres").hidden = true;
+  const info = document.getElementById("carte-info");
+  info.hidden = false;
+  info.textContent = "Les 48 sites de la base : cliquez sur un point pour l'ajouter à votre voyage.";
+  const laCarte = creerCarte(), gen = generation;
+  laCarte.fitBounds(TUNISIE);
+  requestAnimationFrame(() => {
+    if (gen !== generation) return;  // remplacée entre-temps par un itinéraire
+    laCarte.invalidateSize({ pan: false });
+    laCarte.fitBounds(TUNISIE, { animate: false });
+  });
+  try {
+    if (!LIEUX_CARTE.length) LIEUX_CARTE = await (await fetch("/api/lieux")).json();
+    if (gen === generation) LIEUX_CARTE.forEach(l => pointSite(l, laCarte));
+  } catch { /* la carte reste utilisable sans les points */ }
+}
+
+// Hôtels trouvés : marqueurs « H » avec le prix indicatif.
+function marqueursHotels(hotels, laCarte) {
+  for (const h of hotels || []) {
+    const bulle = el("div", "bulle-site");
+    bulle.appendChild(el("strong", "", h.nom));
+    bulle.appendChild(el("div", "", h.prix_tnd_nuit ? "≈ " + Math.round(h.prix_tnd_nuit) + " TND la nuit (avril 2025)" : "Prix inconnu"));
+    L.marker([h.lat, h.lon], { icon: pastille("H", "#E3A72F", "#10233F"), title: h.nom }).addTo(laCarte).bindPopup(bulle);
+  }
+  return (hotels || []).map(h => [h.lat, h.lon]);
+}
+
+// Lieux et hôtels trouvés, quand aucun itinéraire n'a encore été planifié.
+function afficherLieux(donnees) {
+  if (!window.L) return;
+  const laCarte = nouvelleCarte([["Lieux trouvés", donnees.points.length], ["Hôtels", donnees.hotels.length], ["Itinéraire", "à venir"]]);
+  const coords = donnees.points.map(p => [p.lat, p.lon]);
+  donnees.points.forEach((p, i) => {
+    const bulle = el("div", "bulle-site");
+    bulle.appendChild(el("strong", "", (i + 1) + ". " + p.nom));
+    bulle.appendChild(el("div", "", p.ville + " · visite " + p.duree_visite_h + " h"));
+    L.marker(coords[i], { icon: pastille(i + 1, "#1B4F9C"), title: p.nom }).addTo(laCarte).bindPopup(bulle);
+  });
+  const tout = coords.concat(marqueursHotels(donnees.hotels, laCarte));
+  if (tout.length) laCarte.fitBounds(tout, { padding: [30, 30], maxZoom: 12 });
+  document.getElementById("carte-info").textContent = "Lieux (numérotés) et hôtels (H) trouvés pour votre demande.";
+}
+
+function pastille(texte, couleur, couleurTexte = "#fff") {
+  const p = el("span", "pastille", texte);
+  p.style.background = couleur;
+  p.style.color = couleurTexte;
+  return L.divIcon({ html: p, className: "", iconSize: [28, 28] });
+}
+
+function afficherTransport(t) {
+  if (!window.L) return;
+  const arrets = t.etapes.reduce((n, e) => n + (e.nb_arrets || 0), 0);
+  const laCarte = nouvelleCarte([["Durée estimée", t.duree_totale_min + " min"],
+                                 ["Correspondances", t.nb_correspondances], ["Arrêts", arrets]]);
+  const tout = [];
+  for (const e of t.etapes) {
+    tout.push(...e.coords);
+    if (e.type !== "transport") {
+      L.polyline(e.coords, { color: e.couleur, weight: 4, dashArray: "3 9" }).addTo(laCarte);
+      continue;
+    }
+    L.polyline(e.coords, { color: e.couleur, weight: 6, opacity: .95 }).addTo(laCarte)
+      .bindPopup(el("strong", "", e.ligne + " · direction " + e.direction));
+    const noms = [e.de, ...e.arrets_intermediaires, e.a];
+    e.coords.forEach((c, i) => L.circleMarker(c, {
+      radius: i === 0 || i === noms.length - 1 ? 6 : 4, color: e.couleur, weight: 2, fillColor: "#fff", fillOpacity: 1,
+    }).addTo(laCarte).bindPopup(el("div", "", noms[i] + " · " + e.ligne)));
+  }
+  L.marker(tout[0], { icon: pastille("A", "#10233F"), title: t.depart }).addTo(laCarte).bindPopup(el("strong", "", t.depart));
+  L.marker(tout[tout.length - 1], { icon: pastille("B", "#10233F"), title: t.arrivee }).addTo(laCarte).bindPopup(el("strong", "", t.arrivee));
+  laCarte.fitBounds(tout, { padding: [30, 30], maxZoom: 15 });
+  document.getElementById("carte-info").textContent =
+    "Tracé simplifié entre les arrêts (OpenStreetMap). Durées estimées, sans horaires réels.";
+}
+
+// --------------------------------------------------------------------------
+// Simulateur de taxi : même calcul que taxi.py (barème en millimes), pour rejouer la course,
+// changer l'heure ou les bagages et juger un prix annoncé sans repasser par le serveur.
+// --------------------------------------------------------------------------
+const estNuit = h => h >= 21 || h < 5;
+const texteDT = v => v.toFixed(3).replace(".", ",") + " DT";
+
+function prixCompteur(c, metres, attente, nuit, aeroport, bagages, clim, s) {
+  const base = (aeroport ? c.prise_aeroport : c.prise) + (Math.floor(metres / c.pas_m) + Math.floor(attente / c.pas_s)) * c.prix_pas;
+  const pct = 100 + (nuit ? s.majoration_nuit : 0) + (clim ? c.clim : 0);
+  return Math.floor(base * pct / 100 + 0.5) + (aeroport ? c.supplement_aeroport : 0) + bagages * s.bagage;
+}
+
+function estimationTaxi(t, heure, bagages) {
+  const s = t.simulation, nuit = estNuit(heure);
+  const periode = nuit ? "nuit" : (heure >= 7 && heure < 9) || (heure >= 17 && heure < 19) ? "pointe" : "jour";
+  const attentes = s.circulation[periode].map(f => s.roulage_s * f);
+  const ligne = (type, clim) => {
+    const p = attentes.map(a => prixCompteur(t.compteurs[type], s.metres, a, nuit, t.depart_aeroport, bagages, clim, s) / 1000);
+    return { nom: t.compteurs[type].nom + (clim ? " climatisé" : ""), bas: p[0], typique: p[1], haut: p[2] };
+  };
+  return { nuit, attentes, duree: [0, 2].map(i => Math.round((s.roulage_s + attentes[i]) / 60)),
+           lignes: [ligne("individuel", false), ligne("touristique", false), ligne("touristique", true)] };
+}
+
+// Fiches des données de transport, construites directement depuis les résultats d'outils :
+// le prix et les horaires officiels restent visibles même si le texte du modèle est approximatif.
+// Explicabilité (XAI), métriques de retrieval et métriques de génération d'une réponse, chacune à part.
+function ficheExplication(ex) {
+  const bloc = el("details", "xai");
+  bloc.appendChild(el("summary", "", "Pourquoi cette réponse ? Explicabilité et métriques"));
+  const pct = v => v == null ? "—" : Math.round(v * 100) + " %";
+  const mesure = (parent, valeur, libelle, classe = "") => {
+    const m = parent.appendChild(el("div", "mesure"));
+    m.appendChild(el("strong", classe, valeur)); m.appendChild(el("span", "", libelle));
+  };
+
+  // 1. Explicabilité (XAI)
+  bloc.appendChild(el("h4", "", "1. Explicabilité (XAI)"));
+  const x = ex.xai;
+  if (x.corrections_voix?.length) bloc.appendChild(el("p", "", "Question dictée, noms corrigés après la transcription : "
+    + x.corrections_voix.map(c => "« " + c.entendu + " » → " + c.corrige).join(", ") + "."));
+  if (x.intentions.length) bloc.appendChild(el("p", "", "Intentions détectées dans le message : " + x.intentions.join(", ") + "."));
+  if (x.decisions.length) {
+    const ul = bloc.appendChild(el("ul"));
+    for (const d of x.decisions) ul.appendChild(el("li", "", (NOMS_OUTILS[d.outil] || d.outil) + " — lancé par " + d.par
+      + " (" + d.pourquoi + ") · source : " + d.source + " · " + d.statut + (d.resultats ? ", " + d.resultats + " résultat(s)" : "")));
+  } else bloc.appendChild(el("p", "", "Aucune recherche : réponse rédigée par le modèle seul, sans données de la base."));
+  if (x.documents.length) {
+    bloc.appendChild(el("p", "", "Documents retrouvés, avec leur score et les mots de la question qui les ont fait remonter :"));
+    const ul = bloc.appendChild(el("ul"));
+    const max = Math.max(...x.documents.map(d => d.score), 0.01);
+    for (const d of x.documents) {
+      const li = ul.appendChild(el("li"));
+      const barre = li.appendChild(el("span", "barre")); barre.style.width = Math.round(60 * d.score / max) + "px";
+      li.append(d.titre + " · score " + d.score.toFixed(3) + " ");
+      for (const m of d.mots) li.appendChild(el("span", "mot", m));
+    }
+  }
+  if (x.chiffres.length) {
+    bloc.appendChild(el("p", "", "Origine des chiffres de la réponse :"));
+    const ul = bloc.appendChild(el("ul"));
+    for (const c of x.chiffres) {
+      const li = ul.appendChild(el("li", c.source ? "" : "alerte"));
+      li.textContent = c.chiffre + " → " + (c.source ? (NOMS_OUTILS[c.source] || c.source) : "non retrouvé dans les résultats");
+    }
+  }
+
+  // 2. Métriques de retrieval
+  bloc.appendChild(el("h4", "", "2. Métriques de retrieval"));
+  const r = ex.retrieval, g1 = bloc.appendChild(el("div", "mesures"));
+  mesure(g1, String(r.documents), "documents retrouvés");
+  mesure(g1, r.score_max == null ? "—" : r.score_max.toFixed(3), "score maximal");
+  mesure(g1, r.score_moyen == null ? "—" : r.score_moyen.toFixed(3), "score moyen");
+  mesure(g1, pct(r.part_pertinents), "au-dessus du seuil (" + r.seuil + ")");
+  mesure(g1, r.recherches_exactes_reussies + " / " + r.recherches_exactes, "recherches exactes réussies",
+         r.recherches_exactes && r.recherches_exactes_reussies === r.recherches_exactes ? "ok" : "");
+  if (r.echecs) mesure(g1, String(r.echecs), "recherche(s) en échec", "alerte");
+
+  // 3. Métriques de génération
+  bloc.appendChild(el("h4", "", "3. Métriques de génération"));
+  const g = ex.generation, g2 = bloc.appendChild(el("div", "mesures"));
+  mesure(g2, pct(g.fidelite), "fidélité : " + g.chiffres_justifies + " chiffre(s) justifié(s) sur " + g.chiffres,
+         g.fidelite == null ? "" : g.fidelite >= 0.9 ? "ok" : "alerte");
+  mesure(g2, String(g.lieux_hors_contexte.length), "lieu(x) cité(s) hors des résultats", g.lieux_hors_contexte.length ? "alerte" : "ok");
+  mesure(g2, pct(g.utilisation_contexte), "documents repris dans la réponse");
+  mesure(g2, g.pertinence_question == null ? "—" : g.pertinence_question.toFixed(2), "pertinence question / réponse");
+  const alertes = [...g.chiffres_non_justifies.map(c => "chiffre non justifié : " + c),
+                   ...g.lieux_hors_contexte.map(l => "lieu hors contexte : " + l)];
+  if (alertes.length) {
+    const ul = bloc.appendChild(el("ul"));
+    for (const a of alertes) ul.appendChild(el("li", "alerte", a));
+  }
+  return bloc;
+}
+
+function ficheLouage(r) {
+  const fiche = el("section", "trajet taxi");
+  fiche.setAttribute("aria-label", "Tarif officiel du louage");
+  const tete = fiche.appendChild(el("div", "trajet-tete"));
+  if (!r.trouve) {
+    tete.appendChild(el("strong", "", "Louage " + r.depart + " → " + r.arrivee));
+    tete.appendChild(el("span", "", "aucun tarif officiel publié"));
+    fiche.appendChild(el("p", "trajet-parcours", "Pas de prix estimé : demandez le tarif affiché à la station de louage."));
+    return fiche;
+  }
+  tete.appendChild(el("strong", "", texteDT(r.tarifs[0].prix_place_dt)));
+  tete.appendChild(el("span", "", "la place en louage"));
+  fiche.appendChild(el("p", "trajet-parcours", r.depart + " → " + r.arrivee));
+  if (r.tarifs.length > 1) {
+    const corps = fiche.appendChild(el("table")).appendChild(el("tbody"));
+    for (const t of r.tarifs) {
+      const tr = corps.appendChild(el("tr"));
+      tr.appendChild(el("td", "", t.de + " → " + t.vers));
+      tr.appendChild(el("td", "", texteDT(t.prix_place_dt)));
+    }
+  }
+  for (const note of [r.remarque, r.remarque_prix]) if (note) fiche.appendChild(el("p", "trajet-parcours", note));
+  const src = fiche.appendChild(el("p", "trajet-parcours", "Source : "));
+  const a = src.appendChild(el("a", "", "tarif officiel, ministère du Transport (PDF " + r.tarifs[0].gouvernorat + ")"));
+  a.href = r.tarifs[0].source; a.target = "_blank"; a.rel = "noopener";
+  return fiche;
+}
+
+function ficheTrain(r) {
+  const fiche = el("section", "trajet taxi");
+  fiche.setAttribute("aria-label", "Horaires de train");
+  const tete = fiche.appendChild(el("div", "trajet-tete"));
+  tete.appendChild(el("strong", "", "Train " + r.gare_depart + " → " + r.gare_arrivee));
+  tete.appendChild(el("span", "", r.trains.length ? r.nombre + " départ" + (r.nombre > 1 ? "s" : "") : "aucun train direct"));
+  if (r.trains.length) {
+    const table = fiche.appendChild(el("table"));
+    const th = table.appendChild(el("thead")).appendChild(el("tr"));
+    for (const t of ["Départ", "Arrivée", "Durée"]) th.appendChild(el("th", "", t));
+    const corps = table.appendChild(el("tbody"));
+    for (const t of r.trains) {
+      const tr = corps.appendChild(el("tr"));
+      tr.appendChild(el("td", "", t.depart.replace(":", " h ")));
+      tr.appendChild(el("td", "", t.arrivee.replace(":", " h ")));
+      tr.appendChild(el("td", "", Math.floor(t.duree_min / 60) + " h " + String(t.duree_min % 60).padStart(2, "0")));
+    }
+  } else if (r.destinations_depuis_depart?.length) {
+    fiche.appendChild(el("p", "trajet-parcours", "Trains directs depuis " + r.gare_depart + " : " + r.destinations_depuis_depart.join(", ") + "."));
+  }
+  const [a, m, j] = r.date_releve.split("-");
+  fiche.appendChild(el("p", "trajet-parcours", "Horaires SNCFT relevés pour le " + j + "/" + m + "/" + a + " : à confirmer en gare."));
+  return fiche;
+}
+
+function ficheTaxi(t) {
+  const fiche = el("section", "trajet taxi");
+  fiche.setAttribute("aria-label", "Simulateur de taxi");
+  const tete = fiche.appendChild(el("div", "trajet-tete"));
+  const gros = tete.appendChild(el("strong")), sous = tete.appendChild(el("span"));
+  fiche.appendChild(el("p", "trajet-parcours", t.depart + " → " + t.arrivee + " · " + String(t.distance_km).replace(".", ",") + " km"));
+  const reglages = fiche.appendChild(el("div", "ligne"));
+  const lab = (texte, champ) => { const l = reglages.appendChild(el("label", "ligne", texte)); l.appendChild(champ); return champ; };
+  const heure = lab("Départ à", el("select"));
+  for (let h = 0; h < 24; h++) heure.appendChild(el("option", "", h + " h")).value = h;
+  heure.value = t.heure;
+  const bagages = lab("Bagages de plus de 10 kg", el("input"));
+  Object.assign(bagages, { type: "number", min: 0, max: 9, value: t.bagages });
+  const table = fiche.appendChild(el("table"));
+  const pourPrix = fiche.appendChild(el("div", "ligne"));
+  pourPrix.appendChild(el("label", "", "Prix demandé par le chauffeur")).htmlFor = "taxi-demande-" + generation;
+  const demande = pourPrix.appendChild(el("input"));
+  Object.assign(demande, { type: "text", inputMode: "decimal", autocomplete: "off", id: "taxi-demande-" + generation, placeholder: "en DT",
+                           value: t.verdict ? t.verdict.prix_demande_dt : "" });
+  const choixTaxi = pourPrix.appendChild(el("select"));
+  ["Taxi jaune", "Taxi touristique", "Touristique climatisé"].forEach((n, i) => choixTaxi.appendChild(el("option", "", n)).value = i);
+  choixTaxi.setAttribute("aria-label", "Taxi utilisé");
+  const avis = fiche.appendChild(el("div"));
+  avis.setAttribute("aria-live", "polite");
+  const parPlace = fiche.appendChild(el("p", "petit"));
+  const conseils = fiche.appendChild(el("ul"));
+  t.conseils.forEach(c => conseils.appendChild(el("li", "", c)));
+  fiche.appendChild(el("p", "petit", "Prix calculés avec le " + t.source + ". Circulation estimée selon l'heure, sans trafic en direct."));
+
+  const maj = () => {
+    const h = +heure.value, b = Math.max(0, Math.min(9, +bagages.value || 0)), e = estimationTaxi(t, h, b);
+    gros.textContent = texteDT(e.lignes[0].typique);
+    sous.textContent = "taxi jaune au compteur · " + e.duree[0] + " à " + e.duree[1] + " min" + (e.nuit ? " · tarif de nuit" : "")
+                     + (t.depart_aeroport ? " · départ aéroport" : "");
+    table.replaceChildren();
+    const th = table.appendChild(el("tr"));
+    ["Taxi", "Prix au compteur"].forEach(x => th.appendChild(el("th", "", x)));
+    for (const l of e.lignes) {
+      const tr = table.appendChild(el("tr"));
+      tr.appendChild(el("td", "", l.nom));
+      tr.appendChild(el("td", "", texteDT(l.bas) + " – " + texteDT(l.haut)));
+    }
+    const louage = typeof t.louage === "object" ? "Louage : " + texteDT(t.louage.prix_place_dt) + " la place (" + (t.louage.source || "tarif publié") + ")."
+                                               : "Louage : tarif non disponible pour ce trajet.";
+    const ecart = (b - t.bagages) * t.simulation.bagage / 1000;  // bagages changés dans la fiche
+    parPlace.textContent = "Par place, s'il existe une ligne : taxi collectif " + texteDT(t.prix_par_place.taxi_collectif_dt + ecart)
+      + ", transport rural " + texteDT(t.prix_par_place.transport_rural_dt + ecart) + ". " + louage;
+    avis.replaceChildren();
+    const prix = parseFloat(String(demande.value).replace(",", "."));
+    if (prix > 0) {
+      const l = e.lignes[+choixTaxi.value], marge = t.simulation.marge_abus;
+      const niveau = prix <= l.haut ? "normal" : prix <= l.haut * (1 + marge) ? "cher" : "abus";
+      const boite = avis.appendChild(el("div", "verdict " + niveau));
+      boite.appendChild(el("strong", "", { normal: "Prix normal", cher: "Un peu cher", abus: "Abus probable" }[niveau]));
+      boite.appendChild(el("span", "", texteDT(prix) + " demandés pour un compteur attendu entre " + texteDT(l.bas) + " et " + texteDT(l.haut)
+        + (niveau === "normal" ? "." : niveau === "cher" ? " : demandez le compteur." : " : exigez le compteur ou changez de taxi.")));
+    }
+    // La course n'est rejouée que si l'heure, les bagages ou le taxi changent (pas en tapant un prix).
+    const cle = [h, b, choixTaxi.value].join();
+    if (cle !== fiche.dataset.reglage) {
+      fiche.dataset.reglage = cle;
+      fiche.reglage = { heure: h, bagages: b, type: +choixTaxi.value };
+      fiche.dispatchEvent(new CustomEvent("taxi", { detail: fiche.reglage }));
+    }
+  };
+  [heure, bagages, demande, choixTaxi].forEach(c => c.addEventListener("input", maj));
+  if (t.verdict) choixTaxi.value = { individuel: 0, touristique: 1, touristique_climatise: 2 }[Object.keys(t.prix_taxi).find(k => t.prix_taxi[k].nom === t.verdict.reference)] ?? 0;
+  maj();
+  return fiche;
+}
+
+const ICONE_TAXI = '<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="11" width="26" height="12" rx="4" fill="#E3A72F" stroke="#10233F" stroke-width="2"/><path d="M8 11l3-5h10l3 5" fill="#E3A72F" stroke="#10233F" stroke-width="2"/><circle cx="10" cy="24" r="3" fill="#10233F"/><circle cx="22" cy="24" r="3" fill="#10233F"/><rect x="13" y="3" width="6" height="3" fill="#10233F"/></svg>';
+
+// Course animée : le taxi suit le tracé et le compteur avance comme dans la voiture (accéléré).
+function afficherTaxi(t, fiche) {
+  if (!window.L) return;
+  const laCarte = nouvelleCarte([["Distance", String(t.distance_km).replace(".", ",") + " km"],
+                                 ["Durée", t.duree_min.bas + "–" + t.duree_min.haut + " min"], ["Compteur", "0,900 DT"]]), gen = generation;
+  const trace = t.trace;
+  L.polyline(trace, { color: "#1B4F9C", weight: 5, opacity: .85 }).addTo(laCarte);
+  L.marker(t.points.depart, { icon: pastille("A", "#10233F"), title: t.depart }).addTo(laCarte).bindPopup(el("strong", "", t.depart));
+  L.marker(t.points.arrivee, { icon: pastille("B", "#10233F"), title: t.arrivee }).addTo(laCarte).bindPopup(el("strong", "", t.arrivee));
+  laCarte.fitBounds(trace, { padding: [30, 30], maxZoom: 15 });
+  const voiture = L.marker(trace[0], { icon: L.divIcon({ html: ICONE_TAXI, className: "", iconSize: [32, 32] }), title: "Taxi", zIndexOffset: 1000 }).addTo(laCarte);
+  // Longueurs cumulées du tracé, pour placer le taxi à une fraction donnée de la course.
+  const cumul = [0];
+  for (let i = 1; i < trace.length; i++) cumul.push(cumul[i - 1] + laCarte.distance(trace[i - 1], trace[i]));
+  const position = f => {
+    const d = f * cumul[cumul.length - 1];
+    let i = cumul.findIndex(c => c >= d);
+    if (i <= 0) return trace[Math.max(0, i)];
+    const k = (d - cumul[i - 1]) / ((cumul[i] - cumul[i - 1]) || 1);
+    return [trace[i - 1][0] + k * (trace[i][0] - trace[i - 1][0]), trace[i - 1][1] + k * (trace[i][1] - trace[i - 1][1])];
+  };
+  const info = document.getElementById("carte-info"), afficheur = document.getElementById("c-etapes");
+  afficheur.replaceChildren(el("span", "compteur-taxi", "0,000 DT"));
+  let reglage = fiche?.reglage || { heure: t.heure, bagages: t.bagages, type: 0 }, depart = 0, raf = 0;
+  const DUREE_MS = 15000;
+  const image = maintenant => {
+    if (gen !== generation) return cancelAnimationFrame(raf);
+    const f = Math.min(1, (maintenant - depart) / DUREE_MS), e = estimationTaxi(t, reglage.heure, reglage.bagages);
+    const type = ["individuel", "touristique", "touristique"][reglage.type], clim = reglage.type === 2;
+    // Bagages comptés à l'arrivée, comme le chauffeur les ajoute au compteur.
+    const prix = prixCompteur(t.compteurs[type], f * t.simulation.metres, f * e.attentes[1], e.nuit, t.depart_aeroport, f === 1 ? reglage.bagages : 0, clim, t.simulation);
+    voiture.setLatLng(position(f));
+    afficheur.firstChild.textContent = texteDT(prix / 1000);
+    info.textContent = f < 1 ? "Course simulée (accélérée) : " + (f * t.distance_km).toFixed(1).replace(".", ",") + " km parcourus."
+                             : "Prix à l'arrivée, circulation typique à " + reglage.heure + " h. Cliquez sur la carte pour rejouer la course.";
+    if (f < 1) raf = requestAnimationFrame(image);
+  };
+  const rejouer = () => { cancelAnimationFrame(raf); depart = performance.now(); raf = requestAnimationFrame(image); };
+  laCarte.once("click", function relancer() { if (gen === generation) { rejouer(); laCarte.once("click", relancer); } });
+  fiche?.addEventListener("taxi", ev => { reglage = ev.detail; if (gen === generation) rejouer(); });
+  rejouer();
+}
+
+const COULEURS_JOUR = ["#1B4F9C", "#B4532A", "#1D7A8C", "#8E44AD", "#5A7D2A", "#10233F", "#D81B60"];
+
+// Carte OpenStreetMap (Leaflet) avec tracé routier OSRM : deux services gratuits, sans clé.
+// Le panneau montre toujours le dernier itinéraire calculé.
+async function afficherCarte(points, hotels = []) {
+  if (!window.L) return;
+  const info = document.getElementById("carte-info");
+  const laCarte = nouvelleCarte([["Route réelle", "…"], ["Conduite", "…"], ["Étapes", points.length]]), gen = generation;
+
+  const coords = points.map(p => [p.lat, p.lon]);
+  points.forEach((p, i) => {
+    const bulle = document.createElement("div");
+    bulle.appendChild(document.createElement("strong")).textContent = (i + 1) + ". " + p.nom;
+    bulle.appendChild(document.createElement("div")).textContent =
+      (p.jour ? "Jour " + p.jour + " · " : "") + p.ville + " · visite " + p.duree_visite_h + " h";
+    L.marker(coords[i], { icon: pastille(i + 1, COULEURS_JOUR[((p.jour || 1) - 1) % COULEURS_JOUR.length]), title: p.nom })
+      .addTo(laCarte).bindPopup(bulle);
+  });
+  laCarte.fitBounds(coords.concat(marqueursHotels(hotels, laCarte)), { padding: [30, 30], maxZoom: 13 });
+  const legende = (points.some(p => p.jour > 1) ? " Une couleur de pastille par journée." : "")
+                + (hotels.length ? " H : hôtels trouvés." : "");
+  if (points.length < 2) { info.textContent = ""; return; }
+
+  // Tracé provisoire à vol d'oiseau, remplacé par la route réelle si OSRM répond.
+  const droit = L.polyline(coords, { color: "#47566B", dashArray: "6 8" }).addTo(laCarte);
+  info.textContent = "Calcul du tracé routier…";
+  try {
+    const trajet = points.map(p => p.lon + "," + p.lat).join(";");
+    const rep = await fetch("https://router.project-osrm.org/route/v1/driving/" + trajet +
+                            "?overview=full&geometries=geojson", { signal: AbortSignal.timeout(20000) });
+    const route = (await rep.json()).routes[0];
+    if (gen !== generation) return;  // un itinéraire plus récent a remplacé celui-ci
+    droit.remove();
+    L.geoJSON(route.geometry, { style: { color: "#1B4F9C", weight: 5, opacity: .9 } }).addTo(laCarte);
+    const minutes = Math.round(route.duration / 60);
+    document.getElementById("c-km").textContent = Math.round(route.distance / 1000) + " km";
+    document.getElementById("c-duree").textContent =
+      minutes < 60 ? minutes + " min" : Math.floor(minutes / 60) + " h " + String(minutes % 60).padStart(2, "0");
+    info.textContent = "Tracé calculé par OSRM sur les données OpenStreetMap." + legende;
+  } catch {
+    if (gen !== generation) return;
+    document.getElementById("c-km").textContent = document.getElementById("c-duree").textContent = "—";
+    info.textContent = "Tracé à vol d'oiseau (calcul routier indisponible)." + legende;
+  }
+}
+
+// Bandeau « Votre voyage » : les valeurs que l'assistant a retenues (il ne les redemande pas).
+function afficherMemoire(etat) {
+  const zone = document.getElementById("memoire");
+  zone.textContent = "";
+  const entrees = Object.entries(etat || {});
+  zone.hidden = !entrees.length;
+  if (!entrees.length) return;
+  zone.appendChild(el("p", "memoire-titre", "Votre voyage"));
+  for (const [cle, valeur] of entrees) {
+    const bloc = zone.appendChild(el("div"));
+    bloc.appendChild(el("dt", "", cle));
+    bloc.appendChild(el("dd", "", valeur));
+  }
+}
+
+const NOMS_OUTILS = {
+  rechercher_lieux: "recherche de lieux", calculer_trajet: "calcul de trajet", planifier_itineraire: "planification",
+  rechercher_hotels: "hôtels", rechercher_restaurants: "restaurants", trajet_transport_commun: "transport en commun",
+  lignes_transport: "lignes de métro", offres_hotels: "prix d'hôtels en direct", location_voiture: "location de voiture",
+  convertir_devise: "taux de change", estimer_taxi: "simulateur de taxi", tarif_louage: "tarifs des louages",
+  horaires_train: "horaires de train", rechercher_infos_transport: "fiches pratiques de transport",
+};
+
+// Lit la réponse NDJSON du serveur et met à jour le message d'attente ; renvoie l'événement « fin ».
+async function lireFlux(rep, attente, premierEvenement) {
+  const lecteur = rep.body.getReader(), decodeur = new TextDecoder();
+  attente.textContent = "";
+  const etat = attente.appendChild(el("p", "etat-flux", "Gemma réfléchit…"));
+  const brouillon = attente.appendChild(el("div", "brouillon"));
+  const etapes = [];
+  let tampon = "";
+  for (;;) {
+    const { value, done } = await lecteur.read();
+    if (value) tampon += decodeur.decode(value, { stream: true });
+    let fin = tampon.indexOf("\n");
+    while (fin >= 0) {
+      const ligne = tampon.slice(0, fin).trim();
+      tampon = tampon.slice(fin + 1);
+      fin = tampon.indexOf("\n");
+      if (!ligne) continue;
+      const ev = JSON.parse(ligne);
+      premierEvenement();
+      if (ev.type === "fin") return ev;
+      if (ev.type === "outil") {
+        etapes.push((NOMS_OUTILS[ev.nom] || ev.nom) + (ev.erreur ? " (échec)" : ""));
+        etat.textContent = "Recherche : " + etapes.join(" · ");
+      } else if (ev.type === "texte") {
+        brouillon.textContent += ev.delta;
+      } else if (ev.type === "efface") {
+        brouillon.textContent = "";
+      }
+    }
+    if (done) throw new Error("réponse interrompue");
+  }
+}
+
+async function envoyer(message, vocal = false) {
+  message = message.trim();
+  if ((!message && !pieces.length) || occupe) return;
+  occupe = true;
+  boutonsEnvoi.forEach(b => b.disabled = true);
+  document.querySelectorAll("[data-envoi] input[type=text]").forEach(i => i.value = "");
+  const fichiers = pieces.map(({ nom, type, donnees, texte }) => texte !== undefined ? { nom, texte } : { nom, type, donnees });
+  const bulle = ajouter("user", message);
+  if (pieces.length) {
+    const joints = bulle.appendChild(el("div", "joints"));
+    for (const p of pieces) {
+      if (p.apercu) { const img = joints.appendChild(el("img")); img.src = p.apercu; img.alt = p.nom; }
+      else { const s = joints.appendChild(el("span")); s.append(iconeFichier(), p.nom); }
+    }
+    pieces = [];
+    afficherPieces();
+  }
+  const attente = ajouter("assistant attente", "Recherche dans la base et planification… (jusqu'à quelques minutes)");
+  // On amène à l'écran la question qui vient d'être posée (et la réponse qui suit), pas le haut de
+  // la conversation : sinon chaque envoi ramenait au premier message.
+  if (document.querySelectorAll("#fil .msg").length <= 2) document.getElementById("assistant").scrollIntoView();
+  else bulle.scrollIntoView({ block: "start" });
+  const session = sessionId;
+  // voix : le serveur corrige les noms de lieux mal transcrits par Whisper (« sauce » -> Sousse).
+  const corps = JSON.stringify({ session_id: session, message, fichiers, voix: vocal });
+  let reponse, recu = false;
+  try {
+    // Réponse en flux : outils appelés et texte affichés au fur et à mesure.
+    const rep = await fetch("/api/chat/flux", { method: "POST", headers: { "Content-Type": "application/json" }, body: corps });
+    if (rep.status === 413) throw new Error("fichiers trop lourds");
+    if (!rep.ok || !rep.body) throw new Error("HTTP " + rep.status);
+    reponse = await lireFlux(rep, attente, () => { recu = true; });
+  } catch (e) {
+    if (!recu && e.message !== "fichiers trop lourds") {
+      // Le flux n'a pas démarré (ancien serveur, proxy…) : la requête classique prend le relais.
+      try {
+        const rep = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: corps });
+        if (!rep.ok) throw new Error("HTTP " + rep.status);
+        reponse = await rep.json();
+      } catch (e2) { e = e2; }
+    }
+    reponse ??= { texte: "Le serveur ne répond pas (" + e.message + ").", outils: [], erreur: true };
+  }
+  if (session === sessionId) {  // sinon : conversation réinitialisée entre-temps
+    if (reponse.corrections?.length)
+      bulle.appendChild(el("span", "compris", "Compris : « " + reponse.message + " »"));
+    afficherReponse(attente, reponse);
+    if (reponse.etat) afficherMemoire(reponse.etat);
+    // Question posée à la voix : la réponse est lue à voix haute.
+    if (vocal && !reponse.erreur) lire(reponse.texte, attente.querySelector(".ecouter"));
+  }
+  occupe = false;
+  boutonsEnvoi.forEach(b => b.disabled = false);
+}
+
+// --------------------------------------------------------------------------
+// Pièces jointes : les images sont réduites dans le navigateur puis envoyées au modèle (Gemma lit
+// les images) ; les PDF et fichiers texte sont convertis en texte ici, avec pdf.js (open source).
+// --------------------------------------------------------------------------
+const URL_PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/";
+const MAX_PIECES = 5, COTE_MAX_IMAGE = 1600;
+const EXTENSIONS_TEXTE = /\.(txt|csv|json|md|gpx|kml|xml)$/i;
+const champFichier = document.getElementById("fichier");
+const formMessage = document.querySelector("form.message");
+let pieces = [];
+
+// Icône « fichier » (lucide file-text, 16 px, trait 1,5), à la place d'un emoji.
+function iconeFichier() {
+  const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("class", "icone"); svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "currentColor"); svg.setAttribute("stroke-width", "1.5");
+  svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round");
+  for (const d of ["M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z", "M14 3v5h5", "M9 13h6M9 17h6"]) {
+    const p = document.createElementNS(ns, "path"); p.setAttribute("d", d); svg.appendChild(p);
+  }
+  return svg;
+}
+
+function afficherPieces() {
+  const zone = document.getElementById("pieces");
+  zone.textContent = "";
+  zone.hidden = !pieces.length;
+  pieces.forEach((p, i) => {
+    const puce = zone.appendChild(el("span", "piece"));
+    if (p.apercu) { const img = puce.appendChild(el("img")); img.src = p.apercu; img.alt = ""; }
+    if (!p.apercu) puce.appendChild(iconeFichier());
+    puce.appendChild(el("span", "", p.nom)).title = p.nom;
+    const retirer = puce.appendChild(el("button", "", "×"));
+    retirer.type = "button";
+    retirer.setAttribute("aria-label", "Retirer " + p.nom);
+    retirer.addEventListener("click", () => { pieces.splice(i, 1); afficherPieces(); });
+  });
+}
+
+// Réduit une image à 1600 px de côté au plus, en JPEG : plus léger à envoyer, suffisant pour le modèle.
+async function lireImage(fichier) {
+  let image;
+  try { image = await createImageBitmap(fichier); }
+  catch { throw new Error("image illisible par le navigateur (" + fichier.name + ")"); }
+  const echelle = Math.min(1, COTE_MAX_IMAGE / Math.max(image.width, image.height));
+  const toile = document.createElement("canvas");
+  toile.width = Math.round(image.width * echelle);
+  toile.height = Math.round(image.height * echelle);
+  toile.getContext("2d").drawImage(image, 0, 0, toile.width, toile.height);
+  const url = toile.toDataURL("image/jpeg", 0.85);
+  return { nom: fichier.name, type: "image/jpeg", donnees: url.split(",")[1], apercu: url };
+}
+
+async function lirePdf(fichier) {
+  const pdfjs = await import(URL_PDFJS + "pdf.min.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = URL_PDFJS + "pdf.worker.min.mjs";
+  const doc = await pdfjs.getDocument({ data: await fichier.arrayBuffer() }).promise;
+  const pages = [];
+  for (let n = 1; n <= Math.min(doc.numPages, 50); n++) {
+    const contenu = await (await doc.getPage(n)).getTextContent();
+    pages.push(contenu.items.map(t => t.str + (t.hasEOL ? "\n" : " ")).join(""));
+  }
+  const texte = pages.join("\n\n").trim();
+  if (!texte) throw new Error(fichier.name + " ne contient pas de texte (PDF scanné ?) : envoyez plutôt une photo des pages");
+  return { nom: fichier.name, texte };
+}
+
+async function ajouterFichiers(liste) {
+  for (const fichier of liste) {
+    if (pieces.length >= MAX_PIECES) { etatVoix(MAX_PIECES + " fichiers au maximum par message."); break; }
+    try {
+      etatVoix("Lecture de " + fichier.name + "…");
+      if (fichier.type.startsWith("image/")) pieces.push(await lireImage(fichier));
+      else if (fichier.type === "application/pdf" || /\.pdf$/i.test(fichier.name)) pieces.push(await lirePdf(fichier));
+      else if (fichier.type.startsWith("text/") || EXTENSIONS_TEXTE.test(fichier.name)) pieces.push({ nom: fichier.name, texte: await fichier.text() });
+      else throw new Error("type non pris en charge (" + fichier.name + ") : images, PDF ou fichiers texte");
+      etatVoix("");
+    } catch (e) {
+      etatVoix("Fichier refusé : " + e.message + ".");
+    }
+    afficherPieces();
+  }
+}
+
+document.getElementById("joindre").addEventListener("click", () => champFichier.click());
+champFichier.addEventListener("change", () => { ajouterFichiers([...champFichier.files]); champFichier.value = ""; });
+// Glisser-déposer sur la zone de saisie, et collage d'une image (Ctrl+V) dans le champ.
+formMessage.addEventListener("dragover", e => { e.preventDefault(); formMessage.classList.add("depot"); });
+formMessage.addEventListener("dragleave", () => formMessage.classList.remove("depot"));
+formMessage.addEventListener("drop", e => {
+  e.preventDefault();
+  formMessage.classList.remove("depot");
+  ajouterFichiers([...e.dataTransfer.files]);
+});
+document.getElementById("message").addEventListener("paste", e => {
+  const images = [...e.clipboardData.files].filter(f => f.type.startsWith("image/"));
+  if (images.length) { e.preventDefault(); ajouterFichiers(images); }
+});
+
+// --------------------------------------------------------------------------
+// Langue des signes ASL à la webcam (mots de voyage ou lettres), entièrement dans le navigateur.
+// 0. Mots et lettres en mouvement : points des mains et du buste (MediaPipe) sur la durée du signe, classés
+//    par le réseau de outils/asl/entrainer.py (asl_modele.json), calcul refait ici en JavaScript.
+// 1. MediaPipe HandLandmarker (Google, Apache 2.0) repère les 21 points de la main.
+// 2. Le CNN de SignFrame AI (github.com/tayyabastack/signframe-ai) classe l'image de la main,
+//    recadrée, en gris, 28×28, parmi 24 lettres (J et Z exclues) ; poids convertis par
+//    outils/convertir_signframe.py, calcul refait ici en JavaScript.
+// 3. « Mes signes » : exemples enregistrés par l'utilisateur, comparés par plus proches voisins
+//    sur les points de la main ; ils priment sur le CNN quand ils sont nets.
+// 4. Stabilisation reprise de SignFrame : 9 votes sur 12 images, confiance ≥ 0,65.
+// --------------------------------------------------------------------------
+const URL_MEDIAPIPE = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+const MODELE_MAIN = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+const LETTRES_ASL = "ABCDEFGHIKLMNOPQRSTUVWXY";
+const MODELE_POSE = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
+const OS_MAIN = [[0, 1, 2, 3, 4], [0, 5, 6, 7, 8], [5, 9, 10, 11, 12], [9, 13, 14, 15, 16], [13, 17, 18, 19, 20], [0, 17]];
+const CLE_EXEMPLES = "signes-exemples-v1";
+const panneauSignes = document.getElementById("signes");
+const videoSignes = document.getElementById("signes-video");
+const traceSignes = document.getElementById("signes-trace");
+let detecteurMain = null, cnnSignes = null, fluxCamera = null, boucleSignes = 0, derniereImage = -1;
+let texteSigne = "", derniereAjoutee = null, apprentissage = null;
+
+function chargerDetecteurMain() {
+  return detecteurMain ??= (async () => {
+    const { FilesetResolver, HandLandmarker } = await import(URL_MEDIAPIPE + "/vision_bundle.mjs");
+    const fichiers = await FilesetResolver.forVisionTasks(URL_MEDIAPIPE + "/wasm");
+    const options = delegate => ({ baseOptions: { modelAssetPath: MODELE_MAIN, delegate }, runningMode: "VIDEO", numHands: 1 });
+    try { return await HandLandmarker.createFromOptions(fichiers, options("GPU")); }
+    catch { return HandLandmarker.createFromOptions(fichiers, options("CPU")); }
+  })().catch(e => { detecteurMain = null; throw e; });
+}
+
+function chargerCnn() {
+  return cnnSignes ??= fetch("/signes_cnn.json").then(r => {
+    if (!r.ok) throw new Error("poids du modèle introuvables (HTTP " + r.status + ")");
+    return r.json();
+  }).then(m => {
+    const couches = {};
+    for (const [nom, { donnees }] of Object.entries(m.couches)) {
+      const octets = Uint8Array.from(atob(donnees), c => c.charCodeAt(0));
+      couches[nom] = new Float32Array(octets.buffer);
+    }
+    return { lettres: m.lettres, couches };
+  }).catch(e => { cnnSignes = null; throw e; });
+}
+
+// Convolution 3×3 (marge 1) + ReLU + max-pooling 2×2. x : C×H×W, w : S×C×3×3.
+function convReluPool(x, C, H, W, w, b) {
+  const S = b.length, y = new Float32Array(S * H * W);
+  for (let s = 0; s < S; s++) for (let i = 0; i < H; i++) for (let j = 0; j < W; j++) {
+    let v = b[s];
+    for (let c = 0; c < C; c++) for (let di = 0; di < 3; di++) {
+      const ii = i + di - 1;
+      if (ii < 0 || ii >= H) continue;
+      for (let dj = 0; dj < 3; dj++) {
+        const jj = j + dj - 1;
+        if (jj >= 0 && jj < W) v += w[((s * C + c) * 3 + di) * 3 + dj] * x[(c * H + ii) * W + jj];
+      }
+    }
+    y[(s * H + i) * W + j] = v > 0 ? v : 0;
+  }
+  const h = H / 2, l = W / 2, z = new Float32Array(S * h * l);
+  for (let s = 0; s < S; s++) for (let i = 0; i < h; i++) for (let j = 0; j < l; j++) {
+    const o = (s * H + 2 * i) * W + 2 * j;
+    z[(s * h + i) * l + j] = Math.max(y[o], y[o + 1], y[o + W], y[o + W + 1]);
+  }
+  return z;
+}
+
+function dense(x, w, b, relu) {
+  const n = b.length, m = x.length, y = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    let v = b[i];
+    for (let k = 0; k < m; k++) v += w[i * m + k] * x[k];
+    y[i] = relu && v < 0 ? 0 : v;
+  }
+  return y;
+}
+
+// Probabilités des 24 lettres pour une image 28×28 en gris (valeurs 0..1).
+function predireCnn(modele, image) {
+  const c = modele.couches;
+  let x = convReluPool(image, 1, 28, 28, c["features.0.weight"], c["features.0.bias"]);
+  x = convReluPool(x, 32, 14, 14, c["features.3.weight"], c["features.3.bias"]);
+  x = dense(x, c["classifier.1.weight"], c["classifier.1.bias"], true);
+  const z = dense(x, c["classifier.4.weight"], c["classifier.4.bias"], false);
+  const max = Math.max(...z), e = z.map(v => Math.exp(v - max)), somme = e.reduce((a, v) => a + v, 0);
+  return e.map(v => v / somme);
+}
+
+// Recadrage identique à SignFrame (get_hand_bbox + preprocess_hand) : carré autour de la main,
+// marge 25 %, 80 px au moins, bords recopiés hors de l'image, gris, réduction à 28×28 par moyenne.
+function imageMain(pixels, L, H, points) {
+  const xs = points.map(p => p.x * L), ys = points.map(p => p.y * H);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  const cote = Math.max(Math.round(Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) * 1.25), 80);
+  const x1 = Math.round(cx - cote / 2), y1 = Math.round(cy - cote / 2);
+  const somme = new Float32Array(784), nombre = new Float32Array(784);
+  for (let j = 0; j < cote; j++) {
+    const sy = Math.min(H - 1, Math.max(0, y1 + j)), ligne = Math.floor(j * 28 / cote) * 28;
+    for (let i = 0; i < cote; i++) {
+      const sx = Math.min(L - 1, Math.max(0, x1 + i)), o = (sy * L + sx) * 4, k = ligne + Math.floor(i * 28 / cote);
+      somme[k] += 0.299 * pixels[o] + 0.587 * pixels[o + 1] + 0.114 * pixels[o + 2];
+      nombre[k]++;
+    }
+  }
+  return { image: somme.map((v, k) => v / nombre[k] / 255), cadre: [x1, y1, cote] };
+}
+
+// Points de la main normalisés pour « Mes signes » : poignet à l'origine, unité = longueur de la
+// paume, main gauche ramenée en main droite.
+function vecteurMain(points, L, H, gauche) {
+  const o = points[0], r = points[9];
+  const unite = Math.hypot((r.x - o.x) * L, (r.y - o.y) * H) || 1;
+  return points.flatMap(p => [(gauche ? -1 : 1) * (p.x - o.x) * L / unite, (p.y - o.y) * H / unite, (p.z - o.z) * L / unite]);
+}
+
+function lireExemples() {
+  try { return JSON.parse(localStorage.getItem(CLE_EXEMPLES)) || {}; } catch { return {}; }
+}
+function ecrireExemples(exemples) {
+  try { localStorage.setItem(CLE_EXEMPLES, JSON.stringify(exemples)); return true; } catch { return false; }
+}
+let exemplesSignes = lireExemples();
+
+// k plus proches voisins. Distance moyenne par point, en longueurs de paume ; au-delà de 0,35,
+// la main ne ressemble à aucun exemple.
+function predireExemples(vecteur, k = 5, seuil = 0.35) {
+  const voisins = [];
+  for (const [lettre, liste] of Object.entries(exemplesSignes)) for (const ex of liste) {
+    let d = 0;
+    for (let i = 0; i < ex.length; i++) d += (ex[i] - vecteur[i]) ** 2;
+    voisins.push([Math.sqrt(d / 21), lettre]);
+  }
+  if (!voisins.length) return null;
+  voisins.sort((a, b) => a[0] - b[0]);
+  const proches = voisins.slice(0, k).filter(([d]) => d <= seuil);
+  if (!proches.length) return null;
+  const votes = {};
+  for (const [, lettre] of proches) votes[lettre] = (votes[lettre] || 0) + 1;
+  const [lettre, n] = Object.entries(votes).sort((a, b) => b[1] - a[1])[0];
+  return { lettre, confiance: n / Math.min(k, voisins.length), source: "mes signes" };
+}
+
+function reconnaitreLettre(modeleCnn, pixels, L, H, points, gauche) {
+  const mode = document.getElementById("signes-mode").value;
+  const { image, cadre } = imageMain(pixels, L, H, points);
+  let resultat = null;
+  if (mode !== "cnn") {
+    const perso = predireExemples(vecteurMain(points, L, H, gauche));
+    if (perso && (mode === "knn" || perso.confiance >= 0.6)) resultat = perso;
+  }
+  if (!resultat && mode !== "knn" && modeleCnn) {
+    const p = predireCnn(modeleCnn, image);
+    const i = p.indexOf(Math.max(...p));
+    resultat = { lettre: modeleCnn.lettres[i], confiance: p[i], source: "modèle" };
+  }
+  return { ...(resultat || { lettre: null, confiance: 0, source: "" }), cadre };
+}
+
+class Stabilisateur {
+  constructor(fenetre = 12, votes = 9, seuil = 0.65) { Object.assign(this, { fenetre, votes, seuil, historique: [] }); }
+  ajouter(lettre, confiance) {
+    this.historique.push(lettre && confiance >= this.seuil ? lettre : null);
+    if (this.historique.length > this.fenetre) this.historique.shift();
+    const compte = {};
+    for (const l of this.historique) if (l) compte[l] = (compte[l] || 0) + 1;
+    const meilleure = Object.entries(compte).sort((a, b) => b[1] - a[1])[0];
+    return meilleure && meilleure[1] >= this.votes ? meilleure[0] : null;
+  }
+  vider() { this.historique = []; }
+}
+const stabilisateur = new Stabilisateur();
+let lettreStable = null;
+
+function afficherTexteSigne() { document.getElementById("signes-texte").textContent = texteSigne; }
+function ajouterLettre(lettre) { if (lettre) { texteSigne += lettre; afficherTexteSigne(); } }
+
+function afficherAppris() {
+  const resume = Object.entries(exemplesSignes).filter(([, l]) => l.length).map(([lettre, l]) => lettre + " (" + l.length + ")");
+  document.getElementById("signes-appris").textContent = resume.length ? "Lettres apprises : " + resume.join(", ") : "Aucun exemple enregistré.";
+}
+
+function dessinerMain(ctx, points, L, H, cadre, couleur) {
+  ctx.strokeStyle = couleur; ctx.lineWidth = 3; ctx.fillStyle = "#FFFFFF";
+  for (const chaine of OS_MAIN) {
+    ctx.beginPath();
+    chaine.forEach((n, i) => ctx[i ? "lineTo" : "moveTo"](points[n].x * L, points[n].y * H));
+    ctx.stroke();
+  }
+  for (const p of points) { ctx.beginPath(); ctx.arc(p.x * L, p.y * H, 4, 0, 7); ctx.fill(); }
+  ctx.setLineDash([8, 6]); ctx.strokeRect(...cadre, cadre[2]); ctx.setLineDash([]);
+}
+
+// ---- Modèle ASL : mots et lettres en mouvement ----
+const MOTS_FR = { "hello": "bonjour", "thankyou": "merci", "please": "s'il vous plaît", "yes": "oui", "no": "non", "help": "aide",
+  "want": "vouloir", "need": "besoin", "where": "où", "when": "quand", "how": "comment", "what": "quoi", "who": "qui", "hotel": "hôtel",
+  "restaurant": "restaurant", "beach": "plage", "desert": "désert", "mountain": "montagne", "museum": "musée", "city": "ville",
+  "travel": "voyager", "trip": "voyage", "visit": "visiter", "vacation": "vacances", "train": "train", "bus": "bus", "car": "voiture",
+  "airplane": "avion", "boat": "bateau", "money": "argent", "cheap": "pas cher", "expensive": "cher", "price": "prix", "eat": "manger",
+  "drink": "boire", "water": "eau", "coffee": "café", "family": "famille", "friend": "ami", "child": "enfant", "children": "enfants",
+  "today": "aujourd'hui", "tomorrow": "demain", "week": "semaine", "weekend": "week-end", "day": "jour", "night": "nuit",
+  "month": "mois", "walk": "marcher", "swim": "nager", "history": "histoire", "culture": "culture", "ticket": "billet", "go": "aller",
+  "like": "aimer", "one": "un", "two": "deux", "three": "trois", "four": "quatre", "sun": "soleil", "ocean": "mer", "room": "chambre",
+  "bed": "lit", "sleep": "dormir", "bathroom": "toilettes", "passport": "passeport", "shop": "magasin", "good": "bon", "bad": "mauvais",
+  "sorry": "désolé", "warm": "doux", "hot": "chaud", "cold": "froid", "summer": "été", "winter": "hiver", "camping": "camping",
+  "camel": "chameau", "old": "vieux", "quiet": "calme", "relax": "se détendre", "island": "île", "forest": "forêt", "north": "nord",
+  "south": "sud", "east": "est", "west": "ouest", "arrive": "arriver", "leave": "partir", "cancel": "annuler",
+  "plan": "organiser", "doctor": "médecin", "hospital": "hôpital", "policeman": "police", "medicine": "médicament",
+  "me": "moi", "you": "vous", "my": "mon" };
+const AIDES_SIGNES = {
+  mots: "Cadrez le visage, les épaules et les mains. Faites un signe ASL (moins de 4 s), puis baissez les mains hors de l'image : trois propositions apparaissent, choisissez la bonne.",
+  lettres: "Cadrez le visage et les épaules. Faites la lettre, puis baissez la main : trois propositions apparaissent. J et Z sont reconnues, mais ce modèle a appris sur une dizaine de vidéos par lettre seulement : pour épeler longtemps, essayez aussi SignFrame.",
+  image: "Alphabet ASL, une lettre à la fois, main bien éclairée devant un fond uni. J et Z demandent le mode « mouvement ». Pour répéter une lettre, baissez la main entre les deux.",
+};
+const POINTS_BUSTE = [0, 11, 12, 13, 14, 15, 16];  // nez, épaules, coudes, poignets
+let modeleAsl = null, detecteurPose = null, imagesSigne = [], debutSigne = 0, derniereMain = 0, choixAsl = [], preparation = null;
+const modeAsl = () => ["mots", "lettres"].includes(document.getElementById("signes-mode").value);
+const libelleAsl = classe => classe.length === 1 ? classe.toUpperCase() : (MOTS_FR[classe] || classe);
+
+function chargerAsl() {
+  return modeleAsl ??= fetch("/asl_modele.json").then(r => {
+    if (!r.ok) throw new Error("modèle ASL introuvable (HTTP " + r.status + ")");
+    return r.json();
+  }).then(m => {
+    const c = {};
+    for (const [nom, { donnees }] of Object.entries(m.couches)) c[nom] = new Float32Array(Uint8Array.from(atob(donnees), x => x.charCodeAt(0)).buffer);
+    document.getElementById("signes-vocabulaire").textContent =
+      m.mots.map(i => MOTS_FR[m.classes[i]] + " (" + m.classes[i] + ")").join(", ") + ".";
+    return { ...m, c };
+  }).catch(e => { modeleAsl = null; throw e; });
+}
+
+function chargerDetecteurPose() {
+  return detecteurPose ??= (async () => {
+    const { FilesetResolver, PoseLandmarker } = await import(URL_MEDIAPIPE + "/vision_bundle.mjs");
+    const fichiers = await FilesetResolver.forVisionTasks(URL_MEDIAPIPE + "/wasm");
+    const options = delegate => ({ baseOptions: { modelAssetPath: MODELE_POSE, delegate }, runningMode: "VIDEO" });
+    try { return await PoseLandmarker.createFromOptions(fichiers, options("GPU")); }
+    catch { return PoseLandmarker.createFromOptions(fichiers, options("CPU")); }
+  })().catch(e => { detecteurPose = null; throw e; });
+}
+
+// Points d'une image, en pixels : { mains: [gauche|null, droite|null], buste|null }. La main est rangée
+// d'après le poignet du buste le plus proche, comme dans outils/asl/preparer.py.
+function pointsImage(mains, pose, L, H) {
+  const buste = pose ? POINTS_BUSTE.map(i => [pose[i].x * L, pose[i].y * H]) : null;
+  const rangees = [null, null];
+  if (buste && mains.length) {
+    const ms = mains.map(m => m.map(p => [p.x * L, p.y * H, p.z * L]));
+    const d = ms.map(m => [0, 1].map(c => Math.hypot(m[0][0] - buste[5 + c][0], m[0][1] - buste[5 + c][1])));
+    if (ms.length === 1) rangees[d[0][0] <= d[0][1] ? 0 : 1] = ms[0];
+    else {
+      const a = d[0][0] + d[1][1] <= d[0][1] + d[1][0] ? 0 : 1;
+      rangees[a] = ms[0]; rangees[1 - a] = ms[1];
+    }
+  }
+  return { mains: rangees, buste };
+}
+
+function mediane(v) {
+  const t = v.slice().sort((a, b) => a - b), n = t.length;
+  return n ? (n % 2 ? t[(n - 1) / 2] : (t[n / 2 - 1] + t[n / 2]) / 2) : 0;
+}
+
+// Même calcul que caracteristiques() dans outils/asl/entrainer.py : 226 valeurs par image.
+function caracteristiquesASL(suite) {
+  const T = suite.length, F = 226, x = new Float32Array(T * F);
+  const bustes = suite.map(s => s.buste).filter(Boolean);
+  const cx = mediane(bustes.map(b => (b[1][0] + b[2][0]) / 2)), cy = mediane(bustes.map(b => (b[1][1] + b[2][1]) / 2));
+  const u = Math.max(mediane(bustes.map(b => Math.hypot(b[1][0] - b[2][0], b[1][1] - b[2][1]))), 1e-3);
+  const borne = v => Math.max(-6, Math.min(6, v));
+  suite.forEach(({ mains, buste }, t) => {
+    mains.forEach((m, c) => {
+      if (!m) return;
+      const o = t * F + c * 106, taille = Math.max(Math.hypot(m[9][0] - m[0][0], m[9][1] - m[0][1]), 1e-3);
+      m.forEach((p, i) => {
+        x[o + 2 * i] = borne((p[0] - cx) / u);
+        x[o + 2 * i + 1] = borne((p[1] - cy) / u);
+        for (let k = 0; k < 3; k++) x[o + 42 + 3 * i + k] = borne((p[k] - m[0][k]) / taille);
+      });
+      x[o + 105] = 1;
+    });
+    buste?.forEach((p, i) => { x[t * F + 212 + 2 * i] = borne((p[0] - cx) / u); x[t * F + 213 + 2 * i] = borne((p[1] - cy) / u); });
+  });
+  return x;
+}
+
+// Réseau : conv 1×1, trois blocs résiduels dilatés (noyau 5), moyenne + maximum, couche dense.
+function predireAsl(m, x, masque) {
+  const T = m.images, d = m.c["entree.b"].length, F = x.length / T;
+  let h = new Float32Array(T * d);
+  for (let t = 0; t < T; t++) h.set(dense(x.subarray(t * F, (t + 1) * F), m.c["entree.w"], m.c["entree.b"], true), t * d);
+  m.dilatations.forEach((dil, n) => {
+    const w = m.c["bloc" + n + ".w"], b = m.c["bloc" + n + ".b"], y = h.slice();
+    for (let t = 0; t < T; t++) for (let s = 0; s < d; s++) {
+      let v = b[s];
+      for (let k = 0; k < 5; k++) {
+        const tt = t + (k - 2) * dil;
+        if (tt < 0 || tt >= T) continue;
+        for (let e = 0; e < d; e++) v += w[(s * d + e) * 5 + k] * h[tt * d + e];
+      }
+      if (v > 0) y[t * d + s] += v;
+    }
+    h = y;
+  });
+  const z = new Float32Array(2 * d).fill(-Infinity).fill(0, 0, d);
+  for (let t = 0; t < T; t++) for (let s = 0; s < d; s++) { z[s] += h[t * d + s] / T; z[d + s] = Math.max(z[d + s], h[t * d + s]); }
+  const logits = dense(z, m.c["sortie.w"], m.c["sortie.b"], false), maxi = Math.max(...masque.map(i => logits[i]));
+  const e = masque.map(i => Math.exp(logits[i] - maxi)), somme = e.reduce((a, b) => a + b);
+  return masque.map((i, k) => ({ classe: m.classes[i], proba: e[k] / somme })).sort((a, b) => b.proba - a.proba);
+}
+
+// Images gardées entre la première et la dernière main vue, ramenées à 32.
+function classerSigne(m, suite) {
+  const vues = suite.map((s, i) => s.mains[0] || s.mains[1] ? i : -1).filter(i => i >= 0);
+  if (vues.length < 6) return null;
+  const a = vues[0], b = vues[vues.length - 1];
+  const fenetre = Array.from({ length: m.images }, (_, k) => suite[Math.round(a + k * (b - a) / (m.images - 1))]);
+  return predireAsl(m, caracteristiquesASL(fenetre), document.getElementById("signes-mode").value === "mots" ? m.mots : m.lettres);
+}
+
+function ajouterSigne(classe) {
+  if (classe.length === 1) ajouterLettre(classe.toUpperCase());
+  else { texteSigne = (texteSigne.trim() + " " + libelleAsl(classe)).trim() + " "; afficherTexteSigne(); }
+}
+
+function retirerDernierSigne() {
+  const t = texteSigne.trimEnd();
+  if (document.getElementById("signes-mode").value !== "mots") texteSigne = texteSigne.slice(0, -1);
+  else {
+    // « pas cher », « s'il vous plaît » : un signe peut donner plusieurs mots, retirés ensemble.
+    const fin = Object.values(MOTS_FR).filter(v => t === v || t.endsWith(" " + v)).sort((a, b) => b.length - a.length)[0];
+    texteSigne = fin ? t.slice(0, -fin.length) : t.slice(0, t.lastIndexOf(" ") + 1);
+  }
+  afficherTexteSigne();
+}
+
+function viderChoix() { choixAsl = []; document.getElementById("signes-choix").replaceChildren(); }
+
+function proposerSignes(rang) {
+  viderChoix();
+  choixAsl = rang.slice(0, 3);
+  const lettre = document.getElementById("signes-lettre"), confiance = document.getElementById("signes-confiance");
+  lettre.textContent = libelleAsl(choixAsl[0].classe);
+  confiance.textContent = Math.round(choixAsl[0].proba * 100) + " %";
+  // Ajout seul seulement si le modèle hésite peu ; sinon l'utilisateur choisit.
+  let ajoute = document.getElementById("signes-auto").checked && choixAsl[0].proba >= 0.7;
+  if (ajoute) { ajouterSigne(choixAsl[0].classe); confiance.textContent += " · ajouté"; }
+  else confiance.textContent += " · à confirmer";
+  for (const c of choixAsl) {
+    const bouton = el("button", "", libelleAsl(c.classe) + " " + Math.round(c.proba * 100) + " %");
+    bouton.type = "button";
+    bouton.addEventListener("click", () => {
+      if (ajoute) retirerDernierSigne();  // la proposition choisie remplace celle ajoutée seule
+      ajouterSigne(c.classe);
+      viderChoix();
+      confiance.textContent = "Ajouté : " + libelleAsl(c.classe);
+    });
+    document.getElementById("signes-choix").appendChild(bouton);
+  }
+}
+
+// Un signe commence quand une main apparaît et finit quand les mains ont quitté l'image 0,4 s (ou après 4 s).
+function suivreSigne(m, image, maintenant) {
+  const confiance = document.getElementById("signes-confiance");
+  const main = image.mains[0] || image.mains[1];
+  if (main) {
+    if (!imagesSigne.length) debutSigne = maintenant;
+    derniereMain = maintenant;
+  }
+  if (imagesSigne.length || main) imagesSigne.push(image);
+  if (!imagesSigne.length) {
+    if (!choixAsl.length) confiance.textContent = image.buste ? "Prêt : faites un signe" : "Reculez : épaules non visibles";
+    return;
+  }
+  if (main && maintenant - debutSigne < 4000) { confiance.textContent = "Signe en cours… baissez les mains pour finir"; return; }
+  if (!main && maintenant - derniereMain < 400) return;
+  const rang = classerSigne(m, imagesSigne);
+  imagesSigne = [];
+  if (rang) proposerSignes(rang);
+  else confiance.textContent = "Signe trop court : recommencez";
+}
+
+function analyserAsl(detecteur, pose, m, ctx, L, H) {
+  const t = performance.now();
+  const mains = detecteur.detectForVideo(traceSignes, t).landmarks || [];
+  const corps = pose.detectForVideo(traceSignes, t).landmarks?.[0] || null;
+  const image = pointsImage(mains, corps, L, H);
+  ctx.strokeStyle = "#E3A72F"; ctx.fillStyle = "#FFFFFF"; ctx.lineWidth = 3;
+  for (const points of mains) {
+    for (const chaine of OS_MAIN) {
+      ctx.beginPath();
+      chaine.forEach((n, i) => ctx[i ? "lineTo" : "moveTo"](points[n].x * L, points[n].y * H));
+      ctx.stroke();
+    }
+  }
+  if (image.buste) for (const [x, y] of image.buste) { ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill(); }
+  suivreSigne(m, image, t);
+}
+
+// Prépare le mode choisi : deux mains et buste pour le modèle ASL, une main pour SignFrame.
+async function preparerMode(detecteur) {
+  const mode = document.getElementById("signes-mode").value;
+  document.getElementById("signes-aide").textContent = AIDES_SIGNES[mode] || AIDES_SIGNES.image;
+  imagesSigne = []; viderChoix(); stabilisateur.vider(); lettreStable = derniereAjoutee = null;
+  document.getElementById("signes-lettre").textContent = "–";
+  await detecteur.setOptions({ numHands: modeAsl() ? 2 : 1 });
+  const [pose, asl] = modeAsl() ? await Promise.all([chargerDetecteurPose(), chargerAsl()]) : [null, null];
+  return { pose, asl };
+}
+
+async function analyserImage(detecteur, modeleCnn, prepare) {
+  if (prepare !== preparation) return;  // boucle d'un ancien mode
+  boucleSignes = requestAnimationFrame(() => analyserImage(detecteur, modeleCnn, prepare));
+  if (videoSignes.readyState < 2 || videoSignes.currentTime === derniereImage) return;
+  derniereImage = videoSignes.currentTime;
+  const L = traceSignes.width = videoSignes.videoWidth, H = traceSignes.height = videoSignes.videoHeight;
+  const ctx = traceSignes.getContext("2d", { willReadFrequently: true });
+  // Image en miroir, comme SignFrame (cv2.flip) : c'est aussi ce que l'utilisateur attend de voir.
+  ctx.setTransform(-1, 0, 0, 1, L, 0);
+  ctx.drawImage(videoSignes, 0, 0, L, H);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (modeAsl()) return analyserAsl(detecteur, prepare.pose, prepare.asl, ctx, L, H);
+  const resultat = detecteur.detectForVideo(traceSignes, performance.now());
+  const points = resultat.landmarks?.[0];
+  const lettreAffichee = document.getElementById("signes-lettre"), confiance = document.getElementById("signes-confiance");
+  if (!points) {
+    stabilisateur.vider();
+    lettreStable = derniereAjoutee = null;
+    lettreAffichee.textContent = "–";
+    confiance.textContent = "Aucune main détectée";
+    return;
+  }
+  const gauche = (resultat.handednesses?.[0]?.[0]?.categoryName || resultat.handedness?.[0]?.[0]?.categoryName) === "Left";
+  if (apprentissage && performance.now() >= apprentissage.debut) {
+    apprentissage.vecteurs.push(vecteurMain(points, L, H, gauche));
+  }
+  const pixels = ctx.getImageData(0, 0, L, H).data;
+  const r = reconnaitreLettre(modeleCnn, pixels, L, H, points, gauche);
+  lettreStable = stabilisateur.ajouter(r.lettre, r.confiance);
+  dessinerMain(ctx, points, L, H, r.cadre, lettreStable ? "#E3A72F" : "#1B4F9C");
+  lettreAffichee.textContent = r.lettre || "?";
+  confiance.textContent = r.lettre ? Math.round(r.confiance * 100) + " % (" + r.source + ")" + (lettreStable ? " · stable" : "") : "Signe non reconnu";
+  if (lettreStable && lettreStable !== derniereAjoutee && document.getElementById("signes-auto").checked) {
+    ajouterLettre(lettreStable);
+    derniereAjoutee = lettreStable;
+  }
+}
+
+async function ouvrirSignes() {
+  panneauSignes.hidden = false;
+  document.getElementById("signer").setAttribute("aria-pressed", "true");
+  afficherAppris();
+  try {
+    etatVoix("Chargement des modèles de signes (une seule fois)…");
+    const [detecteur, modeleCnn] = await Promise.all([
+      chargerDetecteurMain(),
+      chargerCnn().catch(e => { etatVoix("Modèle SignFrame indisponible (" + e.message + ") : seuls vos signes sont reconnus."); return null; }),
+    ]);
+    fluxCamera = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: "user" }, audio: false });
+    if (panneauSignes.hidden) return fermerSignes();  // fermé pendant le chargement
+    videoSignes.srcObject = fluxCamera;
+    await videoSignes.play();
+    const lancer = async () => {
+      cancelAnimationFrame(boucleSignes);
+      preparation = null;
+      const demande = document.getElementById("signes-mode").value;
+      const prepare = await preparerMode(detecteur);
+      // Mode changé ou panneau fermé pendant le chargement : l'autre appel prend la suite.
+      if (panneauSignes.hidden || demande !== document.getElementById("signes-mode").value) return;
+      cancelAnimationFrame(boucleSignes);
+      preparation = prepare;
+      analyserImage(detecteur, modeleCnn, prepare);
+    };
+    document.getElementById("signes-mode").onchange = () =>
+      lancer().catch(e => etatVoix("Mode indisponible : " + e.message));
+    await lancer();
+    if (modeleCnn) etatVoix("");
+  } catch (e) {
+    etatVoix(e.name === "NotAllowedError" ? "Accès à la caméra refusé." :
+             e.name === "NotFoundError" ? "Aucune caméra trouvée." : "Langue des signes indisponible : " + e.message);
+    fermerSignes(false);
+  }
+}
+
+function fermerSignes(effacerEtat = true) {
+  cancelAnimationFrame(boucleSignes);
+  fluxCamera?.getTracks().forEach(t => t.stop());
+  fluxCamera = null;
+  videoSignes.srcObject = null;
+  apprentissage = null;
+  imagesSigne = [];
+  preparation = null;
+  stabilisateur.vider();
+  panneauSignes.hidden = true;
+  document.getElementById("signer").setAttribute("aria-pressed", "false");
+  if (effacerEtat) etatVoix("");
+}
+
+document.getElementById("signer").addEventListener("click", () => panneauSignes.hidden ? ouvrirSignes() : fermerSignes());
+document.getElementById("signes-fermer").addEventListener("click", () => fermerSignes());
+document.getElementById("signes-valider").addEventListener("click", () => {
+  if (modeAsl()) {
+    if (choixAsl.length) document.querySelector("#signes-choix button").click();
+    return;
+  }
+  const lettre = lettreStable || document.getElementById("signes-lettre").textContent;
+  if (LETTRES_ASL.includes(lettre) && lettre.length === 1) ajouterLettre(lettre);
+});
+document.getElementById("signes-espace").addEventListener("click", () => { if (texteSigne && !texteSigne.endsWith(" ")) { texteSigne += " "; afficherTexteSigne(); } });
+document.getElementById("signes-effacer").addEventListener("click", retirerDernierSigne);
+document.getElementById("signes-inserer").addEventListener("click", () => {
+  const champ = document.getElementById("message");
+  champ.value = (champ.value + " " + texteSigne.trim()).trim();
+  texteSigne = "";
+  afficherTexteSigne();
+  champ.focus();
+});
+const choixLettre = document.getElementById("signes-a-apprendre");
+for (const l of LETTRES_ASL) choixLettre.appendChild(el("option", "", l)).value = l;
+document.getElementById("signes-enregistrer").addEventListener("click", e => {
+  if (!fluxCamera || apprentissage) return;
+  if (modeAsl()) return etatVoix("Choisissez d'abord une reconnaissance « SignFrame » ou « mes signes ».");
+  const lettre = choixLettre.value, bouton = e.currentTarget;
+  // 1 s pour se mettre en place, puis 2 s d'enregistrement.
+  apprentissage = { lettre, debut: performance.now() + 1000, vecteurs: [] };
+  bouton.disabled = true;
+  etatVoix("Montrez « " + lettre + " »… enregistrement dans 1 s.");
+  setTimeout(() => {
+    const fini = apprentissage;
+    apprentissage = null;
+    bouton.disabled = false;
+    if (!fini || !fini.vecteurs.length) return etatVoix("Aucune main vue : réessayez.");
+    exemplesSignes[lettre] = [...(exemplesSignes[lettre] || []), ...fini.vecteurs].slice(-60);
+    etatVoix(fini.vecteurs.length + " exemples enregistrés pour « " + lettre + " »" +
+             (ecrireExemples(exemplesSignes) ? "." : " (non sauvegardés : stockage du navigateur indisponible)."));
+    afficherAppris();
+  }, 3000);
+});
+document.getElementById("signes-oublier").addEventListener("click", () => {
+  exemplesSignes = {};
+  ecrireExemples(exemplesSignes);
+  afficherAppris();
+});
+
+// --------------------------------------------------------------------------
+// Discussion vocale, entièrement dans le navigateur avec des modèles open source :
+// - reconnaissance : Whisper (OpenAI, licence MIT) exécuté par Transformers.js (Apache 2.0) ;
+// - synthèse : voix Piper (licence MIT) exécutées par vits-web.
+// Aucun son n'est envoyé à un service : les modèles sont téléchargés une fois puis mis en cache.
+// --------------------------------------------------------------------------
+const URL_TRANSFORMERS = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
+const URL_VITS = "https://cdn.jsdelivr.net/npm/@diffusionstudio/vits-web@1.0.3/+esm";
+const MODELE_ECOUTE = "Xenova/whisper-base";
+const VOIX = { french: "fr_FR-siwis-medium", arabic: "ar_JO-kareem-medium", english: "en_US-hfc_female-medium" };
+const micro = document.getElementById("micro");
+const etatVoix = texte => { document.getElementById("etat-voix").textContent = texte; };
+let reconnaissance = null, synthese = null, enregistreur = null, lecture = 0, lecteur = null;
+
+function chargerReconnaissance() {
+  return reconnaissance ??= import(URL_TRANSFORMERS).then(({ pipeline }) =>
+    pipeline("automatic-speech-recognition", MODELE_ECOUTE, {
+      progress_callback: p => {
+        if (p.status === "progress" && p.total) etatVoix("Téléchargement du modèle d'écoute (une seule fois) : " + Math.round(p.loaded / p.total * 100) + " %");
+      },
+    })).catch(e => { reconnaissance = null; throw e; });
+}
+
+// Convertit un enregistrement en échantillons mono 16 kHz, le format attendu par Whisper.
+async function echantillons(blob) {
+  const contexte = new AudioContext({ sampleRate: 16000 });
+  try {
+    return (await contexte.decodeAudioData(await blob.arrayBuffer())).getChannelData(0);
+  } finally {
+    contexte.close();
+  }
+}
+
+async function transcrire(blob) {
+  etatVoix("Transcription…");
+  const [modele, audio] = await Promise.all([chargerReconnaissance(), echantillons(blob)]);
+  etatVoix("Transcription…");
+  const resultat = await modele(audio, { language: document.getElementById("langue-voix").value, task: "transcribe" });
+  return resultat.text.trim();
+}
+
+micro.addEventListener("click", async () => {
+  if (enregistreur) { enregistreur.stop(); return; }
+  arreterLecture();
+  let flux;
+  try {
+    flux = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch {
+    etatVoix("Micro indisponible : autorisez-le dans le navigateur.");
+    return;
+  }
+  const morceaux = [];
+  enregistreur = new MediaRecorder(flux);
+  enregistreur.addEventListener("dataavailable", e => morceaux.push(e.data));
+  enregistreur.addEventListener("stop", async () => {
+    flux.getTracks().forEach(piste => piste.stop());
+    const type = enregistreur.mimeType;
+    enregistreur = null;
+    micro.setAttribute("aria-pressed", "false");
+    try {
+      const texte = await transcrire(new Blob(morceaux, { type }));
+      etatVoix(texte ? "" : "Je n'ai rien entendu : réessayez.");
+      if (texte) envoyer(texte, true);
+    } catch (e) {
+      etatVoix("Transcription impossible (" + e.message + ").");
+    }
+  });
+  enregistreur.start();
+  micro.setAttribute("aria-pressed", "true");
+  etatVoix("Enregistrement… cliquez de nouveau sur le micro pour envoyer.");
+  chargerReconnaissance().catch(() => {});  // on prépare le modèle pendant que la personne parle
+});
+
+// Texte lisible à voix haute : sans balisage Markdown ni emoji, découpé en phrases courtes.
+function phrases(markdown) {
+  return markdown
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[#*_`>|]/g, " ")
+    .replace(/\p{Extended_Pictographic}/gu, "")
+    .replace(/→/g, " vers ")
+    .split(/\n+|(?<=[.!?:;])\s+/)
+    .map(p => p.replace(/^[\s\-–•\d.)]*(?=\D)/, "").replace(/\s+/g, " ").trim())
+    .filter(p => /\p{L}/u.test(p));
+}
+
+function arreterLecture() {
+  lecture++;
+  if (lecteur) lecteur.pause();
+  document.querySelectorAll(".ecouter[data-lecture]").forEach(b => { delete b.dataset.lecture; b.textContent = "Écouter"; });
+}
+
+async function lire(markdown, bouton) {
+  arreterLecture();
+  const jeton = lecture;
+  if (bouton) { bouton.dataset.lecture = "1"; bouton.textContent = "Arrêter la lecture"; }
+  const voix = VOIX[document.getElementById("langue-voix").value];
+  try {
+    synthese ??= await import(URL_VITS);
+    const liste = phrases(markdown);
+    const dire = i => synthese.predict({ text: liste[i], voiceId: voix }, p => {
+      if (p.total && jeton === lecture) etatVoix("Téléchargement de la voix (une seule fois) : " + Math.round(p.loaded / p.total * 100) + " %");
+    });
+    let suivante = liste.length ? dire(0) : null;
+    for (let i = 0; i < liste.length && jeton === lecture; i++) {
+      const son = await suivante;
+      suivante = i + 1 < liste.length ? dire(i + 1) : null;  // on prépare la phrase suivante pendant l'écoute
+      if (jeton !== lecture) break;
+      etatVoix("");
+      lecteur = new Audio(URL.createObjectURL(son));
+      await new Promise(fin => { lecteur.onended = lecteur.onerror = lecteur.onpause = fin; lecteur.play().catch(fin); });
+      URL.revokeObjectURL(lecteur.src);
+    }
+  } catch (e) {
+    if (jeton === lecture) etatVoix("Lecture vocale impossible (" + e.message + ").");
+  }
+  if (jeton === lecture) arreterLecture();
+}
+
+document.querySelectorAll("[data-envoi]").forEach(f => f.addEventListener("submit", e => {
+  e.preventDefault();
+  envoyer(f.querySelector("input").value);
+}));
+document.querySelectorAll("[data-question]").forEach(b =>
+  b.addEventListener("click", () => envoyer(b.dataset.question)));
+
+document.getElementById("nouvelle").addEventListener("click", () => {
+  sessionId = crypto.randomUUID();
+  fil.textContent = "";
+  const vide = fil.appendChild(document.createElement("p"));
+  vide.id = "vide";
+  vide.textContent = "Nouvelle conversation : posez votre question ci-dessous, ou choisissez une région.";
+  afficherMemoire({});
+  arreterLecture();
+  fermerSignes();
+  pieces = [];
+  afficherPieces();
+  carteInitiale();
+});
+carteInitiale();
+</script>
+</body>
+</html>

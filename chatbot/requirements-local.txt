@@ -1,0 +1,7 @@
+# Moteur local (CHATBOT_MOTEUR=local) : Gemma 4 E2B + décodage spéculatif MTP.
+# PyTorch avec CUDA (cartes NVIDIA) : installer d'abord, depuis l'index de PyTorch :
+#   pip install torch --index-url https://download.pytorch.org/whl/cu126
+# puis :
+#   pip install -r requirements-local.txt
+transformers
+accelerate

@@ -1,0 +1,212 @@
+[
+ {
+  "n": 1,
+  "fonction": "Louage : tarif officiel",
+  "question": "Combien coûte le louage de Tunis à Sousse ?",
+  "dictee": false,
+  "duree_s": 121,
+  "compris": null,
+  "mesures": [
+   "4 documents retrouvés",
+   "0.222 score maximal",
+   "0.189 score moyen",
+   "100 % au-dessus du seuil (0.1)",
+   "1 / 1 recherches exactes réussies",
+   "100 % fidélité : 1 chiffre(s) justifié(s) sur 1",
+   "0 lieu(x) cité(s) hors des résultats",
+   "100 % documents repris dans la réponse",
+   "0.30 pertinence question / réponse"
+  ],
+  "texte": "Vérifié dans la base : 2 recherches\n10,350 DT\nla place en louage\n\nTunis → Sousse\n\nSource : tarif officiel, ministère du Transport (PDF Ariana)\n\nVoici les informations concernant le prix du louage de Tunis à Sousse, basées sur les recherches effectuées :\n\nLe prix officiel du louage de Tunis à Sousse est de 10.35 DT. La source est : https://www.transport.tn/uploads/tarif/Ariana.pdf.\n\nConcernant les informations pratiques issues des fiches :\n\nPrincipe et fonctionnement du louage : Les grands trajets impliquent souvent de passer par des villes moyennes. Par exemple, un louage de Monastir à Douz peut se faire via Sfax ou via Sousse et Gabès.\nLouage blanc à bande rouge : Il s'agit d'une liaison entre plusieurs gouvernorats. Le véhicule part d'une grande ville et dessert une autre grande ville.\nGares : Chaque ville dispose de sa ou ses gares de louage. Il est facile de les trouver, car chaque Tunisien connaît l'emplacement de la gare de louage de sa ville.\nGrandes villes : À Tunis, il existe des gares de louage comme Bab Saadoun (pour les villes du nord comme Bizerte, le Kef, Tabarka, Béja) et Bab Alioua (pour les villes du sud proche et Cap Bon comme Hammamet, Nabeul, Kelibia, Zaghouan).",
+  "capture": "01_louage_tarif_officiel.png"
+ },
+ {
+  "n": 2,
+  "fonction": "Train : horaires SNCFT",
+  "question": "Quels sont les horaires du train de Tunis à Sousse après 14h ?",
+  "dictee": false,
+  "duree_s": 71,
+  "compris": null,
+  "mesures": [
+   "4 documents retrouvés",
+   "0.221 score maximal",
+   "0.195 score moyen",
+   "100 % au-dessus du seuil (0.1)",
+   "1 / 1 recherches exactes réussies",
+   "72 % fidélité : 13 chiffre(s) justifié(s) sur 18",
+   "0 lieu(x) cité(s) hors des résultats",
+   "100 % documents repris dans la réponse",
+   "0.46 pertinence question / réponse"
+  ],
+  "texte": "Vérifié dans la base : 2 recherches\nTrain Tunis → Sousse\n3 départs\nDépart\tArrivée\tDurée\n14 h 45\t17 h 08\t2 h 23\n17 h 20\t19 h 55\t2 h 35\n21 h 15\t23 h 36\t2 h 21\n\nHoraires SNCFT relevés pour le 01/12/2026 : à confirmer en gare.\n\nVoici les horaires des trains de Tunis à Sousse après 14h, basés sur les relevés de la SNCFT pour la date du 01-12-2026 :\n\nIl y a 3 trains disponibles :\n\nDépart à 14:45, Arrivée à 17:08 (Durée : 143 minutes)\nDépart à 17:20, Arrivée à 19:55 (Durée : 155 minutes)\nDépart à 21:15, Arrivée à 23:36 (Durée : 141 minutes)\n\nConcernant les informations pratiques issues des fiches :\n\nTout savoir sur le train en Tunisie (Tunis-Sousse) : Le train est un excellent moyen de déplacement entre ces deux villes. Il existe 3 trains par jour de Tunis vers Sousse (7h35, 17h20 et 21h15), et 5 trains par jour de Sousse vers Tunis (4h50, 5h10, 7h20, 14h, 15h55). La gare de Sousse est en plein centre-ville, à 100 mètres de la médina, ce qui est idéal pour visiter.\nTout savoir sur le train en Tunisie : Le réseau ferroviaire dessert notamment la côte Est, sur la ligne Tunis – Hammamet – Sousse – El Jem – Sfax.\nGrille horaire officielle SNCFT (banlieue Sahel) : Une grille horaire officielle est disponible pour des trajets spécifiques comme de Sousse Bab Jedid à Mahdia.\n\nLe lien de la fiche pratique est : https://destination-tunis.fr/se-deplacer/train-en-tunisie/",
+  "capture": "02_train_horaires_sncft.png"
+ },
+ {
+  "n": 3,
+  "fonction": "Taxi : barème et alerte",
+  "question": "Un taxi de l'aéroport de Carthage à Sidi Bou Saïd à 23h, le chauffeur demande 40 dinars",
+  "dictee": false,
+  "duree_s": 73,
+  "compris": null,
+  "mesures": [
+   "0 documents retrouvés",
+   "— score maximal",
+   "— score moyen",
+   "— au-dessus du seuil (0.1)",
+   "1 / 1 recherches exactes réussies",
+   "100 % fidélité : 5 chiffre(s) justifié(s) sur 5",
+   "0 lieu(x) cité(s) hors des résultats",
+   "— documents repris dans la réponse",
+   "0.47 pertinence question / réponse"
+  ],
+  "texte": "Vérifié dans la base : 1 recherche\n21,516 DT\ntaxi jaune au compteur · 16 à 21 min · tarif de nuit · départ aéroport\n\nAéroport Tunis-Carthage → Sidi Bou Saïd · 16,5 km\n\nDépart à\n0 h\n1 h\n2 h\n3 h\n4 h\n5 h\n6 h\n7 h\n8 h\n9 h\n10 h\n11 h\n12 h\n13 h\n14 h\n15 h\n16 h\n17 h\n18 h\n19 h\n20 h\n21 h\n22 h\n23 h\nBagages de plus de 10 kg\nTaxi\tPrix au compteur\nTaxi individuel (jaune)\t21,171 DT – 22,068 DT\nTaxi touristique\t31,200 DT – 32,250 DT\nTaxi touristique climatisé\t32,980 DT – 34,100 DT\nPrix demandé par le chauffeur\nTaxi jaune\nTaxi touristique\nTouristique climatisé\nAbus probable\n40,000 DT demandés pour un compteur attendu entre 21,171 DT et 22,068 DT : exigez le compteur ou changez de taxi.\n\nPar place, s'il existe une ligne : taxi collectif 1,650 DT, transport rural 1,421 DT. Louage : tarif non disponible pour ce trajet.\n\nLe compteur doit être allumé dès le départ : il affiche 0,900 DT dans un taxi jaune (1,350 DT en taxi touristique).\nDepuis la station de taxis de l'aéroport, le compteur démarre à 4,500 DT : c'est normal. Un prix fixe annoncé sans compteur est en général bien plus cher.\nTarif de nuit en cours (+50 %, de 21 h à 5 h) : il est légal à cette heure.\nLes bagages ne se paient (1 DT par pièce) qu'au-delà de 10 kg.\nLe taxi touristique est plus cher que le taxi jaune : le jaune suffit pour une course en ville.\nSuivez le trajet sur une carte : un détour se voit tout de suite.\n\nPrix calculés avec le barème officiel des taxis communiqué pour le projet (date à confirmer). Circulation estimée selon l'heure, sans trafic en direct.\n\nConcernant votre demande de taxi de l'aéroport de Carthage à Sidi Bou Saïd à 23h, le chauffeur demandant 40 dinars :\n\nL'estimation du prix pour ce trajet en taxi individuel (jaune) se situe entre 21,171 DT et 22,068 DT. Le prix de 40,000 DT est un abus probable, car le tarif réel du compteur est bien plus bas. Il est conseillé d'allumer le compteur dès le départ pour garantir un tarif juste. De plus, le tarif de nuit (de 21h à 5h) est légal, et les bagages au-delà de 10 kg sont facturés séparément.\n\nLa fiche pratique de transport indique que le compteur doit être allumé dès le départ, car un prix fixe annoncé sans compteur est généralement bien plus cher.\n\nLe lien de la fiche pratique est : https://destination-tunis.fr/se-deplacer/principe-fonctionnement-louage-tunisie/",
+  "capture": "03_taxi_bar_me_et_alerte.png"
+ },
+ {
+  "n": 4,
+  "fonction": "Métro et TGM",
+  "question": "Comment aller du Bardo à Sidi Bou Saïd en métro ?",
+  "dictee": false,
+  "duree_s": 111,
+  "compris": null,
+  "mesures": [
+   "2 documents retrouvés",
+   "0.127 score maximal",
+   "0.124 score moyen",
+   "100 % au-dessus du seuil (0.1)",
+   "1 / 1 recherches exactes réussies",
+   "100 % fidélité : 10 chiffre(s) justifié(s) sur 10",
+   "0 lieu(x) cité(s) hors des résultats",
+   "100 % documents repris dans la réponse",
+   "0.29 pertinence question / réponse"
+  ],
+  "texte": "Vérifié dans la base : 2 recherches\n76 min\ndurée estimée · 1 correspondance\n\nMusée national du Bardo → Sidi Bou Saïd\n\nÀ pied\nMusée national du Bardo → Station Le Bardo\n330 m · 4 min\nMétro 4\nLe Bardo → Tunis Marine\nDirection Tunis Marine · 9 arrêts · 23 min\nArrêts traversés\nChanger\nCorrespondance vers TGM\nÀ Tunis Marine · 110 m à pied, attente comprise · 6 min\nTGM\nTunis Marine → Sidi Bou Saïd\nDirection La Marsa Plage · 14 arrêts · 36 min\nArrêts traversés\nÀ pied\nStation Sidi Bou Saïd → Sidi Bou Saïd\n50 m · 1 min\n\nVoici le trajet estimé en transport commun du Musée national du Bardo à Sidi Bou Saïd :\n\nLe trajet total estimé dure environ 76 minutes, avec 1 correspondance.\n\nÉtapes du trajet :\n\nMarche : De votre point de départ (Musée national du Bardo) à la station \"Le Bardo\" (distance : 330 mètres, durée estimée : 4 minutes).\nMétro Léger : Prendre la ligne 4 en direction Tunis Marine. Il y a 9 arrêts, avec une durée estimée de 23 minutes. Les arrêts intermédiaires incluent Boulevard 20 Mars, Bouchoucha, Bab Saadoun, Bab El Assel, Bab El Khadra, Place de la République, Ibn Rachiq, et Farhat Hached.\nCorrespondance : À \"Tunis Marine\", il y a une correspondance vers la ligne TGM. Cette étape dure environ 6 minutes.\nTrain TGM : Prendre le train TGM en direction La Marsa Plage. Il y a 14 arrêts, avec une durée estimée de 36 minutes. Les arrêts intermédiaires incluent Le Bac, La Goulette, La Goulette Neuve, La Goulette Casino, Khereddine, L'Aéroport, Le Kram, Carthage Salammbô, Carthage Byrsa, Carthage Dermech, Carthage Hannibal, Carthage Présidence, Carthage Amilcar.\nMarche : De la station de Sidi Bou Saïd à votre destination finale (distance : 50 mètres, durée estimée : 1 minute).\n\nConseils : Les durées sont estimées et ne reflètent pas les horaires réels de passage. Il est conseillé de prévoir une marge de temps pour les attentes entre les transports. Les bus ne sont pas couverts par ce trajet.\n\nLe lien de la fiche pratique est : https://destination-tunis.fr/se-deplacer/organiser-votre-traversee-en-ferry-vers-la-tunisie/\n\nSouhaitez-vous que je vous propose un itinéraire pour une journée ou un séjour ?",
+  "capture": "04_m_tro_et_tgm.png"
+ },
+ {
+  "n": 5,
+  "fonction": "Itinéraire et carte",
+  "question": "Propose un week-end de 2 jours autour de Tunis avec des sites antiques",
+  "dictee": false,
+  "duree_s": 125,
+  "compris": null,
+  "mesures": [
+   "5 documents retrouvés",
+   "0.260 score maximal",
+   "0.156 score moyen",
+   "80 % au-dessus du seuil (0.1)",
+   "1 / 1 recherches exactes réussies",
+   "100 % fidélité : 6 chiffre(s) justifié(s) sur 6",
+   "0 lieu(x) cité(s) hors des résultats",
+   "60 % documents repris dans la réponse",
+   "0.37 pertinence question / réponse"
+  ],
+  "texte": "Vérifié dans la base : 3 recherches\n\nJe vous propose un week-end de 2 jours centré sur l'histoire et le patrimoine antique autour de Tunis, en utilisant les sites que j'ai trouvés :\n\nAlternative 1 : Week-end Histoire Antique à Tunis et Carthage\n\nJour 1 : Immersion dans l'Antiquité de Tunis\n\nMatin : Visite de la Médina de Tunis (3 heures de visite). Plongez dans les ruelles couvertes et découvrez l'atmosphère historique et culturelle de la vieille ville.\nAprès-midi : Visite du Musée national du Bardo (2,5 heures de visite). C'est un incontournable pour admirer les mosaïques romaines.\nSoir : Dîner dans la Médina pour une expérience gastronomique locale.\n\nJour 2 : Exploration de Carthage et vestiges romains\n\nMatin : Excursion vers Carthage (4 heures de visite). Explorez les vestiges de la cité punique et romaine, les thermes d'Antonin et la colline de Byrsa.\nAprès-midi : Si le temps le permet, une visite plus approfondie du site archéologique de Carthage.\nSoir : Retour à Tunis ou dîner dans une zone proche.\n\nNote du planificateur : Le programme proposé tient en 1 jour, il vous laisse donc une journée complète de libre pour ajouter d'autres sites ou prévoir du temps de repos.\n\nPour l'hébergement à Tunis, j'ai trouvé plusieurs options, dont des hôtels de gamme confort (comme Samarons à 575 TND/nuit) et des options haut de gamme.\n\nQuelle est votre préférence pour cet itinéraire, ou souhaitez-vous que j'ajoute une autre région ?",
+  "capture": "05_itin_raire_et_carte.png"
+ },
+ {
+  "n": 6,
+  "fonction": "Hôtels",
+  "question": "Trouve-moi un hôtel à Djerba",
+  "dictee": false,
+  "duree_s": 125,
+  "compris": null,
+  "mesures": [
+   "6 documents retrouvés",
+   "0.245 score maximal",
+   "0.144 score moyen",
+   "50 % au-dessus du seuil (0.1)",
+   "1 / 1 recherches exactes réussies",
+   "100 % fidélité : 10 chiffre(s) justifié(s) sur 10",
+   "0 lieu(x) cité(s) hors des résultats",
+   "0 % documents repris dans la réponse",
+   "0.37 pertinence question / réponse"
+  ],
+  "texte": "Vérifié dans la base : 3 recherches\n\nJ'ai cherché des hôtels à Djerba. Voici quelques offres que j'ai trouvées, avec des prix indicatifs datant d'avril 2025 :\n\nZenon Club Djerba : Prix par nuit de 198.00 TND, gamme de prix économique, note indicative de 5.0.\nLe Grand Hotel : Prix par nuit de 276.00 TND, gamme de prix économique, note indicative de 5.0.\nTMK Marine Beach : Prix par nuit de 321.00 TND, gamme de prix économique, note indicative de 5.0.\nCedriana Djerba : Prix par nuit de 324.00 TND, gamme de prix économique, note indicative de 5.0.\nDjerba Holiday Beach : Prix par nuit de 394.00 TND, gamme de prix moyen, note indicative de 5.0.\n\nSi vous avez des dates de séjour précises, je peux vous donner les prix exacts et la disponibilité du moment.\n\nAvez-vous des dates en tête pour votre séjour à Djerba ?",
+  "capture": "06_h_tels.png"
+ },
+ {
+  "n": 7,
+  "fonction": "Devises",
+  "question": "Combien font 300 euros en dinars tunisiens ?",
+  "dictee": false,
+  "duree_s": 93,
+  "compris": null,
+  "mesures": [
+   "0 documents retrouvés",
+   "— score maximal",
+   "— score moyen",
+   "— au-dessus du seuil (0.1)",
+   "1 / 1 recherches exactes réussies",
+   "100 % fidélité : 2 chiffre(s) justifié(s) sur 2",
+   "0 lieu(x) cité(s) hors des résultats",
+   "— documents repris dans la réponse",
+   "0.28 pertinence question / réponse"
+  ],
+  "texte": "Vérifié dans la base : 1 recherche\n\n300 euros équivalent à 1001.91 dinars tunisiens au taux de change du jour. Veuillez noter que ce taux est indicatif et que les taux réels appliqués par les bureaux de change peuvent varier en fonction de leur marge.",
+  "capture": "07_devises.png"
+ },
+ {
+  "n": 8,
+  "fonction": "Louage sans tarif publié",
+  "question": "louage de Hammamet à Bizerte",
+  "dictee": false,
+  "duree_s": 105,
+  "compris": null,
+  "mesures": [
+   "4 documents retrouvés",
+   "0.228 score maximal",
+   "0.188 score moyen",
+   "100 % au-dessus du seuil (0.1)",
+   "1 / 1 recherches exactes réussies",
+   "— fidélité : 0 chiffre(s) justifié(s) sur 0",
+   "0 lieu(x) cité(s) hors des résultats",
+   "100 % documents repris dans la réponse",
+   "0.40 pertinence question / réponse"
+  ],
+  "texte": "Vérifié dans la base : 2 recherches\nLouage Hammamet → Bizerte\naucun tarif officiel publié\n\nPas de prix estimé : demandez le tarif affiché à la station de louage.\n\nConcernant le louage de Hammamet à Bizerte :\n\nIl n'y a aucun tarif de louage publié entre Hammamet et Bizerte. Aucune estimation de prix n'est faite.\n\nConcernant les informations pratiques issues des fiches :\n\nPrincipe et fonctionnement du louage : Il existe plusieurs gares de louage, chacune desservant une région spécifique. Pour le trajet entre Hammamet et Bizerte, il est possible que le trajet passe par une ville intermédiaire.\nTarifs : Les tarifs sont réglementés, et les utilisateurs sont considérés comme des \"connaisseurs\". Il n'y a pas d'arnaque sur le prix du trajet, mais les informations tarifaires disponibles sont anciennes.\nPrix observés : Il est suggéré de partager les tarifs observés en laissant un commentaire, car les informations sont souvent mises à jour par la communauté.\n\nLe lien de la fiche pratique est : https://destination-tunis.fr/se-deplacer/principe-fonctionnement-louage-tunisie/",
+  "capture": "08_louage_sans_tarif_publi.png"
+ },
+ {
+  "n": 9,
+  "fonction": "Réponse en anglais",
+  "question": "What should I see in Kairouan?",
+  "dictee": false,
+  "duree_s": 111,
+  "compris": null,
+  "mesures": [
+   "7 documents retrouvés",
+   "0.436 score maximal",
+   "0.114 score moyen",
+   "14 % au-dessus du seuil (0.1)",
+   "0 / 0 recherches exactes réussies",
+   "— fidélité : 0 chiffre(s) justifié(s) sur 0",
+   "0 lieu(x) cité(s) hors des résultats",
+   "71 % documents repris dans la réponse",
+   "0.31 pertinence question / réponse"
+  ],
+  "texte": "Vérifié dans la base : 4 recherches\n\nHere are some historical sites you should see in Kairouan, based on the search results:\n\nKairouan: This is the main attraction. It is a holy city and the first capital of Ifriqiya. Key sights include the Great Mosque of Okba, the Aghlabid pools, and the mausoleum of the Barbier. The medina is also a must-see for its historical atmosphere.\n\nIf you are interested in expanding your historical scope, you could consider combining your visit with nearby historical sites in the region, such as:\n\nSousse: A fortified medina with a museum and mosaics.\nMahdia: An ancient Fatimid capital on a peninsula, featuring a coastal setting and historical structures.\nMonastir: Features a fortified ribat facing the sea and a mausoleum.\nEl Jem: For a major Roman amphitheater, which is a remarkable piece of preserved history.\nSbeïtla: An ancient city with temples and an arch of triumph.\n\nWhich of these sites interests you the most, or would you like me to help you build a specific itinerary around Kairouan?",
+  "capture": "09_r_ponse_en_anglais.png"
+ },
+ {
+  "n": 10,
+  "fonction": "Voix : correction des lieux",
+  "question": "Combien coûtent le lorage de Tunis à sauce ?",
+  "dictee": true,
+  "duree_s": 118,
+  "compris": "Compris : « Combien coûtent le louage de Tunis à Sousse ? »",
+  "mesures": [
+   "4 documents retrouvés",
+   "0.214 score maximal",
+   "0.186 score moyen",
+   "100 % au-dessus du seuil (0.1)",
+   "1 / 1 recherches exactes réussies",
+   "100 % fidélité : 1 chiffre(s) justifié(s) sur 1",
+   "0 lieu(x) cité(s) hors des résultats",
+   "100 % documents repris dans la réponse",
+   "0.31 pertinence question / réponse"
+  ],
+  "texte": "Vérifié dans la base : 2 recherches\n10,350 DT\nla place en louage\n\nTunis → Sousse\n\nSource : tarif officiel, ministère du Transport (PDF Ariana)\n\nLe prix officiel du louage de Tunis à Sousse est de 10.35 DT. La source est : https://www.transport.tn/uploads/tarif/Ariana.pdf.\n\nConcernant les informations pratiques issues des fiches :\n\nPrincipe et fonctionnement du louage : Les grands trajets impliquent souvent de passer par des villes moyennes. Il est mentionné que le trajet peut passer par Sousse et Gabès, ou d'autres villes selon le type de louage.\nGares : Chaque ville dispose de sa ou ses gares de louage. Il est facile de les trouver, car chaque Tunisien connaît l'emplacement de la gare de louage de sa ville.\n\nLe lien de la fiche pratique est : https://destination-tunis.fr/se-deplacer/principe-fonctionnement-louage-tunisie/",
+  "capture": "10_voix_correction_des_lieux.png"
+ }
+]

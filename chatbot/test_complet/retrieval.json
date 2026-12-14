@@ -1,0 +1,312 @@
+{
+ "lieux": {
+  "Hit@1": 1.0,
+  "Hit@3": 1.0,
+  "Précision@3": 0.5200000000000002,
+  "Rappel@5": 1.0,
+  "MRR": 1.0,
+  "nDCG@5": 0.9937873319530887
+ },
+ "fiches": {
+  "Hit@1": 1.0,
+  "Hit@3": 1.0,
+  "Précision@3": 0.925925925925926,
+  "Rappel@5": 0.8703703703703703,
+  "MRR": 1.0,
+  "nDCG@5": 1.0
+ },
+ "lieux_details": [
+  [
+   "amphithéâtre romain colisée",
+   [
+    "Amphithéâtre d'El Jem",
+    "Dougga",
+    "Makthar"
+   ],
+   1
+  ],
+  [
+   "désert dunes dromadaire",
+   [
+    "Ksar Ghilane",
+    "Douz",
+    "Ong Jemel et décors de cinéma"
+   ],
+   1
+  ],
+  [
+   "mosaïques romaines musée",
+   [
+    "Bulla Regia",
+    "Musée national du Bardo",
+    "Médina de Sousse"
+   ],
+   1
+  ],
+  [
+   "village berbère perché",
+   [
+    "Takrouna",
+    "Chenini",
+    "Matmata"
+   ],
+   1
+  ],
+  [
+   "habitations troglodytes",
+   [
+    "Matmata",
+    "Chenini",
+    "Hammamet"
+   ],
+   1
+  ],
+  [
+   "plongée et corail",
+   [
+    "Tabarka",
+    "Hammamet",
+    "Ong Jemel et décors de cinéma"
+   ],
+   1
+  ],
+  [
+   "forêt montagne randonnée fraîcheur",
+   [
+    "Aïn Draham et la Kroumirie",
+    "Chebika",
+    "Temple des Eaux de Zaghouan"
+   ],
+   1
+  ],
+  [
+   "oiseaux zone humide",
+   [
+    "Parc national de l'Ichkeul",
+    "Grottes d'El Haouaria",
+    "Makthar"
+   ],
+   1
+  ],
+  [
+   "poterie artisanat",
+   [
+    "Guellala",
+    "Nabeul",
+    "Médina de Tunis"
+   ],
+   1
+  ],
+  [
+   "cascade oasis de montagne",
+   [
+    "Chebika",
+    "Tamerza",
+    "Oasis de Gabès"
+   ],
+   1
+  ],
+  [
+   "canyon",
+   [
+    "Canyon de Midès",
+    "Chebika",
+    "Hammamet"
+   ],
+   1
+  ],
+  [
+   "street art",
+   [
+    "Djerbahood",
+    "Le Kef",
+    "Guellala"
+   ],
+   1
+  ],
+  [
+   "sources chaudes thermes",
+   [
+    "Korbous",
+    "Ksar Ghilane",
+    "Makthar"
+   ],
+   1
+  ],
+  [
+   "lac salé mirage",
+   [
+    "Chott el-Jérid",
+    "Parc national de l'Ichkeul",
+    "Mahdia"
+   ],
+   1
+  ],
+  [
+   "ruines puniques au bord de la mer",
+   [
+    "Kerkouane",
+    "Site archéologique de Carthage",
+    "Musée national du Bardo"
+   ],
+   1
+  ],
+  [
+   "grande mosquée ville sainte tapis",
+   [
+    "Kairouan",
+    "Médina de Sousse",
+    "Tamerza"
+   ],
+   1
+  ],
+  [
+   "village blanc et bleu café vue mer",
+   [
+    "Sidi Bou Saïd",
+    "Chenini",
+    "Takrouna"
+   ],
+   1
+  ],
+  [
+   "aqueduc romain",
+   [
+    "Temple des Eaux de Zaghouan",
+    "Makthar",
+    "Site archéologique de Carthage"
+   ],
+   1
+  ],
+  [
+   "synagogue pèlerinage",
+   [
+    "Synagogue de la Ghriba",
+    "Port El Kantaoui",
+    "Guellala"
+   ],
+   1
+  ],
+  [
+   "train touristique dans les gorges",
+   [
+    "Lézard rouge et gorges de Selja",
+    "Médina de Sfax",
+    "Tamerza"
+   ],
+   1
+  ],
+  [
+   "île calme pêche",
+   [
+    "Îles Kerkennah",
+    "Mahdia",
+    "Médina et palmeraie de Tozeur"
+   ],
+   1
+  ],
+  [
+   "ribat",
+   [
+    "Ribat et médina de Monastir",
+    "Médina de Sousse",
+    "Synagogue de la Ghriba"
+   ],
+   1
+  ],
+  [
+   "marina golf vie nocturne",
+   [
+    "Port El Kantaoui",
+    "Médina de Tunis",
+    "Sidi Bou Saïd"
+   ],
+   1
+  ],
+  [
+   "décors de cinéma star wars",
+   [
+    "Ong Jemel et décors de cinéma",
+    "Matmata",
+    "Ksar Ouled Soltane"
+   ],
+   1
+  ],
+  [
+   "cité romaine théâtre panorama unesco",
+   [
+    "Dougga",
+    "Amphithéâtre d'El Jem",
+    "Takrouna"
+   ],
+   1
+  ]
+ ],
+ "exactes": [
+  [
+   "tarif_louage",
+   {
+    "depart": "Tunis",
+    "arrivee": "Sousse"
+   },
+   true
+  ],
+  [
+   "tarif_louage",
+   {
+    "depart": "Tunis",
+    "arrivee": "Sidi Bouzid"
+   },
+   true
+  ],
+  [
+   "tarif_louage",
+   {
+    "depart": "Tunis",
+    "arrivee": "Djerba"
+   },
+   true
+  ],
+  [
+   "tarif_louage",
+   {
+    "depart": "سوسة",
+    "arrivee": "تونس"
+   },
+   true
+  ],
+  [
+   "tarif_louage",
+   {
+    "depart": "Hammamet",
+    "arrivee": "Bizerte"
+   },
+   true
+  ],
+  [
+   "horaires_train",
+   {
+    "depart": "Tunis",
+    "arrivee": "Sousse",
+    "apres": "14:00"
+   },
+   true
+  ],
+  [
+   "horaires_train",
+   {
+    "depart": "Tunis",
+    "arrivee": "Béja"
+   },
+   true
+  ],
+  [
+   "trajet_transport_commun",
+   {
+    "depart": "Bardo",
+    "arrivee": "Sidi Bou Saïd"
+   },
+   true
+  ]
+ ]
+}

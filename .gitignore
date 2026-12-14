@@ -1,0 +1,12 @@
+# Secrets : ne jamais publier
+.env
+**/.env
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# Profils de navigateur créés par les tests
+**/profil_edge/
+**/profil_pdf/
+# Extrait OpenStreetMap trop lourd (85 Mo) : à télécharger sur download.geofabrik.de/africa/tunisia.html
+*.osm.pbf

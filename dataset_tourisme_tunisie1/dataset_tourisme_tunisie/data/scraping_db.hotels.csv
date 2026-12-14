@@ -1,0 +1,625 @@
+_id,Destination,Nom Hôtel,Prix,Rating,Promotion,Date de Scraping
+67d75718d2bf3cb7cf8ccbf8,Hammamet,Le Sultan,667,4,Oui,2025-04-22 19:25:35
+67d75718d2bf3cb7cf8ccbf9,Hammamet,Steigenberger Marhaba Thalasso,684,4,Oui,2025-04-22 19:25:35
+67d75718d2bf3cb7cf8ccbfa,Hammamet,Iberostar Averroes,597,4.5,Oui,2025-04-22 19:25:36
+67d75718d2bf3cb7cf8ccbfb,Hammamet,Alhambra Thalasso,555,3,Non,2025-04-22 19:25:37
+67d75718d2bf3cb7cf8ccbfc,Hammamet,Houda Yasmine Hammamet,345,4,Oui,2025-04-22 19:25:35
+67d75718d2bf3cb7cf8ccbfd,Hammamet,Bel Azur Thalasso & Bungalows,792,4,Oui,2025-04-22 19:25:35
+67d75718d2bf3cb7cf8ccbfe,Hammamet,Sentido Phenicia,582,3,Non,2025-04-22 19:25:36
+67d75718d2bf3cb7cf8ccbff,Hammamet,Medina Diar Lemdina,567,4,Non,2025-04-22 19:25:36
+67d75718d2bf3cb7cf8ccc00,Hammamet,Lella Baya & Thalasso,484,4,Oui,2025-04-22 19:25:35
+67d75718d2bf3cb7cf8ccc01,Hammamet,El Mouradi Hammamet,336,4,Oui,2025-04-22 19:25:36
+67d75718d2bf3cb7cf8ccc02,Hammamet,TMK Flora Park,444.5,3.5,Non,2025-04-22 19:25:37
+67d75718d2bf3cb7cf8ccc03,Hammamet,Sol Azur Beach Congres,444.5,4.5,Non,2025-04-22 19:25:37
+67d75718d2bf3cb7cf8ccc04,Hammamet,Menara,207,4.5,Oui,2025-04-22 19:25:35
+67d75718d2bf3cb7cf8ccc05,Hammamet,Tunisia Lodge,253,4,Oui,2025-04-22 19:25:35
+67d75718d2bf3cb7cf8ccc06,Hammamet,Eden Yasmine Resort & Spa,444.5,3,Non,2025-04-22 19:25:37
+67d75718d2bf3cb7cf8ccc07,Hammamet,Laico,552,5,Oui,2025-04-22 19:25:35
+67d75718d2bf3cb7cf8ccc08,Hammamet,Aziza Thalasso & Golf,447,4.5,Oui,2025-04-22 19:25:35
+67d75718d2bf3cb7cf8ccc09,Hammamet,Radisson Blu Resort and Thalasso Hammamet,617,4,Non,2025-04-22 19:25:36
+67d75718d2bf3cb7cf8ccc0a,Hammamet,Medina Belisaire et Thalasso,548,4,Non,2025-04-22 19:25:36
+67d75718d2bf3cb7cf8ccc0b,Hammamet,The Mirage Resort & Spa,635,4,Non,2025-04-22 19:25:36
+67d75718d2bf3cb7cf8ccc0c,Hammamet,Medina Solaria et Thalasso,444.5,4,Non,2025-04-22 19:25:37
+67d75718d2bf3cb7cf8ccc0d,Hammamet,Occidental Marco Polo,576,4,Non,2025-04-22 19:25:36
+67d75718d2bf3cb7cf8ccc0e,Hammamet,The Russelior,718,5,Oui,2025-04-22 19:25:36
+67d75718d2bf3cb7cf8ccc0f,Hammamet,Le Royal Hammamet,600,4.5,Oui,2025-04-22 19:25:36
+67d75718d2bf3cb7cf8ccc10,Hammamet,Royal Azur Thalassa,1157,5,Oui,2025-04-22 19:25:36
+67d75718d2bf3cb7cf8ccc11,Hammamet,Vincci Saphir Palace & SPA,661,3,Non,2025-04-22 19:25:37
+67d75718d2bf3cb7cf8ccc12,Hammamet,Golden Yasmine Mehari Hammamet,444.5,3.5,Non,2025-04-22 19:25:37
+67d75718d2bf3cb7cf8ccc13,Hammamet,EL Fell,327,4.5,Oui,2025-04-22 19:25:36
+67d75718d2bf3cb7cf8ccc14,Hammamet,Marina Palace,267,3.5,Non,2025-04-22 19:25:36
+67d75718d2bf3cb7cf8ccc15,Hammamet,Residence Romane,283,4,Non,2025-04-22 19:25:37
+67d75718d2bf3cb7cf8ccc16,Hammamet,Les Orangers Garden Villas & Bungalows,2369,4,Non,2025-04-22 19:25:36
+67d75718d2bf3cb7cf8ccc17,Hammamet,Golden Tulip President Hammamet,497,5,Oui,2025-04-22 19:25:35
+67d75718d2bf3cb7cf8ccc18,Hammamet,Zodiac Hotel & Aqua Park,384,4.5,Non,2025-04-22 19:25:36
+67d75718d2bf3cb7cf8ccc19,Hammamet,One Resort Premium,1071,3.5,Non,2025-04-22 19:25:37
+67d75718d2bf3cb7cf8ccc1a,Hammamet,Tui Blue Oceana Suites,466,4,Non,2025-03-16 23:46:06
+67d75718d2bf3cb7cf8ccc1b,Hammamet,Dar Khayam,444.5,3,Non,2025-04-22 19:25:37
+67d75718d2bf3cb7cf8ccc1c,Hammamet,Royal Nozha Beach,444.5,4,Non,2025-04-22 19:25:37
+67d75718d2bf3cb7cf8ccc1d,Hammamet,Paradis Palace,444.5,5,Non,2025-04-22 19:25:37
+67d75718d2bf3cb7cf8ccc1e,Hammamet,Nahrawess Thalasso and Resort,369,5,Non,2025-04-22 19:25:36
+67d75718d2bf3cb7cf8ccc1f,Hammamet,The Orangers Beach Resort,444.5,3,Non,2025-04-22 19:25:37
+67d75718d2bf3cb7cf8ccc20,Hammamet,Royal Tulip Taj Sultan,700,3.5,Non,2025-04-22 19:25:36
+67d75718d2bf3cb7cf8ccc21,Hammamet,Hammamet Garden Resort & Spa,299,4,Oui,2025-04-22 19:25:36
+67d75718d2bf3cb7cf8ccc22,Hammamet,Hammamet Hotel & Spa,529,4,Oui,2025-04-22 19:25:35
+67d75718d2bf3cb7cf8ccc23,Hammamet,Green Golf et Aquapark,444.5,5,Non,2025-04-22 19:25:37
+67d75718d2bf3cb7cf8ccc24,Hammamet,TMK Atrium,333,4.5,Oui,2025-04-22 19:25:35
+67d75718d2bf3cb7cf8ccc25,Hammamet,Omar Khayam,444.5,2,Non,2025-04-22 19:25:37
+67d75718d2bf3cb7cf8ccc26,Hammamet,La Playa Hotel Club,444.5,5,Non,2025-04-22 19:25:37
+67d75718d2bf3cb7cf8ccc27,Hammamet,El Mouradi El Menzah,444.5,4,Non,2025-04-22 19:25:37
+67d75718d2bf3cb7cf8ccc28,Hammamet,Nozha Beach Resort & SPA,444.5,4.5,Non,2025-04-22 19:25:37
+67d75718d2bf3cb7cf8ccc29,Tabarka,Dar Ismail,442,4.5,Oui,2025-04-22 19:26:40
+67d75718d2bf3cb7cf8ccc2a,Tabarka,Golden Yasmine Mehari Tabarka,386,5,Non,2025-04-22 19:26:40
+67d75718d2bf3cb7cf8ccc2b,Tabarka,Les Mimosas,276,3.5,Non,2025-04-22 19:26:40
+67d75718d2bf3cb7cf8ccc2c,Tabarka,Marina Prestige,360,3,Non,2025-04-22 19:26:40
+67d75718d2bf3cb7cf8ccc2d,Tabarka,Itropika,396,5,Oui,2025-04-22 19:26:40
+67d75718d2bf3cb7cf8ccc2e,Sousse,Jaz Tour Khalef,690,3,Oui,2025-04-22 19:27:48
+67d75718d2bf3cb7cf8ccc2f,Sousse,Movenpick Resort & Marine Spa,525,4,Oui,2025-04-22 19:27:48
+67d75718d2bf3cb7cf8ccc30,Sousse,Iberostar Diar el Andalous,700,4,Oui,2025-04-22 19:27:48
+67d75718d2bf3cb7cf8ccc31,Sousse,EL Ksar Resort & Thalasso Sousse,332,3.5,Oui,2025-04-22 19:27:48
+67d75718d2bf3cb7cf8ccc32,Sousse,El Mouradi Port El Kantaoui,303,4,Oui,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc33,Sousse,El Mouradi Palace,336,4.5,Oui,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc34,Sousse,Marhaba Royal Salem,368,5,Non,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc35,Sousse,Orient Palace & Spa,285,5,Oui,2025-04-22 19:27:48
+67d75718d2bf3cb7cf8ccc36,Sousse,Sentido Bellevue Park,746,4,Oui,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc37,Sousse,Iberostar Kantaoui Bay,700,3,Oui,2025-04-22 19:27:48
+67d75718d2bf3cb7cf8ccc38,Sousse,Occidental Sousse Marhaba,444.5,4,Non,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc39,Sousse,Marhaba Salem Resort,444.5,3,Non,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc3a,Sousse,Marhaba Club,444.5,5,Non,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc3b,Sousse,Soviva Resort & Aquapark,192,4,Oui,2025-04-22 19:27:48
+67d75718d2bf3cb7cf8ccc3c,Sousse,Barcelo Concorde Green Park Palace,720,4,Oui,2025-04-22 19:27:48
+67d75718d2bf3cb7cf8ccc3d,Sousse,Hannibal Palace and Spa,286,2.5,Non,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc3e,Sousse,Magic Hotel Royal Kenz Thalasso & Spa,572,4,Oui,2025-04-22 19:27:48
+67d75718d2bf3cb7cf8ccc3f,Sousse,El Mouradi Palm Marina,397,4.5,Oui,2025-04-22 19:27:48
+67d75718d2bf3cb7cf8ccc40,Sousse,Riadh Palms,370,4,Oui,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc41,Sousse,Dreams Beach,322,5,Non,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc42,Sousse,Houria Palace,260,4.5,Non,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc43,Sousse,Jinene,234,5,Non,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc44,Sousse,Royal Jinene,290,4.5,Non,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc45,Sousse,Seabel AlHambra Beach Golf & Spa,444.5,4,Non,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc46,Sousse,Sousse Palace,444.5,3.5,Non,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc47,Sousse,Sousse Pearl Marriott Resort & Spa,582,5,Oui,2025-04-22 19:27:48
+67d75718d2bf3cb7cf8ccc48,Sousse,Riviera,314,2,Non,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc49,Sousse,Golf Residence GAS,240,5,Non,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc4a,Sousse,Hotel Miramar Sharm & Spa,281,4.5,Non,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc4b,Sousse,Hotel Sindbad Center,183,5,Oui,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc4c,Sousse,Cesar Palace Sousse,251,3,Non,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc4d,Sousse,Hasdrubal Thalassa et SPA El Kantaoui,529,4,Oui,2025-04-22 19:27:48
+67d75718d2bf3cb7cf8ccc4e,Sousse,Marhaba Palace,444.5,4.5,Non,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc4f,Sousse,Sol palmeras Beach,192,3.5,Non,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc50,Sousse,Sousse City & Beach Hotel,444.5,4,Non,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc51,Sousse,Best Beach sousse ex targui,444.5,3,Non,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc52,Sousse,Marhaba Beach,368,4,Oui,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc53,Sousse,Diar Meriam,192,4.5,Non,2025-04-22 19:27:49
+67d75718d2bf3cb7cf8ccc54,Mahdia,Iberostar Royal El Mansour et Thalasso,671,4.5,Oui,2025-04-22 19:28:55
+67d75718d2bf3cb7cf8ccc55,Mahdia,Mahdia Beach & Aquapark,395,5,Oui,2025-04-22 19:28:55
+67d75718d2bf3cb7cf8ccc56,Mahdia,Mahdia Palace Thalasso,529,3,Oui,2025-04-22 19:28:55
+67d75718d2bf3cb7cf8ccc57,Mahdia,Thalassa Mahdia,595,4,Non,2025-04-22 19:28:55
+67d75718d2bf3cb7cf8ccc58,Mahdia,Thapsus Beach Resort,255,4.5,Oui,2025-04-22 19:28:55
+67d75718d2bf3cb7cf8ccc59,Mahdia,Hotel Residence EL Fatimi,444.5,4,Non,2025-04-22 19:28:55
+67d75718d2bf3cb7cf8ccc5a,Mahdia,El Mehdi Beach Resort,481,5,Non,2025-04-22 19:28:55
+67d75718d2bf3cb7cf8ccc5b,Monastir,Blue Beach Golf & Spa,346,4.5,Oui,2025-04-22 19:29:59
+67d75718d2bf3cb7cf8ccc5c,Monastir,Rosa Beach Thalasso & Spa,428,4.5,Oui,2025-04-22 19:29:59
+67d75718d2bf3cb7cf8ccc5d,Monastir,Iberostar Kuriat Palace,819,4,Oui,2025-04-22 19:29:59
+67d75718d2bf3cb7cf8ccc5e,Monastir,Hilton Skanes Monastir Beach Resort,862,4,Oui,2025-04-22 19:29:59
+67d75718d2bf3cb7cf8ccc5f,Monastir,Amir Palace,335,5,Oui,2025-04-22 19:29:59
+67d75718d2bf3cb7cf8ccc60,Monastir,Skanes Serail & Aquapark,593,5,Non,2025-04-22 19:30:00
+67d75718d2bf3cb7cf8ccc61,Monastir,Delphin EL Habib,360,3,Non,2025-04-22 19:30:00
+67d75718d2bf3cb7cf8ccc62,Monastir,Marina Cap Monastir Appart Hotel,336,3.5,Non,2025-04-22 19:30:00
+67d75718d2bf3cb7cf8ccc63,Monastir,Regency Hotel & Spa Monastir,358,3,Non,2025-04-22 19:30:00
+67d75718d2bf3cb7cf8ccc64,Monastir,City Busines Hotels,255,3,Non,2025-04-22 19:30:00
+67d75718d2bf3cb7cf8ccc65,Monastir,Royal Thalassa,678,4.5,Non,2025-04-22 19:30:00
+67d75718d2bf3cb7cf8ccc66,Monastir,Magic Skanes Family,689,5,Oui,2025-04-22 19:29:59
+67d75718d2bf3cb7cf8ccc67,Djerba,Caribbean World Djerba,660,4,Oui,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc68,Djerba,Djerba Castille,322,4,Non,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc69,Djerba,Djerba Aqua Resort,414,4,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc6a,Djerba,Djerba Sun Beach,495,5,Non,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc6b,Djerba,Grand Hotel des Thermes Djerba,182,4,Non,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc6c,Djerba,Djerba Holiday Beach,394,5,Oui,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc6d,Djerba,Sidi Mansour Resort & Spa,313,4,Oui,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc6e,Djerba,Welcome Meridiana Djerba,966,3.5,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc6f,Djerba,Hari Club Beach Resort Djerba,382,4,Oui,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc70,Djerba,Residence de Charme Jardins de Toumana,444.5,4,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc71,Djerba,The Ksar,375,4,Oui,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc72,Djerba,El Mouradi Djerba Menzel,442,4,Oui,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc73,Djerba,Vincci Helios Beach,529,4,Oui,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc74,Djerba,Royal Garden Palace,1160,4,Oui,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc75,Djerba,Club Palm Azur,515,4.5,Oui,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc76,Djerba,Hotel de charme et SPA Dar El Bhar,504,4,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc77,Djerba,Djerba Plaza Thalasso & SPA,422,4.5,Oui,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc78,Djerba,Olympic,216,4,Oui,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc79,Djerba,Cesar Thalasso,460,4,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc7a,Djerba,Diar Yassine,253,4,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc7b,Djerba,Royal Karthago Resort & Thalasso,444.5,4,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc7c,Djerba,Djerba Golf Resort & Spa,467,4,Non,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc7d,Djerba,Djerba Resort,444.5,3.5,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc7e,Djerba,Mizwar,258,3,Oui,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc7f,Djerba,Fiesta Beach Club,444.5,4,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc80,Djerba,Vincci Dar Midoun,506,4.5,Non,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc81,Djerba,Radisson Blu Palace Resort et Thalasso,1165,4.5,Non,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc82,Djerba,Joya Paradise,414,5,Oui,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc83,Djerba,Iris Djerba Hotel & Thalasso,240,4,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc84,Djerba,Le Grand Hotel,276,5,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc85,Djerba,Monarque Dar Jerba Narjes,254,4,Oui,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc86,Djerba,Sentido Djerba Beach,444.5,4,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc87,Djerba,Djerba Inn,368,4,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc88,Djerba,Rodes,311,4,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc89,Djerba,Ulysse Djerba Thalasso & Spa,540,4,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc8a,Djerba,Tui Blue Palm Beach Palace Djerba,716,4,Oui,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc8b,Djerba,Yadis Djerba Golf Thalasso & Spa,479,4.5,Oui,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc8c,Djerba,Tui Magic Life Penelope Beach,864,5,Oui,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc8d,Djerba,Djerba Authentique,252,4,Oui,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc8e,Djerba,Iberostar Selection Eolia Djerba,444.5,3,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc8f,Djerba,Iberostar Mehari Djerba,444.5,3,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc90,Djerba,Club Calimera Yati Beach,444.5,4,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc91,Djerba,Hasdrubal Prestige Thalassa et Spa,444.5,4,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc92,Djerba,Djerba Saray,444.5,4,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc93,Djerba,Riad Meninx,444.5,4,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc94,Djerba,Bougainvillier,288,4,Oui,2025-04-22 19:31:08
+67d75718d2bf3cb7cf8ccc95,Djerba,Dar EL Manara Djerba Hotel & Aparts,444.5,4,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc96,Djerba,Dar Dhiafa,444.5,3.5,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc97,Djerba,Le Patio de Mezraya Guest House,803,4.5,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc98,Djerba,Petit Palais & SPA,432,4,Non,2025-04-22 19:31:09
+67d75718d2bf3cb7cf8ccc99,Tozeur,Golden Yasmin Ras El Ain,444.5,4,Oui,2025-04-22 19:32:21
+67d75718d2bf3cb7cf8ccc9a,Tozeur,Diar Abou Habibi,444.5,4,Non,2025-04-22 19:32:21
+67d75718d2bf3cb7cf8ccc9b,Tozeur,Magic Hotels Palm Beach Palace Tozeur,435,3,Non,2025-04-12 08:55:41
+67d75718d2bf3cb7cf8ccc9c,Tozeur,Anantara Sahara Tozeur Resort & Villas,444.5,3,Non,2025-04-22 19:32:21
+67d75718d2bf3cb7cf8ccc9d,Tozeur,El Mouradi Tozeur,444.5,4,Non,2025-04-22 19:32:21
+67d75718d2bf3cb7cf8ccc9e,Tozeur,Magic Hotel Ksar Jerid,288,4,Non,2025-04-12 08:55:42
+67d75718d2bf3cb7cf8ccc9f,Tozeur,ksar Rouge Tozeur,444.5,3.5,Non,2025-04-22 19:32:21
+67d75718d2bf3cb7cf8ccca0,Tunis,Ezzahra Dar Tunis,855,3.5,Non,2025-04-22 19:34:30
+67d75718d2bf3cb7cf8ccca1,Tunis,Ambassadeurs Hotel,312,3,Non,2025-04-22 19:34:30
+67d75718d2bf3cb7cf8ccca2,Tunis,Golf Royal Tunis,458,2,Non,2025-04-22 19:34:30
+67d75718d2bf3cb7cf8ccca3,Tunis,Diplomat,575,4,Non,2025-04-22 19:34:30
+67d75718d2bf3cb7cf8ccca4,Tunis,The Penthouse Suites Hotel,713,3,Non,2025-04-22 19:34:30
+67d75718d2bf3cb7cf8ccca5,Tunis,Golden Tulip Mechtel,748,3,Non,2025-04-22 19:34:30
+67d75718d2bf3cb7cf8ccca6,Tunis,Ibn khaldoun Tunis,480,4,Non,2025-04-22 19:34:30
+67d75718d2bf3cb7cf8ccca7,Tunis,Samarons,444.5,3,Non,2025-04-22 19:34:30
+67d75718d2bf3cb7cf8ccca8,Tunis,AL KARMEL,444.5,5,Non,2025-04-22 19:34:30
+67d75718d2bf3cb7cf8ccca9,Tunis,Africa Tunis,444.5,4.5,Non,2025-04-22 19:34:30
+67d75718d2bf3cb7cf8cccaa,Tunis,Lac Leman,672,3.5,Non,2025-04-22 19:34:30
+67d75718d2bf3cb7cf8cccab,Tunis,Downtown Tunis,444.5,4,Non,2025-04-22 19:34:30
+67d75718d2bf3cb7cf8cccac,Tunis,Royal ASBU Tunis,1152,2.5,Non,2025-04-22 19:34:30
+67d75718d2bf3cb7cf8cccad,Tunis,Lescure Business Hotel,624,2,Non,2025-04-22 19:34:30
+67d75718d2bf3cb7cf8cccae,Tunis,Barcelo concorde les berges du lac,444.5,4.5,Non,2025-04-22 19:34:30
+67d75718d2bf3cb7cf8cccaf,Tunis,Occidental lac Tunis,444.5,3,Non,2025-04-22 19:34:30
+67d75718d2bf3cb7cf8cccb0,Tunis,Kyriad prestige city center,444.5,5,Non,2025-04-22 19:34:30
+67d75718d2bf3cb7cf8cccb1,Tunis,Hotel Carlton Tunis,679,3.5,Non,2025-04-22 19:34:30
+67d75718d2bf3cb7cf8cccb2,Tunis,THE NINE Lifestyle Experience,1140,3,Non,2025-04-22 19:34:30
+67d75718d2bf3cb7cf8cccb3,Tunis,Hotel Le Parisien,444.5,4,Non,2025-04-22 19:34:30
+67d75718d2bf3cb7cf8cccb4,Korbous,Royal Tulip Korbous Bay Thalasso & SPRINGS,826,4,Oui,2025-04-22 19:35:34
+67fa1dc2ca07b0c9471fe24e,Hammamet,Houda Yasmine Hammamet,345,4,Oui,2025-04-12 08:45:23
+67fa1dc2ca07b0c9471fe24f,Hammamet,TUI BLUE Palm Beach Hammamet,616,4,Oui,2025-04-22 19:25:35
+67fa1dc2ca07b0c9471fe250,Hammamet,Steigenberger Marhaba Thalasso,695,4.5,Oui,2025-04-12 08:45:23
+67fa1dc2ca07b0c9471fe251,Hammamet,Aziza Thalasso & Golf,447,5,Oui,2025-04-12 08:45:23
+67fa1dc2ca07b0c9471fe252,Hammamet,Hammamet Hotel & Spa,552,4.5,Oui,2025-04-12 08:45:23
+67fa1dc2ca07b0c9471fe253,Hammamet,Sol Azur Beach Congres,480,5,Oui,2025-04-12 08:45:23
+67fa1dc2ca07b0c9471fe254,Hammamet,Le Sultan,667,4.5,Oui,2025-04-12 08:45:23
+67fa1dc2ca07b0c9471fe255,Hammamet,Laico,656,5,Oui,2025-04-12 08:45:23
+67fa1dc2ca07b0c9471fe256,Hammamet,Alhambra Thalasso,617,4,Oui,2025-04-12 08:45:23
+67fa1dc2ca07b0c9471fe257,Hammamet,Mediterranee Thalasso Golf,368,4,Oui,2025-04-22 19:25:36
+67fa1dc2ca07b0c9471fe258,Hammamet,Tunisia Lodge,322,4,Oui,2025-04-12 08:45:23
+67fa1dc2ca07b0c9471fe259,Hammamet,Hammamet Garden Resort & Spa,299,4,Oui,2025-04-12 08:45:23
+67fa1dc2ca07b0c9471fe25a,Hammamet,Menara,228,4.5,Oui,2025-04-12 08:45:23
+67fa1dc2ca07b0c9471fe25b,Hammamet,EL Fell,327,5,Oui,2025-04-12 08:45:23
+67fa1dc2ca07b0c9471fe25c,Hammamet,Golden Tulip President Hammamet,448,4,Oui,2025-04-12 08:45:23
+67fa1dc2ca07b0c9471fe25d,Hammamet,Nesrine,246,5,Oui,2025-04-22 19:25:36
+67fa1dc2ca07b0c9471fe25e,Hammamet,The Russelior,794,4,Oui,2025-04-12 08:45:23
+67fa1dc2ca07b0c9471fe25f,Hammamet,Marina Palace,267,4,Oui,2025-04-12 08:45:23
+67fa1dc2ca07b0c9471fe260,Hammamet,Oceana Hotel & SPA,700,4,Non,2025-04-22 19:25:36
+67fa1dc2ca07b0c9471fe261,Hammamet,Medina Belisaire et Thalasso,548,4,Oui,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe262,Hammamet,Golden Yasmine Mehari Hammamet,576,4.5,Oui,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe263,Hammamet,Shalimar Aquapark,392,5,Oui,2025-04-22 19:25:35
+67fa1dc2ca07b0c9471fe264,Hammamet,Tui Splashworld Venus,612,4,Non,2025-04-22 19:25:36
+67fa1dc2ca07b0c9471fe265,Hammamet,One Resort Premium,1071,3,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe266,Hammamet,Royal Tulip Taj Sultan,700,3.5,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe267,Hammamet,Radisson Blu Resort and Thalasso Hammamet,617,3,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe268,Hammamet,Les Orangers Garden Villas & Bungalows,2369,3.5,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe269,Hammamet,The Mirage Resort & Spa,635,3,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe26a,Hammamet,Sentido Phenicia,582,4,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe26b,Hammamet,Vincci Saphir Palace & SPA,700,4,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe26c,Hammamet,Medina Solaria et Thalasso,682,3.5,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe26d,Hammamet,Residence Romane,283,3,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe26e,Hammamet,Bel Azur Thalasso & Bungalows,N/A,4,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe26f,Hammamet,El Mouradi Hammamet,N/A,4,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe270,Hammamet,Lella Baya & Thalasso,N/A,3,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe271,Hammamet,Medina Diar Lemdina,N/A,2,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe272,Hammamet,Dar Khayam,N/A,4.5,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe273,Hammamet,Calimera Delfino Beach,444.5,3,Non,2025-04-22 19:25:37
+67fa1dc2ca07b0c9471fe274,Hammamet,Nozha Beach Resort & SPA,N/A,4.5,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe275,Hammamet,Le Royal Hammamet,N/A,5,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe276,Hammamet,Green Golf et Aquapark,N/A,4,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe277,Hammamet,Royal Nozha Beach,N/A,4,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe278,Hammamet,Occidental Marco Polo,N/A,4,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe279,Hammamet,El Mouradi El Menzah,N/A,4,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe27a,Hammamet,Eden Yasmine Resort & Spa,N/A,4.5,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe27b,Hammamet,The Orangers Beach Resort,N/A,5,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe27c,Hammamet,Royal Azur Thalassa,N/A,3.5,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe27d,Hammamet,Nahrawess Thalasso and Resort,N/A,3,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe27e,Hammamet,TMK Atrium,N/A,4,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe27f,Hammamet,La Playa Hotel Club,N/A,4,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe280,Hammamet,Zodiac Hotel & Aqua Park,N/A,4,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe281,Hammamet,Omar Khayam,N/A,4,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe282,Hammamet,Blumar Resort & SPA,322,4,Non,2025-04-22 19:25:37
+67fa1dc2ca07b0c9471fe283,Hammamet,Iberostar Averroes,N/A,5,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe284,Hammamet,TMK Flora Park,N/A,4,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe285,Hammamet,Paradis Palace,N/A,4,Non,2025-04-12 08:45:24
+67fa1dc2ca07b0c9471fe286,Tabarka,Thabraca Thalasso & Diving,455,4.5,Oui,2025-04-22 19:26:40
+67fa1dc2ca07b0c9471fe287,Tabarka,Itropika,396,5,Oui,2025-04-12 08:46:56
+67fa1dc2ca07b0c9471fe288,Tabarka,Golden Yasmine Mehari Tabarka,386,4.5,Non,2025-04-12 08:46:56
+67fa1dc2ca07b0c9471fe289,Tabarka,Dar Ismail,520,5,Non,2025-04-12 08:46:56
+67fa1dc2ca07b0c9471fe28a,Tabarka,Les Mimosas,276,4,Non,2025-04-12 08:46:56
+67fa1dc2ca07b0c9471fe28b,Tabarka,Marina Prestige,360,4,Non,2025-04-12 08:46:56
+67fa1dc2ca07b0c9471fe28c,Sousse,Movenpick Resort & Marine Spa,525,4,Oui,2025-04-12 08:48:43
+67fa1dc2ca07b0c9471fe28d,Sousse,Magic Hotel Royal Kenz Thalasso & Spa,576,4,Oui,2025-04-12 08:48:43
+67fa1dc2ca07b0c9471fe28e,Sousse,El Mouradi Palace,320,4.5,Oui,2025-04-12 08:48:43
+67fa1dc2ca07b0c9471fe28f,Sousse,Soviva Resort & Aquapark,192,5,Oui,2025-04-12 08:48:43
+67fa1dc2ca07b0c9471fe290,Sousse,EL Ksar Resort & Thalasso Sousse,332,3.5,Oui,2025-04-12 08:48:43
+67fa1dc2ca07b0c9471fe291,Sousse,Sousse Pearl Marriott Resort & Spa,593,3,Oui,2025-04-12 08:48:43
+67fa1dc2ca07b0c9471fe292,Sousse,Barcelo Concorde Green Park Palace,690,3,Oui,2025-04-12 08:48:43
+67fa1dc2ca07b0c9471fe293,Sousse,El Mouradi Port El Kantaoui,303,2,Oui,2025-04-12 08:48:43
+67fa1dc2ca07b0c9471fe294,Sousse,Riadh Palms,390,4,Oui,2025-04-12 08:48:43
+67fa1dc2ca07b0c9471fe295,Sousse,Riviera,314,4,Oui,2025-04-12 08:48:43
+67fa1dc2ca07b0c9471fe296,Sousse,Hotel KANTA,288,4.5,Oui,2025-04-22 19:27:48
+67fa1dc2ca07b0c9471fe297,Sousse,Marhaba Club,339,4,Oui,2025-04-12 08:48:43
+67fa1dc2ca07b0c9471fe298,Sousse,El Mouradi Palm Marina,418,4.5,Oui,2025-04-12 08:48:43
+67fa1dc2ca07b0c9471fe299,Sousse,Sol palmeras Beach,192,5,Oui,2025-04-12 08:48:43
+67fa1dc2ca07b0c9471fe29a,Sousse,Royal Jinene,290,3.5,Oui,2025-04-12 08:48:43
+67fa1dc2ca07b0c9471fe29b,Sousse,Hasdrubal Thalassa et SPA El Kantaoui,529,3,Oui,2025-04-12 08:48:43
+67fa1dc2ca07b0c9471fe29c,Sousse,Marhaba Royal Salem,368,4,Oui,2025-04-12 08:48:43
+67fa1dc2ca07b0c9471fe29d,Sousse,Hotel Sindbad Center,183,4,Oui,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe29e,Sousse,Orient Palace & Spa,316,4,Oui,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe29f,Sousse,Houria Palace,260,4,Non,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe2a0,Sousse,Sousse Palace,483,4,Non,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe2a1,Sousse,Dreams Beach,322,4,Non,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe2a2,Sousse,Hannibal Palace and Spa,286,4,Non,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe2a3,Sousse,Diar Meriam,192,4,Non,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe2a4,Sousse,Golf Residence GAS,240,4,Non,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe2a5,Sousse,Hotel Miramar Sharm & Spa,312,4,Non,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe2a6,Sousse,Jinene,234,3.5,Non,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe2a7,Sousse,Cesar Palace Sousse,251,3,Non,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe2a8,Sousse,Marhaba Salem Resort,368,4.5,Non,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe2a9,Sousse,Occidental Sousse Marhaba,N/A,5,Non,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe2aa,Sousse,Marhaba Beach,N/A,4,Non,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe2ab,Sousse,Marhaba Palace,N/A,4,Non,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe2ac,Sousse,Iberostar Kantaoui Bay,N/A,2.5,Non,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe2ad,Sousse,Jaz Tour Khalef,N/A,2,Non,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe2ae,Sousse,Sentido Bellevue Park,N/A,3.5,Non,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe2af,Sousse,Iberostar Diar el Andalous,N/A,3,Non,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe2b0,Sousse,Seabel AlHambra Beach Golf & Spa,N/A,3,Non,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe2b1,Sousse,El Mouradi Club Kantaoui,444.5,4,Non,2025-04-22 19:27:49
+67fa1dc2ca07b0c9471fe2b2,Sousse,Sousse City & Beach Hotel,N/A,4.5,Non,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe2b3,Sousse,Best Beach sousse ex targui,N/A,5,Non,2025-04-12 08:48:44
+67fa1dc2ca07b0c9471fe2b4,Mahdia,Iberostar Royal El Mansour et Thalasso,783,4.5,Oui,2025-04-12 08:50:28
+67fa1dc2ca07b0c9471fe2b5,Mahdia,El Mouradi Mahdia,433,3.5,Oui,2025-04-22 19:28:55
+67fa1dc2ca07b0c9471fe2b6,Mahdia,Mahdia Palace Thalasso,529,3.5,Oui,2025-04-12 08:50:29
+67fa1dc2ca07b0c9471fe2b7,Mahdia,Mahdia Beach & Aquapark,395,3,Oui,2025-04-12 08:50:29
+67fa1dc2ca07b0c9471fe2b8,Mahdia,Thapsus Beach Resort,255,4.5,Oui,2025-04-12 08:50:29
+67fa1dc2ca07b0c9471fe2b9,Mahdia,El Mehdi Beach Resort,481,5,Non,2025-04-12 08:50:29
+67fa1dc2ca07b0c9471fe2ba,Mahdia,Thalassa Mahdia,595,4,Non,2025-04-12 08:50:29
+67fa1dc2ca07b0c9471fe2bb,Mahdia,Hotel Residence EL Fatimi,N/A,4,Non,2025-04-12 08:50:29
+67fa1dc2ca07b0c9471fe2bc,Monastir,Rosa Beach Thalasso & Spa,385,4,Oui,2025-04-12 08:52:13
+67fa1dc2ca07b0c9471fe2bd,Monastir,Sahara Beach,467,4.5,Non,2025-04-22 19:30:00
+67fa1dc2ca07b0c9471fe2be,Monastir,Blue Beach Golf & Spa,348,3.5,Oui,2025-04-12 08:52:13
+67fa1dc2ca07b0c9471fe2bf,Monastir,Magic Skanes Family,675,3,Oui,2025-04-12 08:52:13
+67fa1dc2ca07b0c9471fe2c0,Monastir,Regency Hotel & Spa Monastir,358,4.5,Oui,2025-04-12 08:52:13
+67fa1dc2ca07b0c9471fe2c1,Monastir,Iberostar Kuriat Palace,1270,5,Oui,2025-04-12 08:52:13
+67fa1dc2ca07b0c9471fe2c2,Monastir,Royal Thalassa,678,4.5,Oui,2025-04-12 08:52:13
+67fa1dc2ca07b0c9471fe2c3,Monastir,El Mouradi Skanes,394,3.5,Non,2025-04-22 19:29:59
+67fa1dc2ca07b0c9471fe2c4,Monastir,City Busines Hotels,255,4,Non,2025-04-12 08:52:13
+67fa1dc2ca07b0c9471fe2c5,Monastir,Amir Palace,372,4,Non,2025-04-12 08:52:13
+67fa1dc2ca07b0c9471fe2c6,Monastir,Skanes Serail & Aquapark,624,4.5,Non,2025-04-12 08:52:13
+67fa1dc2ca07b0c9471fe2c7,Monastir,Monarque Club Rivage Monastir,576,3.5,Non,2025-04-22 19:30:00
+67fa1dc2ca07b0c9471fe2c8,Monastir,Marina Cap Monastir Appart Hotel,336,4,Non,2025-04-12 08:52:13
+67fa1dc2ca07b0c9471fe2c9,Monastir,Shems Holiday Village,286,5,Non,2025-04-22 19:30:00
+67fa1dc2ca07b0c9471fe2ca,Monastir,Hilton Skanes Monastir Beach Resort,N/A,3.5,Non,2025-04-12 08:52:13
+67fa1dc2ca07b0c9471fe2cb,Monastir,Delphin EL Habib,N/A,3,Non,2025-04-12 08:52:13
+67fa1dc2ca07b0c9471fe2cc,Djerba,Sidi Mansour Resort & Spa,313,4.5,Oui,2025-04-12 08:53:58
+67fa1dc2ca07b0c9471fe2cd,Djerba,Cedriana Djerba,324,5,Oui,2025-04-22 19:31:08
+67fa1dc2ca07b0c9471fe2ce,Djerba,Djerba Holiday Beach,525,4,Oui,2025-04-12 08:53:58
+67fa1dc2ca07b0c9471fe2cf,Djerba,Tui Magic Life Penelope Beach,752,4,Oui,2025-04-12 08:53:58
+67fa1dc2ca07b0c9471fe2d0,Djerba,Vincci Helios Beach,529,4,Oui,2025-04-12 08:53:58
+67fa1dc2ca07b0c9471fe2d1,Djerba,Djerba Plaza Thalasso & SPA,422,4,Oui,2025-04-12 08:53:58
+67fa1dc2ca07b0c9471fe2d2,Djerba,Ulysse Djerba Thalasso & Spa,531,4.5,Oui,2025-04-12 08:53:58
+67fa1dc2ca07b0c9471fe2d3,Djerba,Club Palm Azur,515,5,Oui,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2d4,Djerba,Sentido Djerba Beach,567,4.5,Oui,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2d5,Djerba,Caribbean World Djerba,690,5,Oui,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2d6,Djerba,Zenon Club Djerba,198,5,Non,2025-04-22 19:31:08
+67fa1dc2ca07b0c9471fe2d7,Djerba,Joya Paradise,414,5,Oui,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2d8,Djerba,Le Grand Hotel,276,4,Oui,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2d9,Djerba,Monarque Dar Jerba Narjes,254,4,Oui,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2da,Djerba,Tui Blue Palm Beach Palace Djerba,587,4,Oui,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2db,Djerba,Djerba Aqua Resort,414,4,Oui,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2dc,Djerba,Hotel de charme et SPA Dar El Bhar,504,4.5,Oui,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2dd,Djerba,Al Jazira Beach et Spa,384,4,Non,2025-04-22 19:31:08
+67fa1dc2ca07b0c9471fe2de,Djerba,El Mouradi Djerba Menzel,442,4,Oui,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2df,Djerba,Djerba Sun Beach,483,4,Oui,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2e0,Djerba,Royal Garden Palace,1160,3.5,Oui,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2e1,Djerba,Radisson Blu Palace Resort et Thalasso,1165,3,Oui,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2e2,Djerba,Robinson Club Djerba Bahiya,1760,4.5,Non,2025-04-22 19:31:09
+67fa1dc2ca07b0c9471fe2e3,Djerba,Yadis Djerba Golf Thalasso & Spa,432,4,Non,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2e4,Djerba,Seabel Aladin Djerba,472,4.5,Oui,2025-04-22 19:31:08
+67fa1dc2ca07b0c9471fe2e5,Djerba,Diar Yassine,253,4,Non,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2e6,Djerba,Djerba Golf Resort & Spa,467,4,Non,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2e7,Djerba,Mizwar,258,4,Non,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2e8,Djerba,Hari Club Beach Resort Djerba,400,4.5,Non,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2e9,Djerba,Vincci Dar Midoun,506,5,Non,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2ea,Djerba,Bougainvillier,288,4,Non,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2eb,Djerba,Djerba Castille,312,4,Non,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2ec,Djerba,Cesar Thalasso,460,4.5,Non,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2ed,Djerba,Iris Djerba Hotel & Thalasso,246,5,Non,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2ee,Djerba,Golf Beach & THALASSO,382,4,Non,2025-04-22 19:31:09
+67fa1dc2ca07b0c9471fe2ef,Djerba,Le Patio de Mezraya Guest House,418,4,Non,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2f0,Djerba,Residence de Charme Jardins de Toumana,460,3.5,Non,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2f1,Djerba,The Ksar,375,3,Non,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2f2,Djerba,Petit Palais & SPA,432,4,Non,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2f3,Djerba,Venice Beach,329,4,Non,2025-04-22 19:31:08
+67fa1dc2ca07b0c9471fe2f4,Djerba,Djerba Inn,368,4,Non,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2f5,Djerba,Rodes,324,4,Non,2025-04-12 08:53:59
+67fa1dc2ca07b0c9471fe2f6,Djerba,Quatre Saisons and Thalasso by Medina Hotels,528,4,Non,2025-04-22 19:31:09
+67fa1dc2ca07b0c9471fe2f7,Djerba,Olympic,213,4,Non,2025-04-12 08:54:00
+67fa1dc2ca07b0c9471fe2f8,Djerba,Grand Hotel des Thermes Djerba,182,4.5,Non,2025-04-12 08:54:00
+67fa1dc2ca07b0c9471fe2f9,Djerba,Aldiana Djerba Atlantide,1311,4,Non,2025-04-22 19:31:09
+67fa1dc2ca07b0c9471fe2fa,Djerba,Royal Karthago Resort & Thalasso,N/A,4,Non,2025-04-12 08:54:00
+67fa1dc2ca07b0c9471fe2fb,Djerba,Club Calimera Yati Beach,N/A,4,Non,2025-04-12 08:54:00
+67fa1dc2ca07b0c9471fe2fc,Djerba,TMK Marine Beach,321,5,Non,2025-04-22 19:31:09
+67fa1dc2ca07b0c9471fe2fd,Djerba,Dar EL Manara Djerba Hotel & Aparts,N/A,4,Non,2025-04-12 08:54:00
+67fa1dc2ca07b0c9471fe2fe,Djerba,Dar Dhiafa,N/A,3.5,Non,2025-04-12 08:54:00
+67fa1dc2ca07b0c9471fe2ff,Djerba,Hasdrubal Prestige Thalassa et Spa,N/A,3,Non,2025-04-12 08:54:00
+67fa1dc2ca07b0c9471fe300,Djerba,Djerba Authentique,N/A,3.5,Non,2025-04-12 08:54:00
+67fa1dc2ca07b0c9471fe301,Djerba,Djerba Saray,N/A,3,Non,2025-04-12 08:54:00
+67fa1dc2ca07b0c9471fe302,Djerba,Djerba Resort,N/A,4.5,Non,2025-04-12 08:54:00
+67fa1dc2ca07b0c9471fe303,Djerba,Riad Meninx,N/A,5,Non,2025-04-12 08:54:00
+67fa1dc2ca07b0c9471fe304,Djerba,Fiesta Beach Club,N/A,4,Non,2025-04-12 08:54:00
+67fa1dc2ca07b0c9471fe305,Djerba,Welcome Meridiana Djerba,N/A,4,Non,2025-04-12 08:54:00
+67fa1dc2ca07b0c9471fe306,Djerba,Iberostar Selection Eolia Djerba,N/A,4,Non,2025-04-12 08:54:00
+67fa1dc2ca07b0c9471fe307,Djerba,Iberostar Mehari Djerba,N/A,4,Non,2025-04-12 08:54:00
+67fa1dc2ca07b0c9471fe308,Tozeur,El Mouradi Tozeur,451,3.5,Non,2025-04-12 08:55:41
+67fa1dc2ca07b0c9471fe309,Tozeur,Magic Hotels Palm Beach Palace Tozeur,435,3,Non,2025-04-12 08:55:41
+67fa1dc2ca07b0c9471fe30a,Tozeur,Golden Yasmin Ras El Ain,424,3.5,Non,2025-04-12 08:55:41
+67fa1dc2ca07b0c9471fe30b,Tozeur,Diar Abou Habibi,984,3,Non,2025-04-12 08:55:41
+67fa1dc2ca07b0c9471fe30c,Tozeur,Anantara Sahara Tozeur Resort & Villas,2541,4,Non,2025-04-12 08:55:41
+67fa1dc2ca07b0c9471fe30d,Tozeur,Magic Hotel Ksar Jerid,288,4,Non,2025-04-12 08:55:42
+67fa1dc2ca07b0c9471fe30e,Tozeur,ksar Rouge Tozeur,N/A,4.5,Non,2025-04-12 08:55:42
+67fa1dc2ca07b0c9471fe30f,Kelibia,Kelibia Beach,321,4,Oui,2025-04-22 19:33:23
+67fa1dc2ca07b0c9471fe310,Tunis,Ambassadeurs Hotel,288,3,Oui,2025-04-12 08:59:09
+67fa1dc2ca07b0c9471fe311,Tunis,Africa Tunis,495,2,Non,2025-04-12 08:59:09
+67fa1dc2ca07b0c9471fe312,Tunis,Lac Leman,672,3.5,Non,2025-04-12 08:59:09
+67fa1dc2ca07b0c9471fe313,Tunis,Downtown Tunis,408,3,Non,2025-04-12 08:59:09
+67fa1dc2ca07b0c9471fe314,Tunis,Samarons,575,4.5,Non,2025-04-12 08:59:09
+67fa1dc2ca07b0c9471fe315,Tunis,Golden Tulip Mechtel,748,5,Non,2025-04-12 08:59:09
+67fa1dc2ca07b0c9471fe316,Tunis,Ezzahra Dar Tunis,487,4,Non,2025-04-12 08:59:09
+67fa1dc2ca07b0c9471fe317,Tunis,Ibn khaldoun Tunis,480,4,Non,2025-04-12 08:59:09
+67fa1dc2ca07b0c9471fe318,Tunis,Diplomat,575,2.5,Non,2025-04-12 08:59:09
+67fa1dc2ca07b0c9471fe319,Tunis,The Penthouse Suites Hotel,713,2,Non,2025-04-12 08:59:09
+67fa1dc2ca07b0c9471fe31a,Tunis,Royal ASBU Tunis,1152,3.5,Non,2025-04-12 08:59:09
+67fa1dc2ca07b0c9471fe31b,Tunis,Lescure Business Hotel,624,3,Non,2025-04-12 08:59:09
+67fa1dc2ca07b0c9471fe31c,Tunis,Barcelo concorde les berges du lac,1200,4,Non,2025-04-12 08:59:09
+67fa1dc2ca07b0c9471fe31d,Tunis,Occidental lac Tunis,924,4,Non,2025-04-12 08:59:09
+67fa1dc2ca07b0c9471fe31e,Tunis,Kyriad prestige city center,936,4.5,Non,2025-04-12 08:59:09
+67fa1dc2ca07b0c9471fe31f,Tunis,Hotel Carlton Tunis,679,5,Non,2025-04-12 08:59:09
+67fa1dc2ca07b0c9471fe320,Tunis,THE NINE Lifestyle Experience,1140,3.5,Non,2025-04-12 08:59:09
+67fa1dc2ca07b0c9471fe321,Tunis,Hotel Le Parisien,360,3,Non,2025-04-12 08:59:09
+67fa1dc2ca07b0c9471fe322,Tunis,AL KARMEL,N/A,3,Non,2025-04-12 08:59:09
+67fa1dc2ca07b0c9471fe323,Tunis,Golf Royal Tunis,N/A,3,Non,2025-04-12 08:59:09
+67fa1dc2ca07b0c9471fe324,Korbous,Royal Tulip Korbous Bay Thalasso & SPRINGS,840,4,Oui,2025-04-12 09:00:35
+6807e18ef2f4fac88f722b76,Hammamet,Lella Baya & Thalasso,484,4,Oui,2025-04-22 19:25:35
+6807e18ef2f4fac88f722b77,Hammamet,Houda Yasmine Hammamet,345,4,Oui,2025-04-22 19:25:35
+6807e18ef2f4fac88f722b78,Hammamet,Steigenberger Marhaba Thalasso,684,4,Oui,2025-04-22 19:25:35
+6807e18ef2f4fac88f722b79,Hammamet,Le Sultan,667,4,Oui,2025-04-22 19:25:35
+6807e18ef2f4fac88f722b7a,Hammamet,TMK Atrium,333,4.5,Oui,2025-04-22 19:25:35
+6807e18ef2f4fac88f722b7b,Hammamet,Laico,552,5,Oui,2025-04-22 19:25:35
+6807e18ef2f4fac88f722b7c,Hammamet,Aziza Thalasso & Golf,447,4.5,Oui,2025-04-22 19:25:35
+6807e18ef2f4fac88f722b7d,Hammamet,Golden Tulip President Hammamet,497,5,Oui,2025-04-22 19:25:35
+6807e18ef2f4fac88f722b7e,Hammamet,Bel Azur Thalasso & Bungalows,792,4,Oui,2025-04-22 19:25:35
+6807e18ef2f4fac88f722b7f,Hammamet,Hammamet Hotel & Spa,529,4,Oui,2025-04-22 19:25:35
+6807e18ef2f4fac88f722b80,Hammamet,TUI BLUE Palm Beach Hammamet,616,4,Oui,2025-04-22 19:25:35
+6807e18ef2f4fac88f722b81,Hammamet,TUI BLUE Manar,841,4,Oui,2025-04-22 19:25:35
+6807e18ef2f4fac88f722b82,Hammamet,Menara,207,4.5,Oui,2025-04-22 19:25:35
+6807e18ef2f4fac88f722b83,Hammamet,Shalimar Aquapark,392,5,Oui,2025-04-22 19:25:35
+6807e18ef2f4fac88f722b84,Hammamet,Tunisia Lodge,253,4,Oui,2025-04-22 19:25:35
+6807e18ef2f4fac88f722b85,Hammamet,Mediterranee Thalasso Golf,368,4,Oui,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b86,Hammamet,Iberostar Averroes,597,4.5,Oui,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b87,Hammamet,Royal Azur Thalassa,1157,5,Oui,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b88,Hammamet,Hammamet Garden Resort & Spa,299,4,Oui,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b89,Hammamet,El Mouradi Hammamet,336,4,Oui,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b8a,Hammamet,Le Royal Hammamet,600,4.5,Oui,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b8b,Hammamet,Nesrine,246,5,Oui,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b8c,Hammamet,EL Fell,327,4.5,Oui,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b8d,Hammamet,The Russelior,718,5,Oui,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b8e,Hammamet,Marina Palace,267,3.5,Non,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b8f,Hammamet,Sentido Phenicia,582,3,Non,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b90,Hammamet,Tui Splashworld Venus,612,4,Non,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b91,Hammamet,Medina Diar Lemdina,567,4,Non,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b92,Hammamet,Zodiac Hotel & Aqua Park,384,4.5,Non,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b93,Hammamet,Nahrawess Thalasso and Resort,369,5,Non,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b94,Hammamet,Les Orangers Garden Villas & Bungalows,2369,4,Non,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b95,Hammamet,Radisson Blu Resort and Thalasso Hammamet,617,4,Non,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b96,Hammamet,Medina Belisaire et Thalasso,548,4,Non,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b97,Hammamet,Occidental Marco Polo,576,4,Non,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b98,Hammamet,The Mirage Resort & Spa,635,4,Non,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b99,Hammamet,Oceana Hotel & SPA,700,4,Non,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b9a,Hammamet,Royal Tulip Taj Sultan,700,3.5,Non,2025-04-22 19:25:36
+6807e18ef2f4fac88f722b9b,Hammamet,Vincci Saphir Palace & SPA,661,3,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722b9c,Hammamet,One Resort Premium,1071,3.5,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722b9d,Hammamet,Alhambra Thalasso,555,3,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722b9e,Hammamet,Blumar Resort & SPA,322,4,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722b9f,Hammamet,Residence Romane,283,4,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722ba0,Hammamet,TMK Flora Park,444.5,3.5,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722ba1,Hammamet,Calimera Delfino Beach,444.5,3,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722ba2,Hammamet,Golden Yasmine Mehari Hammamet,444.5,3.5,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722ba3,Hammamet,The Orangers Beach Resort,444.5,3,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722ba4,Hammamet,Zenith,444.5,4,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722ba5,Hammamet,Medina Solaria et Thalasso,444.5,4,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722ba6,Hammamet,Dar Khayam,444.5,3,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722ba7,Hammamet,Omar Khayam,444.5,2,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722ba8,Hammamet,Nozha Beach Resort & SPA,444.5,4.5,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722ba9,Hammamet,Green Golf et Aquapark,444.5,5,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722baa,Hammamet,Hello Hotels,444.5,4.5,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722bab,Hammamet,Paradis Palace,444.5,5,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722bac,Hammamet,Sol Azur Beach Congres,444.5,4.5,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722bad,Hammamet,La Playa Hotel Club,444.5,5,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722bae,Hammamet,El Mouradi El Menzah,444.5,4,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722baf,Hammamet,Royal Nozha Beach,444.5,4,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722bb0,Hammamet,Eden Yasmine Resort & Spa,444.5,3,Non,2025-04-22 19:25:37
+6807e18ef2f4fac88f722bb1,Tabarka,Thabraca Thalasso & Diving,455,4.5,Oui,2025-04-22 19:26:40
+6807e18ef2f4fac88f722bb2,Tabarka,Itropika,396,5,Oui,2025-04-22 19:26:40
+6807e18ef2f4fac88f722bb3,Tabarka,Dar Ismail,442,4.5,Oui,2025-04-22 19:26:40
+6807e18ef2f4fac88f722bb4,Tabarka,Golden Yasmine Mehari Tabarka,386,5,Non,2025-04-22 19:26:40
+6807e18ef2f4fac88f722bb5,Tabarka,Les Mimosas,276,3.5,Non,2025-04-22 19:26:40
+6807e18ef2f4fac88f722bb6,Tabarka,Marina Prestige,360,3,Non,2025-04-22 19:26:40
+6807e18ef2f4fac88f722bb7,Sousse,Movenpick Resort & Marine Spa,525,4,Oui,2025-04-22 19:27:48
+6807e18ef2f4fac88f722bb8,Sousse,Magic Hotel Royal Kenz Thalasso & Spa,572,4,Oui,2025-04-22 19:27:48
+6807e18ef2f4fac88f722bb9,Sousse,El Mouradi Palm Marina,397,4.5,Oui,2025-04-22 19:27:48
+6807e18ef2f4fac88f722bba,Sousse,Orient Palace & Spa,285,5,Oui,2025-04-22 19:27:48
+6807e18ef2f4fac88f722bbb,Sousse,Barcelo Concorde Green Park Palace,720,4,Oui,2025-04-22 19:27:48
+6807e18ef2f4fac88f722bbc,Sousse,Soviva Resort & Aquapark,192,4,Oui,2025-04-22 19:27:48
+6807e18ef2f4fac88f722bbd,Sousse,EL Ksar Resort & Thalasso Sousse,332,3.5,Oui,2025-04-22 19:27:48
+6807e18ef2f4fac88f722bbe,Sousse,Jaz Tour Khalef,690,3,Oui,2025-04-22 19:27:48
+6807e18ef2f4fac88f722bbf,Sousse,Hotel KANTA,288,4.5,Oui,2025-04-22 19:27:48
+6807e18ef2f4fac88f722bc0,Sousse,Sousse Pearl Marriott Resort & Spa,582,5,Oui,2025-04-22 19:27:48
+6807e18ef2f4fac88f722bc1,Sousse,Iberostar Kantaoui Bay,700,3,Oui,2025-04-22 19:27:48
+6807e18ef2f4fac88f722bc2,Sousse,Tui Blue Scheherazade,840,2,Oui,2025-04-22 19:27:48
+6807e18ef2f4fac88f722bc3,Sousse,Hasdrubal Thalassa et SPA El Kantaoui,529,4,Oui,2025-04-22 19:27:48
+6807e18ef2f4fac88f722bc4,Sousse,Iberostar Diar el Andalous,700,4,Oui,2025-04-22 19:27:48
+6807e18ef2f4fac88f722bc5,Sousse,El Mouradi Palace,336,4.5,Oui,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bc6,Sousse,Hotel Sindbad Center,183,5,Oui,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bc7,Sousse,Sentido Bellevue Park,746,4,Oui,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bc8,Sousse,El Mouradi Port El Kantaoui,303,4,Oui,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bc9,Sousse,Marhaba Beach,368,4,Oui,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bca,Sousse,Riadh Palms,370,4,Oui,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bcb,Sousse,Houria Palace,260,4.5,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bcc,Sousse,Jinene,234,5,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bcd,Sousse,Royal Jinene,290,4.5,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bce,Sousse,Marhaba Royal Salem,368,5,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bcf,Sousse,Diar Meriam,192,4.5,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bd0,Sousse,Golf Residence GAS,240,5,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bd1,Sousse,Hotel Miramar Sharm & Spa,281,4.5,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bd2,Sousse,Dreams Beach,322,5,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bd3,Sousse,Sol palmeras Beach,192,3.5,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bd4,Sousse,Cesar Palace Sousse,251,3,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bd5,Sousse,Hannibal Palace and Spa,286,2.5,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bd6,Sousse,Riviera,314,2,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bd7,Sousse,Marhaba Palace,444.5,4.5,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bd8,Sousse,Marhaba Club,444.5,5,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bd9,Sousse,Sousse Palace,444.5,3.5,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bda,Sousse,Marhaba Salem Resort,444.5,3,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bdb,Sousse,El Mouradi Club Kantaoui,444.5,4,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bdc,Sousse,Sousse City & Beach Hotel,444.5,4,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bdd,Sousse,Occidental Sousse Marhaba,444.5,4,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bde,Sousse,Seabel AlHambra Beach Golf & Spa,444.5,4,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722bdf,Sousse,Best Beach sousse ex targui,444.5,3,Non,2025-04-22 19:27:49
+6807e18ef2f4fac88f722be0,Mahdia,El Mouradi Mahdia,433,3.5,Oui,2025-04-22 19:28:55
+6807e18ef2f4fac88f722be1,Mahdia,Mahdia Palace Thalasso,529,3,Oui,2025-04-22 19:28:55
+6807e18ef2f4fac88f722be2,Mahdia,Iberostar Royal El Mansour et Thalasso,671,4.5,Oui,2025-04-22 19:28:55
+6807e18ef2f4fac88f722be3,Mahdia,Mahdia Beach & Aquapark,395,5,Oui,2025-04-22 19:28:55
+6807e18ef2f4fac88f722be4,Mahdia,Thapsus Beach Resort,255,4.5,Oui,2025-04-22 19:28:55
+6807e18ef2f4fac88f722be5,Mahdia,El Mehdi Beach Resort,481,5,Non,2025-04-22 19:28:55
+6807e18ef2f4fac88f722be6,Mahdia,Thalassa Mahdia,595,4,Non,2025-04-22 19:28:55
+6807e18ef2f4fac88f722be7,Mahdia,Hotel Residence EL Fatimi,444.5,4,Non,2025-04-22 19:28:55
+6807e18ef2f4fac88f722be8,Monastir,Blue Beach Golf & Spa,346,4.5,Oui,2025-04-22 19:29:59
+6807e18ef2f4fac88f722be9,Monastir,Magic Skanes Family,689,5,Oui,2025-04-22 19:29:59
+6807e18ef2f4fac88f722bea,Monastir,Rosa Beach Thalasso & Spa,428,4.5,Oui,2025-04-22 19:29:59
+6807e18ef2f4fac88f722beb,Monastir,Amir Palace,335,5,Oui,2025-04-22 19:29:59
+6807e18ef2f4fac88f722bec,Monastir,Iberostar Kuriat Palace,819,4,Oui,2025-04-22 19:29:59
+6807e18ef2f4fac88f722bed,Monastir,Hilton Skanes Monastir Beach Resort,862,4,Oui,2025-04-22 19:29:59
+6807e18ef2f4fac88f722bee,Monastir,El Mouradi Skanes,394,3.5,Non,2025-04-22 19:29:59
+6807e18ef2f4fac88f722bef,Monastir,Delphin EL Habib,360,3,Non,2025-04-22 19:30:00
+6807e18ef2f4fac88f722bf0,Monastir,Royal Thalassa,678,4.5,Non,2025-04-22 19:30:00
+6807e18ef2f4fac88f722bf1,Monastir,Skanes Serail & Aquapark,593,5,Non,2025-04-22 19:30:00
+6807e18ef2f4fac88f722bf2,Monastir,Sahara Beach,467,4.5,Non,2025-04-22 19:30:00
+6807e18ef2f4fac88f722bf3,Monastir,Shems Holiday Village,286,5,Non,2025-04-22 19:30:00
+6807e18ef2f4fac88f722bf4,Monastir,Monarque Club Rivage Monastir,576,3.5,Non,2025-04-22 19:30:00
+6807e18ef2f4fac88f722bf5,Monastir,City Busines Hotels,255,3,Non,2025-04-22 19:30:00
+6807e18ef2f4fac88f722bf6,Monastir,Marina Cap Monastir Appart Hotel,336,3.5,Non,2025-04-22 19:30:00
+6807e18ef2f4fac88f722bf7,Monastir,Regency Hotel & Spa Monastir,358,3,Non,2025-04-22 19:30:00
+6807e18ef2f4fac88f722bf8,Djerba,Djerba Plaza Thalasso & SPA,422,4.5,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722bf9,Djerba,Djerba Holiday Beach,394,5,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722bfa,Djerba,Sidi Mansour Resort & Spa,313,4,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722bfb,Djerba,Caribbean World Djerba,660,4,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722bfc,Djerba,Club Palm Azur,515,4.5,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722bfd,Djerba,Cedriana Djerba,324,5,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722bfe,Djerba,Hari Club Beach Resort Djerba,382,4,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722bff,Djerba,Tui Blue Palm Beach Palace Djerba,716,4,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c00,Djerba,El Mouradi Djerba Menzel,442,4,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c01,Djerba,Olympic,216,4,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c02,Djerba,Vincci Helios Beach,529,4,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c03,Djerba,Djerba Authentique,252,4,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c04,Djerba,Monarque Dar Jerba Narjes,254,4,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c05,Djerba,The Ksar,375,4,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c06,Djerba,Yadis Djerba Golf Thalasso & Spa,479,4.5,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c07,Djerba,Tui Magic Life Penelope Beach,864,5,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c08,Djerba,Club Marmara Palm Beach Djerba,507,3.5,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c09,Djerba,Mizwar,258,3,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c0a,Djerba,Royal Garden Palace,1160,4,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c0b,Djerba,Bougainvillier,288,4,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c0c,Djerba,Seabel Aladin Djerba,472,4.5,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c0d,Djerba,Joya Paradise,414,5,Oui,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c0e,Djerba,Radisson Blu Palace Resort et Thalasso,1165,4.5,Non,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c0f,Djerba,Djerba Sun Beach,495,5,Non,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c10,Djerba,Venice Beach,329,4,Non,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c11,Djerba,Grand Hotel des Thermes Djerba,182,4,Non,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c12,Djerba,Iliade Aquapark Djerba,594,4,Non,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c13,Djerba,Djerba Golf Resort & Spa,467,4,Non,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c14,Djerba,Al Jazira Beach et Spa,384,4,Non,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c15,Djerba,Djerba Castille,322,4,Non,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c16,Djerba,Vincci Dar Midoun,506,4.5,Non,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c17,Djerba,Zenon Club Djerba,198,5,Non,2025-04-22 19:31:08
+6807e18ef2f4fac88f722c18,Djerba,Cesar Thalasso,460,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c19,Djerba,Hotel de charme et SPA Dar El Bhar,504,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c1a,Djerba,Robinson Club Djerba Bahiya,1760,4.5,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c1b,Djerba,TMK Marine Beach,321,5,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c1c,Djerba,Iris Djerba Hotel & Thalasso,240,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c1d,Djerba,Golf Beach & THALASSO,382,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c1e,Djerba,Le Patio de Mezraya Guest House,803,4.5,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c1f,Djerba,Le Grand Hotel,276,5,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c20,Djerba,Djerba Aqua Resort,414,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c21,Djerba,Petit Palais & SPA,432,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c22,Djerba,Djerba Inn,368,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c23,Djerba,Rodes,311,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c24,Djerba,Quatre Saisons and Thalasso by Medina Hotels,528,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c25,Djerba,Ulysse Djerba Thalasso & Spa,540,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c26,Djerba,Aldiana Djerba Atlantide,1311,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c27,Djerba,Diar Yassine,253,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c28,Djerba,Welcome Meridiana Djerba,966,3.5,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c29,Djerba,Iberostar Mehari Djerba,444.5,3,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c2a,Djerba,Sentido Djerba Beach,444.5,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c2b,Djerba,Club Calimera Yati Beach,444.5,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c2c,Djerba,Royal Karthago Resort & Thalasso,444.5,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c2d,Djerba,Dar EL Manara Djerba Hotel & Aparts,444.5,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c2e,Djerba,Dar Dhiafa,444.5,3.5,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c2f,Djerba,Iberostar Selection Eolia Djerba,444.5,3,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c30,Djerba,Telemaque Beach Spa,444.5,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c31,Djerba,Residence de Charme Jardins de Toumana,444.5,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c32,Djerba,Fiesta Beach Club,444.5,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c33,Djerba,Riad Meninx,444.5,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c34,Djerba,Hasdrubal Prestige Thalassa et Spa,444.5,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c35,Djerba,Djerba Saray,444.5,4,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c36,Djerba,Djerba Resort,444.5,3.5,Non,2025-04-22 19:31:09
+6807e18ef2f4fac88f722c37,Tozeur,Golden Yasmin Ras El Ain,444.5,4,Oui,2025-04-22 19:32:21
+6807e18ef2f4fac88f722c38,Tozeur,El Mouradi Tozeur,444.5,4,Non,2025-04-22 19:32:21
+6807e18ef2f4fac88f722c39,Tozeur,ksar Rouge Tozeur,444.5,3.5,Non,2025-04-22 19:32:21
+6807e18ef2f4fac88f722c3a,Tozeur,Anantara Sahara Tozeur Resort & Villas,444.5,3,Non,2025-04-22 19:32:21
+6807e18ef2f4fac88f722c3b,Tozeur,Diar Abou Habibi,444.5,4,Non,2025-04-22 19:32:21
+6807e18ef2f4fac88f722c3c,Kelibia,Kelibia Beach,321,4,Oui,2025-04-22 19:33:23
+6807e18ef2f4fac88f722c3d,Tunis,Ambassadeurs Hotel,312,3,Non,2025-04-22 19:34:30
+6807e18ef2f4fac88f722c3e,Tunis,Golf Royal Tunis,458,2,Non,2025-04-22 19:34:30
+6807e18ef2f4fac88f722c3f,Tunis,Lac Leman,672,3.5,Non,2025-04-22 19:34:30
+6807e18ef2f4fac88f722c40,Tunis,The Penthouse Suites Hotel,713,3,Non,2025-04-22 19:34:30
+6807e18ef2f4fac88f722c41,Tunis,Ibn khaldoun Tunis,480,4,Non,2025-04-22 19:34:30
+6807e18ef2f4fac88f722c42,Tunis,Diplomat,575,4,Non,2025-04-22 19:34:30
+6807e18ef2f4fac88f722c43,Tunis,Ezzahra Dar Tunis,855,3.5,Non,2025-04-22 19:34:30
+6807e18ef2f4fac88f722c44,Tunis,Golden Tulip Mechtel,748,3,Non,2025-04-22 19:34:30
+6807e18ef2f4fac88f722c45,Tunis,Royal ASBU Tunis,1152,2.5,Non,2025-04-22 19:34:30
+6807e18ef2f4fac88f722c46,Tunis,Lescure Business Hotel,624,2,Non,2025-04-22 19:34:30
+6807e18ef2f4fac88f722c47,Tunis,Hotel Carlton Tunis,679,3.5,Non,2025-04-22 19:34:30
+6807e18ef2f4fac88f722c48,Tunis,THE NINE Lifestyle Experience,1140,3,Non,2025-04-22 19:34:30
+6807e18ef2f4fac88f722c49,Tunis,Africa Tunis,444.5,4.5,Non,2025-04-22 19:34:30
+6807e18ef2f4fac88f722c4a,Tunis,AL KARMEL,444.5,5,Non,2025-04-22 19:34:30
+6807e18ef2f4fac88f722c4b,Tunis,Barcelo concorde les berges du lac,444.5,4.5,Non,2025-04-22 19:34:30
+6807e18ef2f4fac88f722c4c,Tunis,Kyriad prestige city center,444.5,5,Non,2025-04-22 19:34:30
+6807e18ef2f4fac88f722c4d,Tunis,Downtown Tunis,444.5,4,Non,2025-04-22 19:34:30
+6807e18ef2f4fac88f722c4e,Tunis,Hotel Le Parisien,444.5,4,Non,2025-04-22 19:34:30
+6807e18ef2f4fac88f722c4f,Tunis,Samarons,444.5,3,Non,2025-04-22 19:34:30
+6807e18ef2f4fac88f722c50,Tunis,Occidental lac Tunis,444.5,3,Non,2025-04-22 19:34:30
+6807e18ef2f4fac88f722c51,Korbous,Royal Tulip Korbous Bay Thalasso & SPRINGS,826,4,Oui,2025-04-22 19:35:34

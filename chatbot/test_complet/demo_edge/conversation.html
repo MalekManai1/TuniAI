@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fr"><head><base href="http://localhost:8000/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tunisie, pas à pas — Assistant d'itinéraires</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600&amp;family=DM+Sans:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+
+
+
+<style>
+  /* Identité Sidi Bou Saïd : chaux blanche, bleu cobalt, touche d'ocre.
+     Grille de 4 px ; trois rôles de texte ; un accent (cobalt) ; filets à ~12 % de l'encre. */
+  :root {
+    --accent: #1B4F9C; --accent-fonce: #163F7D; --ocre: #E3A72F;
+    --encre: #10233F; --texte-2: #33435A; --discret: #47566B;
+    --chaux: #F2F6FB; --blanc: #FFFFFF;
+    --ligne: rgba(16, 35, 63, .12);   /* filets des cartes et séparateurs */
+    --bord: #8C9AAE;                  /* contour des champs et boutons (contraste 3:1) */
+    --pied-texte: #C9D3E0;
+    --titre: "El Messiri", Georgia, serif;
+    --courbe: cubic-bezier(.22, 1, .36, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--blanc); color: var(--encre);
+         font: 16px/1.55 "DM Sans", system-ui, "Segoe UI", sans-serif; }
+  button, input { font: inherit; color: inherit; }
+  button, a, input, select { transition: color 150ms var(--courbe), background-color 150ms var(--courbe),
+                                         border-color 150ms var(--courbe); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  a { color: var(--encre); } a:hover { color: var(--accent); }
+  h1, h2, h3 { font-family: var(--titre); font-weight: 500; margin: 0; }
+  h2 { font-size: 36px; line-height: 1.15; }
+  .page { max-width: 1200px; margin: 0 auto; padding-inline: 24px; }
+  .masque { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  header.page { padding-block: 16px; display: flex; flex-wrap: wrap; align-items: center;
+                justify-content: space-between; gap: 16px; }
+  .marque { display: flex; align-items: center; gap: 12px; }
+  .marque strong { display: block; font-family: var(--titre); font-weight: 600; font-size: 20px; line-height: 1.2; }
+  .marque span { font-size: 13px; color: var(--discret); }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  nav a { padding: 8px 12px; border-radius: 8px; text-decoration: none; font-weight: 500; font-size: 15px; }
+  .contour { min-height: 40px; padding: 0 16px; border: 1px solid var(--bord); border-radius: 10px;
+             background: var(--blanc); font-weight: 500; cursor: pointer; }
+  .contour:hover { border-color: var(--accent); color: var(--accent); }
+
+  .accueil { background: var(--chaux); }
+  .accueil .page { padding-block: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
+  .accroche { flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .surtitre { margin: 0; font-size: 15px; font-weight: 500; color: var(--accent); }
+  .surtitre span { font-family: var(--titre); font-size: 20px; }
+  h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.05; font-weight: 600; letter-spacing: -.01em; }
+  .chapo { margin: 0; max-width: 560px; font-size: 19px; line-height: 1.5; color: var(--texte-2); }
+  .saisie { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; }
+  .saisie input { flex: 1 1 240px; min-width: 0; min-height: 48px; padding: 0 12px; outline-offset: 4px; }
+  .saisie button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--accent);
+                   color: var(--blanc); font-weight: 500; cursor: pointer;
+                   display: flex; align-items: center; gap: 8px; }
+  .saisie button:hover { background: var(--accent-fonce); }
+  .saisie button:active { transform: scale(.98); }
+  .saisie button:disabled { opacity: .55; cursor: default; }
+  .saisie.grande { background: var(--blanc); border: 1px solid var(--bord); border-radius: 16px; max-width: 620px;
+                   box-shadow: 0 1px 2px rgba(16, 35, 63, .05); }
+  .saisie.grande:focus-within { border-color: var(--accent); }
+  .saisie.grande input { border: 0; background: transparent; font-size: 17px; }
+  .idees { display: flex; flex-wrap: wrap; gap: 8px; }
+  .idees button { min-height: 40px; padding: 0 12px; border: 1px solid var(--ligne); border-radius: 10px;
+                  background: var(--blanc); color: var(--texte-2); font-size: 15px; cursor: pointer; }
+  .idees button:hover { border-color: var(--accent); color: var(--accent); }
+  .porte { flex: 1 1 320px; min-width: 0; display: flex; justify-content: center; }
+  .porte svg { width: 100%; max-width: 380px; height: auto; }
+  .frise { display: block; }
+
+  #regions { padding-block: 64px 24px; display: flex; flex-direction: column; gap: 32px; }
+  .intro { max-width: 720px; display: flex; flex-direction: column; gap: 8px; }
+  .intro p { margin: 0; font-size: 18px; color: var(--texte-2); }
+  .regions { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .regions article { padding: 24px; background: var(--chaux); border-radius: 16px;
+                     display: flex; flex-direction: column; gap: 8px; }
+  .regions .surtitre { font-size: 14px; color: var(--discret); }
+  .regions h3 { font-size: 26px; line-height: 1.2; }
+  .regions p { margin: 0; color: var(--texte-2); }
+  .regions button { margin-top: auto; align-self: flex-start; min-height: 44px; padding: 0; border: 0;
+                    background: none; color: var(--accent); font-weight: 500; text-decoration: underline;
+                    text-underline-offset: 4px; cursor: pointer; }
+  .regions button:hover { color: var(--accent-fonce); }
+
+  #assistant { padding-block: 64px 80px; display: flex; flex-direction: column; gap: 32px; }
+  .colonnes { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px; }
+  .conversation { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  #fil { display: flex; flex-direction: column; gap: 16px; }
+  .memoire { margin: 0; padding: 12px 16px; border: 1px solid var(--ligne); border-radius: 12px;
+             display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; font-size: 14px; }
+  .memoire-titre { flex: 1 1 100%; margin: 0; font-weight: 500; color: var(--encre); }
+  .memoire div { display: flex; gap: 4px; }
+  .memoire dt { color: var(--discret); }
+  .memoire dt::after { content: " :"; }
+  .memoire dd { margin: 0; color: var(--encre); }
+  #vide { margin: 0; padding: 24px; border: 1px dashed var(--bord); border-radius: 16px; color: var(--discret); }
+  .msg { overflow-wrap: anywhere; }
+  .user { align-self: flex-end; max-width: 85%; padding: 12px 16px; background: var(--accent);
+          color: var(--blanc); border-radius: 16px 16px 4px 16px; white-space: pre-wrap; }
+  .assistant { max-width: 94%; padding: 24px; background: var(--blanc); border: 1px solid var(--ligne);
+               border-radius: 16px 16px 16px 4px; }
+  .assistant.erreur { border-color: #B4532A; }
+  .assistant > :first-child { margin-top: 0; } .assistant > :last-child { margin-bottom: 0; }
+  .assistant h1, .assistant h2, .assistant h3 { font-size: 22px; line-height: 1.25; margin: 20px 0 8px; }
+  .assistant table { border-collapse: collapse; display: block; overflow-x: auto; }
+  .assistant th, .assistant td { border: 1px solid var(--ligne); padding: 4px 8px; }
+  .attente { color: var(--discret); }
+  .attente .etat-flux { margin: 0; font-size: 14px; }
+  .attente .brouillon { white-space: pre-wrap; color: var(--encre); }
+  .attente .brouillon:not(:empty) { margin-top: 12px; }
+  .outils { margin-bottom: 12px; font-size: 14px; color: var(--discret); }
+  .outils > summary { cursor: pointer; padding: 4px 0; }
+  /* Explicabilité (XAI) et métriques RAG, repliées sous chaque réponse */
+  .xai { margin-top: 12px; font-size: 14px; color: var(--texte-2); }
+  .msg .compris { display: block; margin-top: 6px; font-size: 13px; opacity: .85; }
+  .xai > summary { cursor: pointer; padding: 4px 0; color: var(--discret); }
+  .xai h4 { margin: 12px 0 4px; font: 600 14px "DM Sans", sans-serif; color: var(--encre); }
+  .xai ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+  .xai .mesures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 4px 0; }
+  .xai .mesure { background: var(--chaux); border-radius: 8px; padding: 8px 12px; }
+  .xai .mesure strong { display: block; font-size: 18px; color: var(--encre); font-variant-numeric: tabular-nums; }
+  .xai .mesure span { font-size: 12px; }
+  .xai .ok { color: #2E7D32; } .xai .alerte { color: #C62828; }
+  .xai .mot { display: inline-block; padding: 0 6px; margin: 0 2px; border-radius: 4px; background: var(--chaux); font-size: 13px; }
+  .xai .barre { display: inline-block; height: 6px; border-radius: 3px; background: var(--accent); vertical-align: middle; margin-right: 6px; }
+  .recherches { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+  .bulle-site { display: flex; flex-direction: column; gap: 4px; font: 14px/1.4 "DM Sans", sans-serif; }
+  .bulle-site button { margin-top: 4px; min-height: 32px; padding: 0 12px; border: 0; border-radius: 8px;
+                       background: var(--accent); color: var(--blanc); font: 500 13px "DM Sans", sans-serif; cursor: pointer; }
+  .bulle-site button:hover { background: var(--accent-fonce); }
+  .outil { background: var(--chaux); border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
+  .outil summary { cursor: pointer; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .outil pre { margin: 8px 0 0; max-height: 220px; overflow: auto; white-space: pre-wrap; font-size: 12px; }
+  .trajet { margin: 0 0 16px; padding: 16px; background: var(--chaux); border-radius: 12px; }
+  .trajet-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 4px; }
+  .trajet-tete strong { font-family: var(--titre); font-weight: 600; font-size: 30px; line-height: 1.1;
+                        font-variant-numeric: tabular-nums; }
+  .trajet-tete span, .trajet-parcours { font-size: 14px; color: var(--discret); }
+  .trajet-parcours { margin: 0 0 12px; }
+  .trajet ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .trajet li { display: flex; gap: 12px; align-items: flex-start; }
+  .badge { flex: none; min-width: 84px; padding: 4px 8px; border-radius: 6px; color: #fff; font-weight: 500;
+           font-size: 13px; text-align: center; }
+  .trajet li strong { display: block; font-weight: 500; }
+  .trajet li span.detail { font-size: 14px; color: var(--texte-2); }
+  .trajet details { font-size: 13px; color: var(--discret); }
+  .trajet summary { cursor: pointer; padding: 4px 0; }
+  .taxi table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 14px; background: var(--blanc); border-radius: 8px; }
+  .taxi th, .taxi td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--ligne); }
+  .taxi td:last-child, .taxi th:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .taxi .ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0; font-size: 14px; }
+  .taxi input, .taxi select { min-height: 40px; padding: 0 8px; border: 1px solid var(--bord); border-radius: 8px;
+                              font: inherit; background: var(--blanc); color: var(--encre); }
+  .taxi input { width: 7em; }
+  .taxi select { width: auto; max-width: 100%; }
+  .verdict { margin: 8px 0; padding: 12px 16px; border-radius: 8px; border-left: 4px solid; background: var(--blanc); font-size: 15px; }
+  .verdict.normal { border-color: #2E7D32; } .verdict.cher { border-color: #E3A72F; } .verdict.abus { border-color: #C62828; }
+  .verdict strong { display: block; }
+  .taxi ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; color: var(--texte-2); }
+  .taxi .petit { font-size: 13px; color: var(--discret); margin: 8px 0 0; }
+  .compteur-taxi { font-family: ui-monospace, Consolas, monospace; font-size: 22px; font-weight: 600; padding: 4px 10px;
+                   background: #10233F; color: #E3A72F; border-radius: 6px; font-variant-numeric: tabular-nums; }
+  .offres { margin-top: 16px; padding: 16px; background: var(--chaux); border-radius: 12px; }
+  .offres h3 { font-size: 20px; margin: 0 0 4px; }
+  .offres > p { margin: 0 0 12px; font-size: 14px; color: var(--discret); }
+  .offres ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .offres li { padding: 12px 16px; background: var(--blanc); border-radius: 8px; display: flex; flex-wrap: wrap;
+               align-items: center; justify-content: space-between; gap: 8px 16px; }
+  .offres li > div { flex: 1 1 220px; min-width: 0; }
+  .offres li strong { display: block; font-weight: 500; }
+  .offres .detail { font-size: 14px; color: var(--texte-2); }
+  .offres .prix { font-family: var(--titre); font-weight: 600; font-size: 22px; white-space: nowrap;
+                  font-variant-numeric: tabular-nums; }
+  .offres .prix small { font-family: "DM Sans", sans-serif; font-weight: 400; font-size: 13px; color: var(--discret); }
+  .liens { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bouton { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 8px;
+            background: var(--accent); color: var(--blanc); font-weight: 500; text-decoration: none; }
+  .bouton:hover { color: var(--blanc); background: var(--accent-fonce); }
+  .bouton.second { background: var(--blanc); color: var(--encre); border: 1px solid var(--bord); }
+  .bouton.second:hover { color: var(--accent); border-color: var(--accent); background: var(--blanc); }
+  .saisie .micro { padding: 0; width: 48px; justify-content: center; background: var(--blanc); color: var(--texte-2);
+                   border: 1px solid var(--bord); }
+  .saisie .micro:hover { background: var(--blanc); border-color: var(--accent); color: var(--accent); }
+  .saisie .micro[aria-pressed="true"] { background: #B4532A; border-color: #B4532A; color: var(--blanc); }
+  .voix { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; color: var(--discret); }
+  .voix select { min-height: 36px; padding: 0 8px; border: 1px solid var(--bord); border-radius: 8px;
+                 background: var(--blanc); font: inherit; color: var(--encre); }
+  #etat-voix { flex: 1 1 200px; min-height: 1.5em; }
+  .ecouter { margin-top: 16px; min-height: 36px; padding: 0 12px; border: 1px solid var(--ligne); border-radius: 8px;
+             background: var(--blanc); color: var(--texte-2); font-size: 14px; cursor: pointer;
+             display: inline-flex; align-items: center; gap: 8px; }
+  .ecouter:hover { border-color: var(--accent); color: var(--accent); }
+  .icone { flex: none; width: 16px; height: 16px; }
+  .pieces { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+  .piece { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; padding: 4px 4px 4px 8px;
+           border: 1px solid var(--ligne); border-radius: 10px; background: var(--blanc); font-size: 14px;
+           color: var(--texte-2); }
+  .piece:has(img) { padding-left: 4px; }
+  .piece img { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; }
+  .piece span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 200px; }
+  .saisie .piece button { min-height: 32px; width: 32px; padding: 0; border-radius: 6px; background: transparent;
+                          color: var(--discret); font-size: 18px; justify-content: center; }
+  .saisie .piece button:hover { background: var(--chaux); color: var(--encre); }
+  .saisie.depot { outline: 2px dashed var(--accent); outline-offset: 4px; }
+  .msg.user .joints { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .msg.user .joints img { max-width: 160px; max-height: 120px; border-radius: 8px; display: block; }
+  .msg.user .joints span { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 6px;
+                           background: rgba(255, 255, 255, .16); font-size: 13px; }
+  .signes { margin-top: 12px; padding: 16px; background: var(--chaux); border-radius: 16px;
+            display: flex; flex-wrap: wrap; gap: 16px; }
+  .signes-video { flex: 1 1 280px; min-width: 0; }
+  .signes-video canvas { width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; background: #1F2A3C; display: block; }
+  .signes-cote { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+  .signes-lettre { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 0; }
+  .signes-lettre strong { font-family: var(--titre); font-weight: 600; font-size: 44px; line-height: 1.1; overflow-wrap: anywhere;
+                          color: var(--accent); min-width: 1ch; }
+  .signes-lettre small { color: var(--discret); }
+  .signes-texte { min-height: 44px; margin: 0; padding: 8px 12px; border: 1px solid var(--bord); border-radius: 10px;
+                  background: var(--blanc); font-size: 18px; letter-spacing: .12em; overflow-wrap: anywhere; }
+  .signes-texte::after { content: "▏"; color: var(--accent); }
+  .signes button { min-height: 40px; padding: 0 12px; border: 1px solid var(--bord); border-radius: 8px;
+                   background: var(--blanc); color: var(--encre); font: inherit; cursor: pointer; }
+  .signes button:hover { border-color: var(--accent); color: var(--accent); }
+  .signes button.principal { background: var(--accent); border-color: var(--accent); color: var(--blanc); font-weight: 500; }
+  .signes button.principal:hover { background: var(--accent-fonce); color: var(--blanc); }
+  .signes select { max-width: 100%; min-width: 0; min-height: 36px; padding: 0 8px; border: 1px solid var(--bord); border-radius: 8px;
+                   background: var(--blanc); font: inherit; color: var(--encre); }
+  .signes details { border-top: 1px solid var(--ligne); padding-top: 8px; }
+  .signes summary { cursor: pointer; font-weight: 500; }
+  .signes .ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+  .signes .aide { color: var(--discret); margin: 0; }
+  .signes label.case { flex-wrap: nowrap; align-items: flex-start; }
+  .signes label.case input { margin-top: 4px; flex: none; }
+  .saisie.message { background: var(--chaux); border-radius: 16px; }
+  .saisie.message input { border: 1px solid var(--bord); border-radius: 10px; background: var(--blanc); padding: 0 16px; }
+  .saisie.message input:focus { border-color: var(--accent); }
+
+  aside { flex: 1 1 380px; min-width: 0; padding: 16px; background: var(--chaux); border-radius: 16px;
+          display: flex; flex-direction: column; gap: 12px; position: sticky; top: 16px; }
+  #carte { height: 400px; border-radius: 8px; z-index: 0; background: #CFE3F1; }
+  #carte-vide { height: 400px; border-radius: 8px; background: #CFE3F1; display: flex; flex-direction: column;
+                align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center;
+                color: var(--texte-2); }
+  .chiffres { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chiffres div { flex: 1 1 110px; padding: 12px 16px; background: var(--blanc); border-radius: 8px; }
+  .chiffres p { margin: 0; font-size: 13px; color: var(--discret); }
+  .chiffres strong { font-family: var(--titre); font-weight: 600; font-size: 24px; line-height: 1.3; white-space: nowrap;
+                     font-variant-numeric: tabular-nums; }
+  #carte-info { margin: 0; font-size: 13px; color: var(--discret); }
+  .pastille { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px;
+              border-radius: 50%; color: #fff; font-weight: 500; font-size: 13px;
+              border: 2px solid #fff; box-shadow: 0 1px 3px rgba(16, 35, 63, .35); }
+  [hidden] { display: none !important; }
+
+  footer { background: var(--encre); color: var(--blanc); }
+  footer .page { padding-block: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
+  footer div > div { flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px; }
+  footer p { margin: 0; font-size: 14px; color: var(--pied-texte); }
+  footer .nom { font-family: var(--titre); font-weight: 600; font-size: 22px; color: var(--blanc); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="page">
+  <div class="marque">
+    <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><rect x="7" y="7" width="22" height="22" fill="#1B4F9C"></rect><rect x="7" y="7" width="22" height="22" fill="#1B4F9C" transform="rotate(45 18 18)"></rect><circle cx="18" cy="18" r="5" fill="#fff"></circle></svg>
+    <div><strong>Tunisie, pas à pas</strong><span>Assistant d'itinéraires</span></div>
+  </div>
+  <nav aria-label="Navigation principale">
+    <a href="#regions">Régions</a>
+    <a href="#assistant">Assistant</a>
+    <a href="#sources">Sources</a>
+    <button type="button" class="contour" id="nouvelle">Nouvelle conversation</button>
+  </nav>
+</header>
+
+<main>
+<section class="accueil">
+  <div class="page">
+    <div class="accroche">
+      <p class="surtitre"><bdi lang="ar" dir="rtl"><span>مرحبا</span></bdi> · 48 sites, de Bizerte à Tozeur</p>
+      <h1>De la Méditerranée au Sahara, votre route en Tunisie</h1>
+      <p class="chapo">Décrivez votre voyage : durée, envies, budget. L'assistant cherche parmi 48 sites, calcule les trajets et trace l'itinéraire sur la carte.</p>
+      <form class="saisie grande" data-envoi="">
+        <label for="voyage" class="masque">Votre voyage</label>
+        <input id="voyage" type="text" autocomplete="off" placeholder="5 jours dans le Sud en automne, désert et villages berbères" value="">
+        <button type="submit">Tracer ma route<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+      </form>
+      <div class="idees">
+        <button type="button" data-question="Week-end culturel de 2 jours à petit budget depuis Tunis : quels sites antiques ?">Week-end antique depuis Tunis</button>
+        <button type="button" data-question="Fais-moi un itinéraire d'une journée à Djerba : Houmt Souk, Djerbahood, la Ghriba et Guellala.">Une journée à Djerba</button>
+        <button type="button" data-question="Comment aller du musée du Bardo à Sidi Bou Saïd en transport en commun ?">Du Bardo à Sidi Bou Saïd en métro</button>
+        <button type="button" data-question="Je cherche un hôtel à Djerba du 10 au 13 décembre 2026 pour 2 adultes, et une voiture de location sur les mêmes dates.">Hôtel et voiture à Djerba</button>
+        <button type="button" data-question="Deux jours dans les oasis de montagne près de Tozeur : Chebika, Tamerza, Midès.">Oasis de montagne près de Tozeur</button>
+      </div>
+    </div>
+    <div class="porte">
+      <svg role="img" aria-label="Porte cloutée bleue de Sidi Bou Saïd, dans un mur blanchi à la chaux" viewBox="0 0 360 470">
+        <defs><pattern id="clous" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="2.6" fill="#10233F"></circle></pattern></defs>
+        <rect width="360" height="470" rx="24" fill="#fff"></rect>
+        <path d="M52 440V182a128 128 0 0 1 256 0v258Z" fill="#E3A72F"></path>
+        <path d="M66 440V182a114 114 0 0 1 228 0v258Z" fill="#fff"></path>
+        <path d="M80 440V184a100 100 0 0 1 200 0v256Z" fill="#1B4F9C"></path>
+        <path d="M80 196h200M180 196v244" stroke="#10233F" stroke-width="3" opacity=".55"></path>
+        <g fill="none" stroke="#10233F" stroke-width="6" stroke-linecap="round">
+          <circle cx="180" cy="146" r="34" stroke-dasharray="0.1 13.3"></circle>
+          <circle cx="180" cy="146" r="14" stroke-dasharray="0.1 11"></circle>
+          <path d="M104 176a80 80 0 0 1 152 0" stroke-dasharray="0.1 14"></path>
+          <path d="M130 300l30 36-30 36-30-36ZM230 300l30 36-30 36-30-36Z" stroke-dasharray="0.1 11.5"></path>
+        </g>
+        <g fill="url(#clous)"><rect x="96" y="212" width="68" height="64"></rect><rect x="196" y="212" width="68" height="64"></rect><rect x="96" y="394" width="68" height="32"></rect><rect x="196" y="394" width="68" height="32"></rect></g>
+        <circle cx="130" cy="336" r="6" fill="#10233F"></circle><circle cx="230" cy="336" r="6" fill="#10233F"></circle>
+        <g fill="none" stroke="#10233F" stroke-width="3.5"><circle cx="170" cy="290" r="9"></circle><circle cx="190" cy="290" r="9"></circle></g>
+        <rect x="36" y="440" width="288" height="12" fill="#C9D3E0"></rect><rect x="20" y="452" width="320" height="12" fill="#B8C4D4"></rect>
+      </svg>
+    </div>
+  </div>
+  <svg class="frise" aria-hidden="true" width="100%" height="28">
+    <defs><pattern id="frise" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#1B4F9C"></rect><rect x="8" y="8" width="12" height="12" fill="#fff"></rect><rect x="8" y="8" width="12" height="12" fill="#fff" transform="rotate(45 14 14)"></rect><circle cx="14" cy="14" r="3" fill="#E3A72F"></circle></pattern></defs>
+    <rect width="100%" height="28" fill="url(#frise)"></rect>
+  </svg>
+</section>
+
+<section id="regions" class="page">
+  <div class="intro">
+    <h2>Un pays, six voyages</h2>
+    <p>Médinas classées, cités romaines, plages du Sahel, ksour et oasis : choisissez un point de départ, l'assistant construit le reste.</p>
+  </div>
+  <div class="regions">
+    <article><p class="surtitre">Nord-Est</p><h3>Tunis et le golfe</h3><p>Médina de Tunis, musée du Bardo, Carthage, Sidi Bou Saïd, temple des Eaux de Zaghouan.</p><button type="button" data-question="Propose-moi un itinéraire de 2 jours autour de Tunis et du golfe : médina, Bardo, Carthage, Sidi Bou Saïd.">Partir d'ici</button></article>
+    <article><p class="surtitre">Nord et Nord-Ouest</p><h3>Forêts et cités romaines</h3><p>Bizerte, lac Ichkeul, Tabarka, Aïn Draham, Bulla Regia, Dougga, Le Kef.</p><button type="button" data-question="Propose-moi un itinéraire de 3 jours dans le Nord et le Nord-Ouest : forêts, côte et cités romaines.">Partir d'ici</button></article>
+    <article><p class="surtitre">Cap Bon</p><h3>La presqu'île des jardins</h3><p>Hammamet, Nabeul, Kélibia, Kerkouane, grottes d'El Haouaria, Korbous.</p><button type="button" data-question="Propose-moi un itinéraire de 2 jours au Cap Bon : plages, poterie et site punique.">Partir d'ici</button></article>
+    <article><p class="surtitre">Sahel et Centre</p><h3>Ribats, mosaïques et amphithéâtre</h3><p>Sousse, Monastir, Mahdia, El Jem, Kairouan, Sbeïtla, Sfax, îles Kerkennah.</p><button type="button" data-question="Propose-moi un itinéraire de 3 jours dans le Sahel et le Centre : Sousse, Monastir, El Jem, Kairouan.">Partir d'ici</button></article>
+    <article><p class="surtitre">Sud-Est</p><h3>Djerba et les ksour</h3><p>Houmt Souk, Djerbahood, synagogue de la Ghriba, Guellala, Chenini, Ksar Ouled Soltane.</p><button type="button" data-question="Propose-moi un itinéraire de 3 jours dans le Sud-Est : Djerba puis les ksour de Tataouine.">Partir d'ici</button></article>
+    <article><p class="surtitre">Sud et Sud-Ouest</p><h3>Dunes, chotts et oasis</h3><p>Tozeur, Chebika, Tamerza, Chott el-Jérid, Douz, Ksar Ghilane, Matmata.</p><button type="button" data-question="Propose-moi un itinéraire de 4 jours dans le Sud et le Sud-Ouest : oasis, chott et dunes.">Partir d'ici</button></article>
+  </div>
+</section>
+
+<section id="assistant" class="page">
+  <h2>Votre conversation</h2>
+  <div class="colonnes">
+    <div class="conversation">
+      <dl id="memoire" class="memoire" aria-label="Ce que l'assistant a retenu de votre voyage"><p class="memoire-titre">Votre voyage</p><div><dt>Région</dt><dd>Centre-Est</dd></div><div><dt>Destination</dt><dd>Sousse</dd></div><div><dt>Durée</dt><dd>2 jours</dd></div><div><dt>Montant</dt><dd>300 EUR</dd></div><div><dt>Hébergement</dt><dd>hôtel</dd></div><div><dt>Centres d'intérêt</dt><dd>histoire</dd></div></dl>
+      <div id="fil" aria-live="polite">
+        
+      <div class="msg user">Combien coûte le louage de Tunis à Sousse ?</div><div class="msg assistant"><details class="outils" open=""><summary>Vérifié dans la base : 2 recherches</summary><ul class="recherches"><li>Tarif officiel du louage : Tunis → Sousse : 1 résultat</li><li>Fiches pratiques de transport : 4 résultats</li></ul></details><section class="trajet taxi" aria-label="Tarif officiel du louage"><div class="trajet-tete"><strong>10,350 DT</strong><span>la place en louage</span></div><p class="trajet-parcours">Tunis → Sousse</p><p class="trajet-parcours">Source : <a href="https://www.transport.tn/uploads/tarif/Ariana.pdf" target="_blank" rel="noopener">tarif officiel, ministère du Transport (PDF Ariana)</a></p></section><p>Voici les informations concernant le prix du louage de Tunis à Sousse, basées sur les recherches effectuées :</p>
+<p>Le prix officiel du louage de Tunis à Sousse est de <strong>10.35 DT</strong>.
+La source est : <a href="https://www.transport.tn/uploads/tarif/Ariana.pdf">https://www.transport.tn/uploads/tarif/Ariana.pdf</a>.</p>
+<p>Concernant les informations pratiques issues des fiches :</p>
+<ol>
+<li><strong>Principe et fonctionnement du louage</strong> : Les grands trajets impliquent souvent de passer par des villes moyennes. Par exemple, un louage de Monastir à Douz peut se faire via Sfax ou via Sousse et Gabès.</li>
+<li><strong>Louage blanc à bande rouge</strong> : Il s'agit d'une liaison entre plusieurs gouvernorats. Le véhicule part d'une grande ville et dessert une autre grande ville.</li>
+<li><strong>Gares</strong> : Chaque ville dispose de sa ou ses gares de louage. Il est facile de les trouver, car chaque Tunisien connaît l'emplacement de la gare de louage de sa ville.</li>
+<li><strong>Grandes villes</strong> : À Tunis, il existe des gares de louage comme Bab Saadoun (pour les villes du nord comme Bizerte, le Kef, Tabarka, Béja) et Bab Alioua (pour les villes du sud proche et Cap Bon comme Hammamet, Nabeul, Kelibia, Zaghouan).</li>
+</ol>
+<details class="xai" open=""><summary>Pourquoi cette réponse ? Explicabilité et métriques</summary><h4>1. Explicabilité (XAI)</h4><p>Intentions détectées dans le message : infos_transport, louage.</p><ul><li>tarifs des louages — lancé par application (le message parle de louage) · source : tarifs officiels des louages (transport.tn) · réussi, 1 résultat(s)</li><li>fiches pratiques de transport — lancé par application (question pratique sur un transport) · source : fiches pratiques (destination-tunis.fr) et grilles Transtu · réussi, 4 résultat(s)</li></ul><p>Documents retrouvés, avec leur score et les mots de la question qui les ont fait remonter :</p><ul><li><span class="barre" style="width: 60px;"></span>Principe et fonctionnement du louage — Grands trajets · score 0.222 <span class="mot">louage</span><span class="mot">sousse</span></li><li><span class="barre" style="width: 52px;"></span>Principe et fonctionnement du louage — Louage blanc à bande rouge · score 0.191 <span class="mot">louage</span><span class="mot">tunis</span><span class="mot">sousse</span></li><li><span class="barre" style="width: 46px;"></span>Principe et fonctionnement du louage — Gares · score 0.172 <span class="mot">louage</span><span class="mot">tunis</span></li><li><span class="barre" style="width: 46px;"></span>Principe et fonctionnement du louage — Grandes villes · score 0.172 <span class="mot">louage</span><span class="mot">tunis</span><span class="mot">sousse</span></li></ul><p>Origine des chiffres de la réponse :</p><ul><li>10.35 DT → tarifs des louages</li></ul><h4>2. Métriques de retrieval</h4><div class="mesures"><div class="mesure"><strong>4</strong><span>documents retrouvés</span></div><div class="mesure"><strong>0.222</strong><span>score maximal</span></div><div class="mesure"><strong>0.189</strong><span>score moyen</span></div><div class="mesure"><strong>100 %</strong><span>au-dessus du seuil (0.1)</span></div><div class="mesure"><strong class="ok">1 / 1</strong><span>recherches exactes réussies</span></div></div><h4>3. Métriques de génération</h4><div class="mesures"><div class="mesure"><strong class="ok">100 %</strong><span>fidélité : 1 chiffre(s) justifié(s) sur 1</span></div><div class="mesure"><strong class="ok">0</strong><span>lieu(x) cité(s) hors des résultats</span></div><div class="mesure"><strong>100 %</strong><span>documents repris dans la réponse</span></div><div class="mesure"><strong>0.30</strong><span>pertinence question / réponse</span></div></div></details><button class="ecouter" type="button">Écouter</button></div><div class="msg user">Quels sont les horaires du train de Tunis à Sousse après 14h ?</div><div class="msg assistant"><details class="outils" open=""><summary>Vérifié dans la base : 2 recherches</summary><ul class="recherches"><li>Horaires SNCFT : Tunis → Sousse après 14:00 : 3 résultats</li><li>Fiches pratiques de transport : 4 résultats</li></ul></details><section class="trajet taxi" aria-label="Horaires de train"><div class="trajet-tete"><strong>Train Tunis → Sousse</strong><span>3 départs</span></div><table><thead><tr><th>Départ</th><th>Arrivée</th><th>Durée</th></tr></thead><tbody><tr><td>14 h 45</td><td>17 h 08</td><td>2 h 23</td></tr><tr><td>17 h 20</td><td>19 h 55</td><td>2 h 35</td></tr><tr><td>21 h 15</td><td>23 h 36</td><td>2 h 21</td></tr></tbody></table><p class="trajet-parcours">Horaires SNCFT relevés pour le 01/12/2026 : à confirmer en gare.</p></section><p>Voici les horaires des trains de Tunis à Sousse après 14h, basés sur les relevés de la SNCFT pour la date du 01-12-2026 :</p>
+<p>Il y a 3 trains disponibles :</p>
+<ul>
+<li>Départ à 14:45, Arrivée à 17:08 (Durée : 143 minutes)</li>
+<li>Départ à 17:20, Arrivée à 19:55 (Durée : 155 minutes)</li>
+<li>Départ à 21:15, Arrivée à 23:36 (Durée : 141 minutes)</li>
+</ul>
+<p>Concernant les informations pratiques issues des fiches :</p>
+<ol>
+<li><strong>Tout savoir sur le train en Tunisie (Tunis-Sousse)</strong> : Le train est un excellent moyen de déplacement entre ces deux villes. Il existe 3 trains par jour de Tunis vers Sousse (7h35, 17h20 et 21h15), et 5 trains par jour de Sousse vers Tunis (4h50, 5h10, 7h20, 14h, 15h55). La gare de Sousse est en plein centre-ville, à 100 mètres de la médina, ce qui est idéal pour visiter.</li>
+<li><strong>Tout savoir sur le train en Tunisie</strong> : Le réseau ferroviaire dessert notamment la côte Est, sur la ligne Tunis – Hammamet – Sousse – El Jem – Sfax.</li>
+<li><strong>Grille horaire officielle SNCFT (banlieue Sahel)</strong> : Une grille horaire officielle est disponible pour des trajets spécifiques comme de Sousse Bab Jedid à Mahdia.</li>
+</ol>
+<p>Le lien de la fiche pratique est : <a href="https://destination-tunis.fr/se-deplacer/train-en-tunisie/">https://destination-tunis.fr/se-deplacer/train-en-tunisie/</a></p>
+<details class="xai" open=""><summary>Pourquoi cette réponse ? Explicabilité et métriques</summary><h4>1. Explicabilité (XAI)</h4><p>Intentions détectées dans le message : infos_transport, train, transport.</p><ul><li>horaires de train — lancé par application (le message parle de train) · source : horaires SNCFT relevés · réussi, 3 résultat(s)</li><li>fiches pratiques de transport — lancé par application (question pratique sur un transport) · source : fiches pratiques (destination-tunis.fr) et grilles Transtu · réussi, 4 résultat(s)</li></ul><p>Documents retrouvés, avec leur score et les mots de la question qui les ont fait remonter :</p><ul><li><span class="barre" style="width: 60px;"></span>Tout savoir sur le train en Tunisie — Tunis-Sousse · score 0.221 <span class="mot">train</span><span class="mot">tunis</span><span class="mot">sousse</span><span class="mot">14h</span></li><li><span class="barre" style="width: 53px;"></span>Tout savoir sur le train en Tunisie — Tout savoir sur le train en Tunisie · score 0.195 <span class="mot">train</span><span class="mot">tunis</span><span class="mot">sousse</span></li><li><span class="barre" style="width: 51px;"></span>Grille horaire officielle SNCFT (banlieue Sahel) : De Sousse Bab Jedid à Mahdia — horaires hiver 2026-2027 · score 0.188 <span class="mot">horaires</span><span class="mot">sousse</span></li><li><span class="barre" style="width: 47px;"></span>Tout savoir sur le train en Tunisie — Le Métro du Sahel · score 0.174 <span class="mot">train</span><span class="mot">tunis</span><span class="mot">sousse</span></li></ul><p>Origine des chiffres de la réponse :</p><ul><li>12 → horaires de train</li><li>143 min → horaires de train</li><li>155 min → horaires de train</li><li>141 min → horaires de train</li><li>100 → fiches pratiques de transport</li><li>14:45 → horaires de train</li><li>17:08 → horaires de train</li><li>17:20 → horaires de train</li><li>19:55 → horaires de train</li><li>21:15 → horaires de train</li><li>23:36 → horaires de train</li><li class="alerte">07:35 → non retrouvé dans les résultats</li><li>17:20 → horaires de train</li><li>21:15 → horaires de train</li><li class="alerte">04:50 → non retrouvé dans les résultats</li><li class="alerte">05:10 → non retrouvé dans les résultats</li><li class="alerte">07:20 → non retrouvé dans les résultats</li><li class="alerte">15:55 → non retrouvé dans les résultats</li></ul><h4>2. Métriques de retrieval</h4><div class="mesures"><div class="mesure"><strong>4</strong><span>documents retrouvés</span></div><div class="mesure"><strong>0.221</strong><span>score maximal</span></div><div class="mesure"><strong>0.195</strong><span>score moyen</span></div><div class="mesure"><strong>100 %</strong><span>au-dessus du seuil (0.1)</span></div><div class="mesure"><strong class="ok">1 / 1</strong><span>recherches exactes réussies</span></div></div><h4>3. Métriques de génération</h4><div class="mesures"><div class="mesure"><strong class="alerte">72 %</strong><span>fidélité : 13 chiffre(s) justifié(s) sur 18</span></div><div class="mesure"><strong class="ok">0</strong><span>lieu(x) cité(s) hors des résultats</span></div><div class="mesure"><strong>100 %</strong><span>documents repris dans la réponse</span></div><div class="mesure"><strong>0.46</strong><span>pertinence question / réponse</span></div></div><ul><li class="alerte">chiffre non justifié : 07:35</li><li class="alerte">chiffre non justifié : 04:50</li><li class="alerte">chiffre non justifié : 05:10</li><li class="alerte">chiffre non justifié : 07:20</li><li class="alerte">chiffre non justifié : 15:55</li></ul></details><button class="ecouter" type="button">Écouter</button></div><div class="msg user">Un taxi de l'aéroport de Carthage à Sidi Bou Saïd à 23h, le chauffeur demande 40 dinars</div><div class="msg assistant"><details class="outils" open=""><summary>Vérifié dans la base : 1 recherche</summary><ul class="recherches"><li>Course de taxi : aéroport Tunis-Carthage → TUN-004</li></ul></details><section class="trajet taxi" aria-label="Simulateur de taxi" data-reglage="23,0,0"><div class="trajet-tete"><strong>21,516 DT</strong><span>taxi jaune au compteur · 16 à 21 min · tarif de nuit · départ aéroport</span></div><p class="trajet-parcours">Aéroport Tunis-Carthage → Sidi Bou Saïd · 16,5 km</p><div class="ligne"><label class="ligne">Départ à<select><option value="0">0 h</option><option value="1">1 h</option><option value="2">2 h</option><option value="3">3 h</option><option value="4">4 h</option><option value="5">5 h</option><option value="6">6 h</option><option value="7">7 h</option><option value="8">8 h</option><option value="9">9 h</option><option value="10">10 h</option><option value="11">11 h</option><option value="12">12 h</option><option value="13">13 h</option><option value="14">14 h</option><option value="15">15 h</option><option value="16">16 h</option><option value="17">17 h</option><option value="18">18 h</option><option value="19">19 h</option><option value="20">20 h</option><option value="21">21 h</option><option value="22">22 h</option><option value="23">23 h</option></select></label><label class="ligne">Bagages de plus de 10 kg<input type="number" min="0" max="9" value="0"></label></div><table><tr><th>Taxi</th><th>Prix au compteur</th></tr><tr><td>Taxi individuel (jaune)</td><td>21,171 DT – 22,068 DT</td></tr><tr><td>Taxi touristique</td><td>31,200 DT – 32,250 DT</td></tr><tr><td>Taxi touristique climatisé</td><td>32,980 DT – 34,100 DT</td></tr></table><div class="ligne"><label for="taxi-demande-1">Prix demandé par le chauffeur</label><input type="text" inputmode="decimal" autocomplete="off" id="taxi-demande-1" placeholder="en DT" value="40"><select aria-label="Taxi utilisé"><option value="0">Taxi jaune</option><option value="1">Taxi touristique</option><option value="2">Touristique climatisé</option></select></div><div aria-live="polite"><div class="verdict abus"><strong>Abus probable</strong><span>40,000 DT demandés pour un compteur attendu entre 21,171 DT et 22,068 DT : exigez le compteur ou changez de taxi.</span></div></div><p class="petit">Par place, s'il existe une ligne : taxi collectif 1,650 DT, transport rural 1,421 DT. Louage : tarif non disponible pour ce trajet.</p><ul><li>Le compteur doit être allumé dès le départ : il affiche 0,900 DT dans un taxi jaune (1,350 DT en taxi touristique).</li><li>Depuis la station de taxis de l'aéroport, le compteur démarre à 4,500 DT : c'est normal. Un prix fixe annoncé sans compteur est en général bien plus cher.</li><li>Tarif de nuit en cours (+50 %, de 21 h à 5 h) : il est légal à cette heure.</li><li>Les bagages ne se paient (1 DT par pièce) qu'au-delà de 10 kg.</li><li>Le taxi touristique est plus cher que le taxi jaune : le jaune suffit pour une course en ville.</li><li>Suivez le trajet sur une carte : un détour se voit tout de suite.</li></ul><p class="petit">Prix calculés avec le barème officiel des taxis communiqué pour le projet (date à confirmer). Circulation estimée selon l'heure, sans trafic en direct.</p></section><p>Concernant votre demande de taxi de l'aéroport de Carthage à Sidi Bou Saïd à 23h, le chauffeur demandant 40 dinars :</p>
+<p>L'estimation du prix pour ce trajet en taxi individuel (jaune) se situe entre <strong>21,171 DT et 22,068 DT</strong>. Le prix de 40,000 DT est un abus probable, car le tarif réel du compteur est bien plus bas. Il est conseillé d'allumer le compteur dès le départ pour garantir un tarif juste. De plus, le tarif de nuit (de 21h à 5h) est légal, et les bagages au-delà de 10 kg sont facturés séparément.</p>
+<p>La fiche pratique de transport indique que le compteur doit être allumé dès le départ, car un prix fixe annoncé sans compteur est généralement bien plus cher.</p>
+<p>Le lien de la fiche pratique est : <a href="https://destination-tunis.fr/se-deplacer/principe-fonctionnement-louage-tunisie/">https://destination-tunis.fr/se-deplacer/principe-fonctionnement-louage-tunisie/</a></p>
+<details class="xai" open=""><summary>Pourquoi cette réponse ? Explicabilité et métriques</summary><h4>1. Explicabilité (XAI)</h4><p>Intentions détectées dans le message : infos_transport, taxi.</p><ul><li>simulateur de taxi — lancé par application (le message parle de taxi) · source : barème officiel des taxis, itinéraire OSRM · réussi</li></ul><p>Origine des chiffres de la réponse :</p><ul><li>40 dinars → simulateur de taxi</li><li>21,171 DT → simulateur de taxi</li><li>22,068 DT → simulateur de taxi</li><li>40,000 DT → simulateur de taxi</li><li>10 → simulateur de taxi</li></ul><h4>2. Métriques de retrieval</h4><div class="mesures"><div class="mesure"><strong>0</strong><span>documents retrouvés</span></div><div class="mesure"><strong>—</strong><span>score maximal</span></div><div class="mesure"><strong>—</strong><span>score moyen</span></div><div class="mesure"><strong>—</strong><span>au-dessus du seuil (0.1)</span></div><div class="mesure"><strong class="ok">1 / 1</strong><span>recherches exactes réussies</span></div></div><h4>3. Métriques de génération</h4><div class="mesures"><div class="mesure"><strong class="ok">100 %</strong><span>fidélité : 5 chiffre(s) justifié(s) sur 5</span></div><div class="mesure"><strong class="ok">0</strong><span>lieu(x) cité(s) hors des résultats</span></div><div class="mesure"><strong>—</strong><span>documents repris dans la réponse</span></div><div class="mesure"><strong>0.47</strong><span>pertinence question / réponse</span></div></div></details><button class="ecouter" type="button">Écouter</button></div><div class="msg user">Comment aller du Bardo à Sidi Bou Saïd en métro ?</div><div class="msg assistant"><details class="outils" open=""><summary>Vérifié dans la base : 2 recherches</summary><ul class="recherches"><li>Fiches pratiques de transport : 2 résultats</li><li>Trajet en transport en commun</li></ul></details><section class="trajet" aria-label="Trajet en transport en commun"><div class="trajet-tete"><strong>76 min</strong><span>durée estimée · 1 correspondance</span></div><p class="trajet-parcours">Musée national du Bardo → Sidi Bou Saïd</p><ol><li><span class="badge" style="background: rgb(71, 86, 107);">À pied</span><div><strong>Musée national du Bardo → Station Le Bardo</strong><span class="detail">330 m · 4 min</span></div></li><li><span class="badge" style="background: rgb(21, 101, 192);">Métro 4</span><div><strong>Le Bardo → Tunis Marine</strong><span class="detail">Direction Tunis Marine · 9 arrêts · 23 min</span><details open=""><summary>Arrêts traversés</summary><div>Boulevard 20 Mars · Bouchoucha · Bab Saadoun · Bab El Assel · Bab El Khadra · Place de la République · Ibn Rachiq · Farhat Hached</div></details></div></li><li><span class="badge" style="background: rgb(71, 86, 107);">Changer</span><div><strong>Correspondance vers TGM</strong><span class="detail">À Tunis Marine · 110 m à pied, attente comprise · 6 min</span></div></li><li><span class="badge" style="background: rgb(173, 20, 87);">TGM</span><div><strong>Tunis Marine → Sidi Bou Saïd</strong><span class="detail">Direction La Marsa Plage · 14 arrêts · 36 min</span><details open=""><summary>Arrêts traversés</summary><div>Le Bac · La Goulette · La Goulette Neuve · La Goulette Casino · Khereddine · L'Aéroport · Le Kram · Carthage Salammbô · Carthage Byrsa · Carthage Dermech · Carthage Hannibal · Carthage Présidence · Carthage Amilcar</div></details></div></li><li><span class="badge" style="background: rgb(71, 86, 107);">À pied</span><div><strong>Station Sidi Bou Saïd → Sidi Bou Saïd</strong><span class="detail">50 m · 1 min</span></div></li></ol></section><p>Voici le trajet estimé en transport commun du Musée national du Bardo à Sidi Bou Saïd :</p>
+<p>Le trajet total estimé dure environ <strong>76 minutes</strong>, avec <strong>1 correspondance</strong>.</p>
+<p><strong>Étapes du trajet :</strong></p>
+<ol>
+<li><strong>Marche</strong> : De votre point de départ (Musée national du Bardo) à la station "Le Bardo" (distance : 330 mètres, durée estimée : 4 minutes).</li>
+<li><strong>Métro Léger</strong> : Prendre la ligne <strong>4</strong> en direction <strong>Tunis Marine</strong>. Il y a 9 arrêts, avec une durée estimée de 23 minutes. Les arrêts intermédiaires incluent Boulevard 20 Mars, Bouchoucha, Bab Saadoun, Bab El Assel, Bab El Khadra, Place de la République, Ibn Rachiq, et Farhat Hached.</li>
+<li><strong>Correspondance</strong> : À "Tunis Marine", il y a une correspondance vers la ligne <strong>TGM</strong>. Cette étape dure environ 6 minutes.</li>
+<li><strong>Train TGM</strong> : Prendre le train TGM en direction <strong>La Marsa Plage</strong>. Il y a 14 arrêts, avec une durée estimée de 36 minutes. Les arrêts intermédiaires incluent Le Bac, La Goulette, La Goulette Neuve, La Goulette Casino, Khereddine, L'Aéroport, Le Kram, Carthage Salammbô, Carthage Byrsa, Carthage Dermech, Carthage Hannibal, Carthage Présidence, Carthage Amilcar.</li>
+<li><strong>Marche</strong> : De la station de Sidi Bou Saïd à votre destination finale (distance : 50 mètres, durée estimée : 1 minute).</li>
+</ol>
+<p><strong>Conseils :</strong> Les durées sont estimées et ne reflètent pas les horaires réels de passage. Il est conseillé de prévoir une marge de temps pour les attentes entre les transports. Les bus ne sont pas couverts par ce trajet.</p>
+<p>Le lien de la fiche pratique est : <a href="https://destination-tunis.fr/se-deplacer/organiser-votre-traversee-en-ferry-vers-la-tunisie/">https://destination-tunis.fr/se-deplacer/organiser-votre-traversee-en-ferry-vers-la-tunisie/</a></p>
+<p>Souhaitez-vous que je vous propose un itinéraire pour une journée ou un séjour ?</p>
+<details class="xai" open=""><summary>Pourquoi cette réponse ? Explicabilité et métriques</summary><h4>1. Explicabilité (XAI)</h4><p>Intentions détectées dans le message : infos_transport, transport.</p><ul><li>fiches pratiques de transport — lancé par application (question pratique sur un transport) · source : fiches pratiques (destination-tunis.fr) et grilles Transtu · réussi, 2 résultat(s)</li><li>transport en commun — lancé par application (trajet en transport en commun demandé) · source : réseau métro, TGM et RFR OpenStreetMap · réussi</li></ul><p>Documents retrouvés, avec leur score et les mots de la question qui les ont fait remonter :</p><ul><li><span class="barre" style="width: 60px;"></span>Grille horaire officielle Transtu (bus/métro/TGM) : Station de Metro Tunis Marine — horaires hiver 2026-2027 · score 0.127 <span class="mot">metro</span></li><li><span class="barre" style="width: 57px;"></span>Comment organiser votre traversée en ferry vers la Tunisie — Comment organiser votre traversée en ferry vers la Tunisie · score 0.121 <span class="mot">aller</span></li></ul><p>Origine des chiffres de la réponse :</p><ul><li>76 min → transport en commun</li><li>330 → transport en commun</li><li>4 min → transport en commun</li><li>23 min → transport en commun</li><li>20 → transport en commun</li><li>6 min → transport en commun</li><li>14 → transport en commun</li><li>36 min → transport en commun</li><li>50 → transport en commun</li><li>1 min → transport en commun</li></ul><h4>2. Métriques de retrieval</h4><div class="mesures"><div class="mesure"><strong>2</strong><span>documents retrouvés</span></div><div class="mesure"><strong>0.127</strong><span>score maximal</span></div><div class="mesure"><strong>0.124</strong><span>score moyen</span></div><div class="mesure"><strong>100 %</strong><span>au-dessus du seuil (0.1)</span></div><div class="mesure"><strong class="ok">1 / 1</strong><span>recherches exactes réussies</span></div></div><h4>3. Métriques de génération</h4><div class="mesures"><div class="mesure"><strong class="ok">100 %</strong><span>fidélité : 10 chiffre(s) justifié(s) sur 10</span></div><div class="mesure"><strong class="ok">0</strong><span>lieu(x) cité(s) hors des résultats</span></div><div class="mesure"><strong>100 %</strong><span>documents repris dans la réponse</span></div><div class="mesure"><strong>0.29</strong><span>pertinence question / réponse</span></div></div></details><button class="ecouter" type="button">Écouter</button></div><div class="msg user">Propose un week-end de 2 jours autour de Tunis avec des sites antiques</div><div class="msg assistant"><details class="outils" open=""><summary>Vérifié dans la base : 3 recherches</summary><ul class="recherches"><li>Lieux en Nord-Est (histoire Tunis) : 5 résultats</li><li>Itinéraire de 2 jour(s) sur 2 sites</li><li>Hôtels du catalogue à Tunis : 5 résultats</li></ul></details><p>Je vous propose un week-end de 2 jours centré sur l'histoire et le patrimoine antique autour de Tunis, en utilisant les sites que j'ai trouvés :</p>
+<p><strong>Alternative 1 : Week-end Histoire Antique à Tunis et Carthage</strong></p>
+<p><strong>Jour 1 : Immersion dans l'Antiquité de Tunis</strong></p>
+<ul>
+<li><strong>Matin</strong> : Visite de la <strong>Médina de Tunis</strong> (3 heures de visite). Plongez dans les ruelles couvertes et découvrez l'atmosphère historique et culturelle de la vieille ville.</li>
+<li><strong>Après-midi</strong> : Visite du <strong>Musée national du Bardo</strong> (2,5 heures de visite). C'est un incontournable pour admirer les mosaïques romaines.</li>
+<li><strong>Soir</strong> : Dîner dans la Médina pour une expérience gastronomique locale.</li>
+</ul>
+<p><strong>Jour 2 : Exploration de Carthage et vestiges romains</strong></p>
+<ul>
+<li><strong>Matin</strong> : Excursion vers <strong>Carthage</strong> (4 heures de visite). Explorez les vestiges de la cité punique et romaine, les thermes d'Antonin et la colline de Byrsa.</li>
+<li><strong>Après-midi</strong> : Si le temps le permet, une visite plus approfondie du site archéologique de Carthage.</li>
+<li><strong>Soir</strong> : Retour à Tunis ou dîner dans une zone proche.</li>
+</ul>
+<p><strong>Note du planificateur</strong> : Le programme proposé tient en 1 jour, il vous laisse donc une journée complète de libre pour ajouter d'autres sites ou prévoir du temps de repos.</p>
+<p>Pour l'hébergement à Tunis, j'ai trouvé plusieurs options, dont des hôtels de gamme confort (comme Samarons à 575 TND/nuit) et des options haut de gamme.</p>
+<p>Quelle est votre préférence pour cet itinéraire, ou souhaitez-vous que j'ajoute une autre région ?</p>
+<details class="xai" open=""><summary>Pourquoi cette réponse ? Explicabilité et métriques</summary><h4>1. Explicabilité (XAI)</h4><ul><li>recherche de lieux — lancé par application (région, durée ou dates connues dans la mémoire du voyage) · source : base des 48 sites touristiques (lieux_tunisie.json), index TF-IDF · réussi, 5 résultat(s)</li><li>planification — lancé par application (région, durée ou dates connues dans la mémoire du voyage) · source : matrice des distances entre sites (matrice_distances.csv) · réussi</li><li>hôtels — lancé par application (région, durée ou dates connues dans la mémoire du voyage) · source : catalogue d'hôtels TunisieBooking (avril 2025) et OpenStreetMap · réussi, 5 résultat(s)</li></ul><p>Documents retrouvés, avec leur score et les mots de la question qui les ont fait remonter :</p><ul><li><span class="barre" style="width: 60px;"></span>Médina de Tunis · score 0.260 <span class="mot">histoire</span><span class="mot">tunis</span></li><li><span class="barre" style="width: 43px;"></span>Musée national du Bardo · score 0.187 <span class="mot">histoire</span><span class="mot">tunis</span></li><li><span class="barre" style="width: 32px;"></span>Site archéologique de Carthage · score 0.140 <span class="mot">histoire</span><span class="mot">tunis</span></li><li><span class="barre" style="width: 30px;"></span>Sidi Bou Saïd · score 0.128 <span class="mot">tunis</span></li><li><span class="barre" style="width: 15px;"></span>Temple des Eaux de Zaghouan · score 0.065 <span class="mot">histoire</span></li></ul><p>Origine des chiffres de la réponse :</p><ul><li>2 jours → recherche de lieux</li><li>3 h → recherche de lieux</li><li>2,5 h → recherche de lieux</li><li>4 h → recherche de lieux</li><li>1 jour → recherche de lieux</li><li>575 TND → hôtels</li></ul><h4>2. Métriques de retrieval</h4><div class="mesures"><div class="mesure"><strong>5</strong><span>documents retrouvés</span></div><div class="mesure"><strong>0.260</strong><span>score maximal</span></div><div class="mesure"><strong>0.156</strong><span>score moyen</span></div><div class="mesure"><strong>80 %</strong><span>au-dessus du seuil (0.1)</span></div><div class="mesure"><strong class="ok">1 / 1</strong><span>recherches exactes réussies</span></div></div><h4>3. Métriques de génération</h4><div class="mesures"><div class="mesure"><strong class="ok">100 %</strong><span>fidélité : 6 chiffre(s) justifié(s) sur 6</span></div><div class="mesure"><strong class="ok">0</strong><span>lieu(x) cité(s) hors des résultats</span></div><div class="mesure"><strong>60 %</strong><span>documents repris dans la réponse</span></div><div class="mesure"><strong>0.37</strong><span>pertinence question / réponse</span></div></div></details><button class="ecouter" type="button">Écouter</button></div><div class="msg user">Trouve-moi un hôtel à Djerba</div><div class="msg assistant"><details class="outils" open=""><summary>Vérifié dans la base : 3 recherches</summary><ul class="recherches"><li>Lieux en Sud-Est (histoire Djerba) : 6 résultats</li><li>Itinéraire de 2 jour(s) sur 2 sites</li><li>Hôtels du catalogue à Djerba : 5 résultats</li></ul></details><p>J'ai cherché des hôtels à Djerba. Voici quelques offres que j'ai trouvées, avec des prix indicatifs datant d'avril 2025 :</p>
+<ul>
+<li><strong>Zenon Club Djerba</strong> : Prix par nuit de 198.00 TND, gamme de prix économique, note indicative de 5.0.</li>
+<li><strong>Le Grand Hotel</strong> : Prix par nuit de 276.00 TND, gamme de prix économique, note indicative de 5.0.</li>
+<li><strong>TMK Marine Beach</strong> : Prix par nuit de 321.00 TND, gamme de prix économique, note indicative de 5.0.</li>
+<li><strong>Cedriana Djerba</strong> : Prix par nuit de 324.00 TND, gamme de prix économique, note indicative de 5.0.</li>
+<li><strong>Djerba Holiday Beach</strong> : Prix par nuit de 394.00 TND, gamme de prix moyen, note indicative de 5.0.</li>
+</ul>
+<p>Si vous avez des dates de séjour précises, je peux vous donner les prix exacts et la disponibilité du moment.</p>
+<p>Avez-vous des dates en tête pour votre séjour à Djerba ?</p>
+<details class="xai" open=""><summary>Pourquoi cette réponse ? Explicabilité et métriques</summary><h4>1. Explicabilité (XAI)</h4><ul><li>recherche de lieux — lancé par application (région, durée ou dates connues dans la mémoire du voyage) · source : base des 48 sites touristiques (lieux_tunisie.json), index TF-IDF · réussi, 6 résultat(s)</li><li>planification — lancé par application (région, durée ou dates connues dans la mémoire du voyage) · source : matrice des distances entre sites (matrice_distances.csv) · réussi</li><li>hôtels — lancé par application (région, durée ou dates connues dans la mémoire du voyage) · source : catalogue d'hôtels TunisieBooking (avril 2025) et OpenStreetMap · réussi, 5 résultat(s)</li></ul><p>Documents retrouvés, avec leur score et les mots de la question qui les ont fait remonter :</p><ul><li><span class="barre" style="width: 60px;"></span>Houmt Souk (Djerba) · score 0.245 <span class="mot">djerba</span></li><li><span class="barre" style="width: 55px;"></span>Guellala · score 0.226 <span class="mot">djerba</span></li><li><span class="barre" style="width: 52px;"></span>Djerbahood · score 0.213 <span class="mot">djerba</span></li><li><span class="barre" style="width: 18px;"></span>Ksar Ouled Soltane · score 0.075 <span class="mot">histoire</span></li><li><span class="barre" style="width: 17px;"></span>Synagogue de la Ghriba · score 0.071 <span class="mot">histoire</span></li><li><span class="barre" style="width: 9px;"></span>Chenini · score 0.037 </li></ul><p>Origine des chiffres de la réponse :</p><ul><li>198.00 TND → hôtels</li><li>5.0 → planification</li><li>276.00 TND → hôtels</li><li>5.0 → planification</li><li>321.00 TND → hôtels</li><li>5.0 → planification</li><li>324.00 TND → hôtels</li><li>5.0 → planification</li><li>394.00 TND → hôtels</li><li>5.0 → planification</li></ul><h4>2. Métriques de retrieval</h4><div class="mesures"><div class="mesure"><strong>6</strong><span>documents retrouvés</span></div><div class="mesure"><strong>0.245</strong><span>score maximal</span></div><div class="mesure"><strong>0.144</strong><span>score moyen</span></div><div class="mesure"><strong>50 %</strong><span>au-dessus du seuil (0.1)</span></div><div class="mesure"><strong class="ok">1 / 1</strong><span>recherches exactes réussies</span></div></div><h4>3. Métriques de génération</h4><div class="mesures"><div class="mesure"><strong class="ok">100 %</strong><span>fidélité : 10 chiffre(s) justifié(s) sur 10</span></div><div class="mesure"><strong class="ok">0</strong><span>lieu(x) cité(s) hors des résultats</span></div><div class="mesure"><strong>0 %</strong><span>documents repris dans la réponse</span></div><div class="mesure"><strong>0.37</strong><span>pertinence question / réponse</span></div></div></details><button class="ecouter" type="button">Écouter</button></div><div class="msg user">Combien font 300 euros en dinars tunisiens ?</div><div class="msg assistant"><details class="outils" open=""><summary>Vérifié dans la base : 1 recherche</summary><ul class="recherches"><li>Conversion 300 EUR → TND</li></ul></details><p>300 euros équivalent à <strong>1001.91 dinars tunisiens</strong> au taux de change du jour. Veuillez noter que ce taux est indicatif et que les taux réels appliqués par les bureaux de change peuvent varier en fonction de leur marge.</p>
+<details class="xai" open=""><summary>Pourquoi cette réponse ? Explicabilité et métriques</summary><h4>1. Explicabilité (XAI)</h4><p>Intentions détectées dans le message : devise.</p><ul><li>taux de change — lancé par application (le message demande une conversion de devises) · source : taux du jour ExchangeRate-API · réussi</li></ul><p>Origine des chiffres de la réponse :</p><ul><li>300 eur → taux de change</li><li>1001.91 dinars → taux de change</li></ul><h4>2. Métriques de retrieval</h4><div class="mesures"><div class="mesure"><strong>0</strong><span>documents retrouvés</span></div><div class="mesure"><strong>—</strong><span>score maximal</span></div><div class="mesure"><strong>—</strong><span>score moyen</span></div><div class="mesure"><strong>—</strong><span>au-dessus du seuil (0.1)</span></div><div class="mesure"><strong class="ok">1 / 1</strong><span>recherches exactes réussies</span></div></div><h4>3. Métriques de génération</h4><div class="mesures"><div class="mesure"><strong class="ok">100 %</strong><span>fidélité : 2 chiffre(s) justifié(s) sur 2</span></div><div class="mesure"><strong class="ok">0</strong><span>lieu(x) cité(s) hors des résultats</span></div><div class="mesure"><strong>—</strong><span>documents repris dans la réponse</span></div><div class="mesure"><strong>0.28</strong><span>pertinence question / réponse</span></div></div></details><button class="ecouter" type="button">Écouter</button></div><div class="msg user">louage de Hammamet à Bizerte</div><div class="msg assistant"><details class="outils" open=""><summary>Vérifié dans la base : 2 recherches</summary><ul class="recherches"><li>Tarif officiel du louage : Hammamet → Bizerte (non publié)</li><li>Fiches pratiques de transport : 4 résultats</li></ul></details><section class="trajet taxi" aria-label="Tarif officiel du louage"><div class="trajet-tete"><strong>Louage Hammamet → Bizerte</strong><span>aucun tarif officiel publié</span></div><p class="trajet-parcours">Pas de prix estimé : demandez le tarif affiché à la station de louage.</p></section><p>Concernant le louage de Hammamet à Bizerte :</p>
+<p>Il n'y a <strong>aucun tarif de louage publié</strong> entre Hammamet et Bizerte. Aucune estimation de prix n'est faite.</p>
+<p>Concernant les informations pratiques issues des fiches :</p>
+<ol>
+<li><strong>Principe et fonctionnement du louage</strong> : Il existe plusieurs gares de louage, chacune desservant une région spécifique. Pour le trajet entre Hammamet et Bizerte, il est possible que le trajet passe par une ville intermédiaire.</li>
+<li><strong>Tarifs</strong> : Les tarifs sont réglementés, et les utilisateurs sont considérés comme des "connaisseurs". Il n'y a pas d'arnaque sur le prix du trajet, mais les informations tarifaires disponibles sont anciennes.</li>
+<li><strong>Prix observés</strong> : Il est suggéré de partager les tarifs observés en laissant un commentaire, car les informations sont souvent mises à jour par la communauté.</li>
+</ol>
+<p>Le lien de la fiche pratique est : <a href="https://destination-tunis.fr/se-deplacer/principe-fonctionnement-louage-tunisie/">https://destination-tunis.fr/se-deplacer/principe-fonctionnement-louage-tunisie/</a></p>
+<details class="xai" open=""><summary>Pourquoi cette réponse ? Explicabilité et métriques</summary><h4>1. Explicabilité (XAI)</h4><p>Intentions détectées dans le message : infos_transport, louage.</p><ul><li>tarifs des louages — lancé par application (le message parle de louage) · source : tarifs officiels des louages (transport.tn) · réussi</li><li>fiches pratiques de transport — lancé par application (question pratique sur un transport) · source : fiches pratiques (destination-tunis.fr) et grilles Transtu · réussi, 4 résultat(s)</li></ul><p>Documents retrouvés, avec leur score et les mots de la question qui les ont fait remonter :</p><ul><li><span class="barre" style="width: 60px;"></span>Principe et fonctionnement du louage — Grandes villes · score 0.228 <span class="mot">louage</span><span class="mot">hammamet</span><span class="mot">bizerte</span></li><li><span class="barre" style="width: 55px;"></span>Principe et fonctionnement du louage — Tarifs · score 0.209 <span class="mot">louage</span></li><li><span class="barre" style="width: 44px;"></span>Principe et fonctionnement du louage — Tarif et prix observés · score 0.166 <span class="mot">louage</span></li><li><span class="barre" style="width: 39px;"></span>Principe et fonctionnement du louage — Les différents louages · score 0.150 <span class="mot">louage</span></li></ul><h4>2. Métriques de retrieval</h4><div class="mesures"><div class="mesure"><strong>4</strong><span>documents retrouvés</span></div><div class="mesure"><strong>0.228</strong><span>score maximal</span></div><div class="mesure"><strong>0.188</strong><span>score moyen</span></div><div class="mesure"><strong>100 %</strong><span>au-dessus du seuil (0.1)</span></div><div class="mesure"><strong class="ok">1 / 1</strong><span>recherches exactes réussies</span></div></div><h4>3. Métriques de génération</h4><div class="mesures"><div class="mesure"><strong>—</strong><span>fidélité : 0 chiffre(s) justifié(s) sur 0</span></div><div class="mesure"><strong class="ok">0</strong><span>lieu(x) cité(s) hors des résultats</span></div><div class="mesure"><strong>100 %</strong><span>documents repris dans la réponse</span></div><div class="mesure"><strong>0.40</strong><span>pertinence question / réponse</span></div></div></details><button class="ecouter" type="button">Écouter</button></div><div class="msg user">What should I see in Kairouan?</div><div class="msg assistant"><details class="outils" open=""><summary>Vérifié dans la base : 4 recherches</summary><ul class="recherches"><li>Lieux en Centre (histoire Kairouan) : 1 résultat</li><li>Lieux en Centre-Est (histoire Kairouan) : 4 résultats</li><li>Lieux en Centre-Ouest (histoire Kairouan) : 2 résultats</li><li>Hôtels du catalogue près de Kairouan : 5 résultats</li></ul></details><p>Here are some historical sites you should see in Kairouan, based on the search results:</p>
+<ul>
+<li><strong>Kairouan</strong>: This is the main attraction. It is a holy city and the first capital of Ifriqiya. Key sights include the <strong>Great Mosque of Okba</strong>, the <strong>Aghlabid pools</strong>, and the <strong>mausoleum of the Barbier</strong>. The medina is also a must-see for its historical atmosphere.</li>
+</ul>
+<p>If you are interested in expanding your historical scope, you could consider combining your visit with nearby historical sites in the region, such as:</p>
+<ul>
+<li><strong>Sousse</strong>: A fortified medina with a museum and mosaics.</li>
+<li><strong>Mahdia</strong>: An ancient Fatimid capital on a peninsula, featuring a coastal setting and historical structures.</li>
+<li><strong>Monastir</strong>: Features a fortified ribat facing the sea and a mausoleum.</li>
+<li><strong>El Jem</strong>: For a major Roman amphitheater, which is a remarkable piece of preserved history.</li>
+<li><strong>Sbeïtla</strong>: An ancient city with temples and an arch of triumph.</li>
+</ul>
+<p>Which of these sites interests you the most, or would you like me to help you build a specific itinerary around Kairouan?</p>
+<details class="xai" open=""><summary>Pourquoi cette réponse ? Explicabilité et métriques</summary><h4>1. Explicabilité (XAI)</h4><ul><li>recherche de lieux — lancé par application (région, durée ou dates connues dans la mémoire du voyage) · source : base des 48 sites touristiques (lieux_tunisie.json), index TF-IDF · réussi, 1 résultat(s)</li><li>recherche de lieux — lancé par application (région, durée ou dates connues dans la mémoire du voyage) · source : base des 48 sites touristiques (lieux_tunisie.json), index TF-IDF · réussi, 4 résultat(s)</li><li>recherche de lieux — lancé par application (région, durée ou dates connues dans la mémoire du voyage) · source : base des 48 sites touristiques (lieux_tunisie.json), index TF-IDF · réussi, 2 résultat(s)</li><li>hôtels — lancé par application (région, durée ou dates connues dans la mémoire du voyage) · source : catalogue d'hôtels TunisieBooking (avril 2025) et OpenStreetMap · réussi, 5 résultat(s)</li></ul><p>Documents retrouvés, avec leur score et les mots de la question qui les ont fait remonter :</p><ul><li><span class="barre" style="width: 60px;"></span>Kairouan · score 0.436 <span class="mot">histoire</span><span class="mot">kairouan</span></li><li><span class="barre" style="width: 9px;"></span>Médina de Sousse · score 0.066 <span class="mot">histoire</span></li><li><span class="barre" style="width: 9px;"></span>Sbeïtla · score 0.066 <span class="mot">histoire</span></li><li><span class="barre" style="width: 9px;"></span>Mahdia · score 0.064 <span class="mot">histoire</span></li><li><span class="barre" style="width: 8px;"></span>Makthar · score 0.060 <span class="mot">histoire</span></li><li><span class="barre" style="width: 7px;"></span>Ribat et médina de Monastir · score 0.054 <span class="mot">histoire</span></li><li><span class="barre" style="width: 7px;"></span>Amphithéâtre d'El Jem · score 0.053 <span class="mot">histoire</span></li></ul><h4>2. Métriques de retrieval</h4><div class="mesures"><div class="mesure"><strong>7</strong><span>documents retrouvés</span></div><div class="mesure"><strong>0.436</strong><span>score maximal</span></div><div class="mesure"><strong>0.114</strong><span>score moyen</span></div><div class="mesure"><strong>14 %</strong><span>au-dessus du seuil (0.1)</span></div><div class="mesure"><strong>0 / 0</strong><span>recherches exactes réussies</span></div></div><h4>3. Métriques de génération</h4><div class="mesures"><div class="mesure"><strong>—</strong><span>fidélité : 0 chiffre(s) justifié(s) sur 0</span></div><div class="mesure"><strong class="ok">0</strong><span>lieu(x) cité(s) hors des résultats</span></div><div class="mesure"><strong>71 %</strong><span>documents repris dans la réponse</span></div><div class="mesure"><strong>0.31</strong><span>pertinence question / réponse</span></div></div></details><button class="ecouter" type="button">Écouter</button></div><div class="msg user">Combien coûtent le lorage de Tunis à sauce ?<span class="compris">Compris : « Combien coûtent le louage de Tunis à Sousse ? »</span></div><div class="msg assistant"><details class="outils" open=""><summary>Vérifié dans la base : 2 recherches</summary><ul class="recherches"><li>Tarif officiel du louage : Tunis → Sousse : 1 résultat</li><li>Fiches pratiques de transport : 4 résultats</li></ul></details><section class="trajet taxi" aria-label="Tarif officiel du louage"><div class="trajet-tete"><strong>10,350 DT</strong><span>la place en louage</span></div><p class="trajet-parcours">Tunis → Sousse</p><p class="trajet-parcours">Source : <a href="https://www.transport.tn/uploads/tarif/Ariana.pdf" target="_blank" rel="noopener">tarif officiel, ministère du Transport (PDF Ariana)</a></p></section><p>Le prix officiel du louage de Tunis à Sousse est de <strong>10.35 DT</strong>.
+La source est : <a href="https://www.transport.tn/uploads/tarif/Ariana.pdf">https://www.transport.tn/uploads/tarif/Ariana.pdf</a>.</p>
+<p>Concernant les informations pratiques issues des fiches :</p>
+<ol>
+<li><strong>Principe et fonctionnement du louage</strong> : Les grands trajets impliquent souvent de passer par des villes moyennes. Il est mentionné que le trajet peut passer par Sousse et Gabès, ou d'autres villes selon le type de louage.</li>
+<li><strong>Gares</strong> : Chaque ville dispose de sa ou ses gares de louage. Il est facile de les trouver, car chaque Tunisien connaît l'emplacement de la gare de louage de sa ville.</li>
+</ol>
+<p>Le lien de la fiche pratique est : <a href="https://destination-tunis.fr/se-deplacer/principe-fonctionnement-louage-tunisie/">https://destination-tunis.fr/se-deplacer/principe-fonctionnement-louage-tunisie/</a></p>
+<details class="xai" open=""><summary>Pourquoi cette réponse ? Explicabilité et métriques</summary><h4>1. Explicabilité (XAI)</h4><p>Question dictée, noms corrigés après la transcription : « lorage » → louage, « sauce » → Sousse.</p><p>Intentions détectées dans le message : infos_transport, louage.</p><ul><li>tarifs des louages — lancé par application (le message parle de louage) · source : tarifs officiels des louages (transport.tn) · réussi, 1 résultat(s)</li><li>fiches pratiques de transport — lancé par application (question pratique sur un transport) · source : fiches pratiques (destination-tunis.fr) et grilles Transtu · réussi, 4 résultat(s)</li></ul><p>Documents retrouvés, avec leur score et les mots de la question qui les ont fait remonter :</p><ul><li><span class="barre" style="width: 60px;"></span>Principe et fonctionnement du louage — Grands trajets · score 0.214 <span class="mot">louage</span><span class="mot">sousse</span></li><li><span class="barre" style="width: 52px;"></span>Principe et fonctionnement du louage — Louage blanc à bande rouge · score 0.185 <span class="mot">louage</span><span class="mot">tunis</span><span class="mot">sousse</span></li><li><span class="barre" style="width: 50px;"></span>Principe et fonctionnement du louage — Gares · score 0.179 <span class="mot">louage</span><span class="mot">tunis</span></li><li><span class="barre" style="width: 47px;"></span>Principe et fonctionnement du louage — Grandes villes · score 0.168 <span class="mot">louage</span><span class="mot">tunis</span><span class="mot">sousse</span></li></ul><p>Origine des chiffres de la réponse :</p><ul><li>10.35 DT → tarifs des louages</li></ul><h4>2. Métriques de retrieval</h4><div class="mesures"><div class="mesure"><strong>4</strong><span>documents retrouvés</span></div><div class="mesure"><strong>0.214</strong><span>score maximal</span></div><div class="mesure"><strong>0.186</strong><span>score moyen</span></div><div class="mesure"><strong>100 %</strong><span>au-dessus du seuil (0.1)</span></div><div class="mesure"><strong class="ok">1 / 1</strong><span>recherches exactes réussies</span></div></div><h4>3. Métriques de génération</h4><div class="mesures"><div class="mesure"><strong class="ok">100 %</strong><span>fidélité : 1 chiffre(s) justifié(s) sur 1</span></div><div class="mesure"><strong class="ok">0</strong><span>lieu(x) cité(s) hors des résultats</span></div><div class="mesure"><strong>100 %</strong><span>documents repris dans la réponse</span></div><div class="mesure"><strong>0.31</strong><span>pertinence question / réponse</span></div></div></details><button class="ecouter" type="button" data-lecture="1">Arrêter la lecture</button></div></div>
+      <form class="saisie message" data-envoi="">
+        <label for="message" class="masque">Votre message</label>
+        <div id="pieces" class="pieces" hidden=""></div>
+        <input id="message" type="text" autocomplete="off" placeholder="Où voulez-vous aller ?" value="">
+        <input id="fichier" type="file" multiple="" hidden="" accept="image/*,.pdf,.txt,.csv,.json,.md,.gpx,.kml,.xml" value="">
+        <button type="button" class="micro" id="joindre" aria-label="Joindre des images ou des fichiers" title="Joindre une image ou un fichier"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l8-8"></path></svg></button>
+        <button type="button" class="micro" id="signer" aria-pressed="false" aria-controls="signes" aria-label="Parler en langue des signes (webcam)" title="Langue des signes"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"></path></svg></button>
+        <button type="button" class="micro" id="micro" aria-pressed="false" aria-label="Parler : démarrer ou arrêter l'enregistrement" title="Parler"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+        <button type="submit">Envoyer</button>
+      </form>
+      <div class="voix">
+        <label for="langue-voix">Langue parlée</label>
+        <select id="langue-voix">
+          <option value="french">Français</option>
+          <option value="arabic">العربية</option>
+          <option value="english">English</option>
+        </select>
+        <span id="etat-voix" aria-live="polite"></span>
+      </div>
+      <section id="signes" class="signes" hidden="" aria-label="Parler en langue des signes">
+        <div class="signes-video">
+          <video id="signes-video" playsinline="" muted="" hidden=""></video>
+          <canvas id="signes-trace" width="640" height="480" aria-label="Image de la webcam avec la main détectée"></canvas>
+        </div>
+        <div class="signes-cote">
+          <p class="signes-lettre"><strong id="signes-lettre">–</strong><small id="signes-confiance">Montrez un signe ASL</small></p>
+          <div id="signes-choix" class="ligne" aria-live="polite" aria-label="Signes proposés"></div>
+          <p id="signes-texte" class="signes-texte" aria-live="polite" aria-label="Texte signé"></p>
+          <div class="ligne">
+            <button type="button" id="signes-valider" class="principal">Ajouter le signe</button>
+            <button type="button" id="signes-espace">Espace</button>
+            <button type="button" id="signes-effacer">Effacer</button>
+          </div>
+          <div class="ligne">
+            <button type="button" id="signes-inserer" class="principal">Mettre dans le message</button>
+            <button type="button" id="signes-fermer">Fermer la caméra</button>
+          </div>
+          <label class="ligne case"><input type="checkbox" id="signes-auto" checked="" value="on"> Ajouter seul un signe reconnu avec assez de certitude</label>
+          <label class="ligne">Reconnaissance
+            <select id="signes-mode">
+              <option value="mots">Mots (voyage)</option>
+              <option value="lettres">Lettres, J et Z compris (mouvement)</option>
+              <option value="deux">Lettres : SignFrame + mes signes</option>
+              <option value="cnn">Lettres : SignFrame seul</option>
+              <option value="knn">Lettres : mes signes seuls</option>
+            </select>
+          </label>
+          <details open="">
+            <summary>Apprendre mes signes</summary>
+            <p class="aide">Si une lettre est mal reconnue, montrez-la ici quelques secondes : vos exemples, gardés dans ce navigateur, corrigent le modèle pour votre main.</p>
+            <div class="ligne">
+              <label for="signes-a-apprendre">Lettre</label>
+              <select id="signes-a-apprendre"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="K">K</option><option value="L">L</option><option value="M">M</option><option value="N">N</option><option value="O">O</option><option value="P">P</option><option value="Q">Q</option><option value="R">R</option><option value="S">S</option><option value="T">T</option><option value="U">U</option><option value="V">V</option><option value="W">W</option><option value="X">X</option><option value="Y">Y</option></select>
+              <button type="button" id="signes-enregistrer">Enregistrer (3 s)</button>
+              <button type="button" id="signes-oublier">Tout oublier</button>
+            </div>
+            <p id="signes-appris" class="aide"></p>
+          </details>
+          <p class="aide" id="signes-aide"></p>
+          <details open="">
+            <summary>Mots reconnus</summary>
+            <p class="aide" id="signes-vocabulaire">Chargement…</p>
+          </details>
+          <p class="aide">L'image reste dans votre navigateur.</p>
+        </div>
+      </section>
+    </div>
+    <aside aria-label="Carte de l'itinéraire">
+      <div id="carte-vide" hidden="">
+        <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1B4F9C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.900-7 11-7 11Z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>
+        <span>La carte de votre itinéraire s'affichera ici.</span>
+      </div>
+      <div id="carte" class="leaflet-container leaflet-touch leaflet-retina leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 16; transform: translate3d(266px, 456px, 0px) scale(0.0883883);"></div><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 19; transform: translate3d(0px, 0px, 0px) scale(0.707107);"><img alt="" src="https://tile.openstreetmap.org/8/135/100.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(200px, 47px, 0px); opacity: 1;"><img alt="" src="https://tile.openstreetmap.org/8/135/101.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(200px, 303px, 0px); opacity: 1;"><img alt="" src="https://tile.openstreetmap.org/8/134/100.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-56px, 47px, 0px); opacity: 1;"><img alt="" src="https://tile.openstreetmap.org/8/136/100.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(456px, 47px, 0px); opacity: 1;"><img alt="" src="https://tile.openstreetmap.org/8/134/101.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-56px, 303px, 0px); opacity: 1;"><img alt="" src="https://tile.openstreetmap.org/8/136/101.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(456px, 303px, 0px); opacity: 1;"><img alt="" src="https://tile.openstreetmap.org/8/135/99.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(200px, -209px, 0px); opacity: 1;"><img alt="" src="https://tile.openstreetmap.org/8/135/102.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(200px, 559px, 0px); opacity: 1;"><img alt="" src="https://tile.openstreetmap.org/8/134/99.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-56px, -209px, 0px); opacity: 1;"><img alt="" src="https://tile.openstreetmap.org/8/136/99.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(456px, -209px, 0px); opacity: 1;"><img alt="" src="https://tile.openstreetmap.org/8/134/102.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-56px, 559px, 0px); opacity: 1;"><img alt="" src="https://tile.openstreetmap.org/8/136/102.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(456px, 559px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"></div><div class="leaflet-pane leaflet-shadow-pane"></div><div class="leaflet-pane leaflet-marker-pane"><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Kairouan" tabindex="0" role="button" style="margin-left: -14px; margin-top: -14px; width: 28px; height: 28px; transform: translate3d(175px, 179px, 0px); z-index: 179;"><span class="pastille" style="background: rgb(27, 79, 156); color: rgb(255, 255, 255);">1</span></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Médina de Sousse" tabindex="0" role="button" style="margin-left: -14px; margin-top: -14px; width: 28px; height: 28px; transform: translate3d(244px, 156px, 0px); z-index: 156;"><span class="pastille" style="background: rgb(27, 79, 156); color: rgb(255, 255, 255);">2</span></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Mahdia" tabindex="0" role="button" style="margin-left: -14px; margin-top: -14px; width: 28px; height: 28px; transform: translate3d(299px, 207px, 0px); z-index: 207;"><span class="pastille" style="background: rgb(27, 79, 156); color: rgb(255, 255, 255);">3</span></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Ribat et médina de Monastir" tabindex="0" role="button" style="margin-left: -14px; margin-top: -14px; width: 28px; height: 28px; transform: translate3d(269px, 164px, 0px); z-index: 164;"><span class="pastille" style="background: rgb(27, 79, 156); color: rgb(255, 255, 255);">4</span></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Amphithéâtre d'El Jem" tabindex="0" role="button" style="margin-left: -14px; margin-top: -14px; width: 28px; height: 28px; transform: translate3d(253px, 240px, 0px); z-index: 240;"><span class="pastille" style="background: rgb(27, 79, 156); color: rgb(255, 255, 255);">5</span></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Sbeïtla" tabindex="0" role="button" style="margin-left: -14px; margin-top: -14px; width: 28px; height: 28px; transform: translate3d(48px, 249px, 0px); z-index: 249;"><span class="pastille" style="background: rgb(27, 79, 156); color: rgb(255, 255, 255);">6</span></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Makthar" tabindex="0" role="button" style="margin-left: -14px; margin-top: -14px; width: 28px; height: 28px; transform: translate3d(59px, 151px, 0px); z-index: 151;"><span class="pastille" style="background: rgb(27, 79, 156); color: rgb(255, 255, 255);">7</span></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Dar Hassine Allani" tabindex="0" role="button" style="margin-left: -14px; margin-top: -14px; width: 28px; height: 28px; transform: translate3d(175px, 179px, 0px); z-index: 179;"><span class="pastille" style="background: rgb(227, 167, 47); color: rgb(16, 35, 63);">H</span></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Hotel La Kasbah" tabindex="0" role="button" style="margin-left: -14px; margin-top: -14px; width: 28px; height: 28px; transform: translate3d(174px, 179px, 0px); z-index: 179;"><span class="pastille" style="background: rgb(227, 167, 47); color: rgb(16, 35, 63);">H</span></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="فندق القصبة" tabindex="0" role="button" style="margin-left: -14px; margin-top: -14px; width: 28px; height: 28px; transform: translate3d(175px, 179px, 0px); z-index: 179;"><span class="pastille" style="background: rgb(227, 167, 47); color: rgb(16, 35, 63);">H</span></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="فندق كنتيننتال" tabindex="0" role="button" style="margin-left: -14px; margin-top: -14px; width: 28px; height: 28px; transform: translate3d(174px, 178px, 0px); z-index: 178;"><span class="pastille" style="background: rgb(227, 167, 47); color: rgb(16, 35, 63);">H</span></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Hôtel Sabra" tabindex="0" role="button" style="margin-left: -14px; margin-top: -14px; width: 28px; height: 28px; transform: translate3d(175px, 180px, 0px); z-index: 180;"><span class="pastille" style="background: rgb(227, 167, 47); color: rgb(16, 35, 63);">H</span></div></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(24469.6px, 18269.1px, 0px) scale(90.5097);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"><div class="leaflet-control-zoom leaflet-bar leaflet-control"><a class="leaflet-control-zoom-in" href="#" title="Zoom in" role="button" aria-label="Zoom in" aria-disabled="false"><span aria-hidden="true">+</span></a><a class="leaflet-control-zoom-out" href="#" title="Zoom out" role="button" aria-label="Zoom out" aria-disabled="false"><span aria-hidden="true">−</span></a></div></div><div class="leaflet-top leaflet-right"><div class="leaflet-control-layers leaflet-control" aria-haspopup="true"><a class="leaflet-control-layers-toggle" href="#" title="Layers" role="button"></a><section class="leaflet-control-layers-list"><div class="leaflet-control-layers-base"><label><span><input type="radio" class="leaflet-control-layers-selector" name="leaflet-base-layers_25" checked="checked" value="on"><span> Plan</span></span></label><label><span><input type="radio" class="leaflet-control-layers-selector" name="leaflet-base-layers_25" value="on"><span> Relief (randonnée)</span></span></label></div><div class="leaflet-control-layers-separator" style="display: none;"></div><div class="leaflet-control-layers-overlays"></div></section></div></div><div class="leaflet-bottom leaflet-left"><div class="leaflet-control-scale leaflet-control"><div class="leaflet-control-scale-line" style="width: 71px;">50 km</div></div></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a> <span aria-hidden="true">|</span> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div></div></div></div>
+      <div class="chiffres" id="chiffres">
+        <div><p id="l-1">Lieux trouvés</p><strong id="c-km">7</strong></div>
+        <div><p id="l-2">Hôtels</p><strong id="c-duree">5</strong></div>
+        <div><p id="l-3">Itinéraire</p><strong id="c-etapes">à venir</strong></div>
+      </div>
+      <p id="carte-info">Lieux (numérotés) et hôtels (H) trouvés pour votre demande.</p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer id="sources">
+  <div class="page">
+    <div><p class="nom">Tunisie, pas à pas</p><p>48 sites dans 10 régions, 223 hôtels avec prix, 1 370 restaurants</p></div>
+    <div>
+      <p>Cartes, restaurants, métro, TGM et RFR : © contributeurs OpenStreetMap ; tracés routiers OSRM.</p>
+      <p>Taux de change : <a href="https://www.exchangerate-api.com" style="color: inherit">Rates By Exchange Rate API</a> ; monnaies par pays : REST Countries.</p>
+      <p>Louages : tarifs officiels du ministère du Transport (transport.tn) ; trains : horaires SNCFT relevés pour le 1er décembre 2026 ; grilles horaires Transtu ; fiches pratiques : destination-tunis.fr.</p>
+      <p>Prix des hôtels : en direct via Xotelo (source TripAdvisor) ; à défaut TunisieBooking, avril 2025.</p>
+      <p>Voix : Whisper (reconnaissance) et Piper (synthèse), modèles open source exécutés dans votre navigateur. Lecture des PDF : pdf.js (Mozilla).</p>
+      <p>Langue des signes : MediaPipe (Google, Apache 2.0), modèle entraîné pour ce projet sur <a href="https://huggingface.co/datasets/ZahidYasinMittha/American-Sign-Language-Dataset" style="color: inherit">American Sign Language Dataset</a> (Z. Y. Mittha), et modèle de lettres <a href="https://github.com/tayyabastack/signframe-ai" style="color: inherit">SignFrame AI</a> (T. Ilyas), exécutés dans votre navigateur.</p>
+      <p>Réponses rédigées par gemma-4-E2B-it en local + MTP à partir de la base ; distances et durées estimées, sans horaires réels.</p>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Chatbot tourisme Tunisie : architecture et choix techniques</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1d1d1b; font-size: 10.5pt; line-height: 1.4; margin: 0; }
+  h1 { font-size: 15pt; margin: 0 0 2px; }
+  .sous-titre { color: #5a5a55; margin: 0 0 12px; }
+  h2 { font-size: 12pt; margin: 14px 0 6px; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #222; padding: 5px 7px; vertical-align: top; text-align: left; }
+  th { font-weight: 700; }
+  td:first-child { width: 22%; }
+  tr { break-inside: avoid; }
+  .saut { break-before: page; }
+  .note { color: #5a5a55; font-size: 9pt; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<h1>Assistant de voyage pour la Tunisie : chatbot RAG agentique</h1>
+<p class="sous-titre">Architecture et choix techniques. Composants open source et API gratuites ; Gemma exécuté en local, sans fine-tuning.</p>
+
+<h2>1. Architecture</h2>
+<svg viewBox="0 0 760 684" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma de l'architecture du chatbot">
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a8a85"/>
+    </marker>
+    <style>
+      .v rect { fill: #EFEEFC; stroke: #AEA8EA; }
+      .v .t { fill: #3C3489; }
+      .g rect { fill: #E3F4EE; stroke: #9CD1BC; }
+      .g .t { fill: #1F6B50; }
+      .b rect { fill: #F2EFE8; stroke: #D3CEC2; }
+      .b .t { fill: #3a3a36; }
+      .t { font-size: 13px; font-weight: 600; text-anchor: middle; }
+      .s { font-size: 10.5px; text-anchor: middle; fill: #5d5d58; }
+      .v .s { fill: #5B53B0; } .g .s { fill: #2F7D60; }
+      .l { stroke: #8a8a85; stroke-width: 1.3; fill: none; marker-end: url(#f); }
+      .l2 { stroke: #8a8a85; stroke-width: 1.3; fill: none; marker-end: url(#f); marker-start: url(#f); }
+    </style>
+  </defs>
+
+  <!-- Entrées -->
+  <g class="v">
+    <rect x="15" y="10" width="172" height="52" rx="7"/><text class="t" x="101" y="31">Texte</text><text class="s" x="101" y="49">français, anglais, arabe</text>
+    <rect x="201" y="10" width="172" height="52" rx="7"/><text class="t" x="287" y="31">Voix</text><text class="s" x="287" y="49">Whisper-base, navigateur</text>
+    <rect x="387" y="10" width="172" height="52" rx="7"/><text class="t" x="473" y="31">Langue des signes</text><text class="s" x="473" y="49">webcam, MediaPipe + CNN 1D</text>
+    <rect x="573" y="10" width="172" height="52" rx="7"/><text class="t" x="659" y="31">Images et PDF</text><text class="s" x="659" y="49">vision Gemma, pdf.js</text>
+  </g>
+  <path class="l" d="M101 62 L300 104"/><path class="l" d="M287 62 L350 104"/><path class="l" d="M473 62 L410 104"/><path class="l" d="M659 62 L460 104"/>
+
+  <!-- Interface et serveur -->
+  <g class="v">
+    <rect x="130" y="106" width="500" height="52" rx="7"/>
+    <text class="t" x="380" y="127">Interface web et serveur</text>
+    <text class="s" x="380" y="145">index.html + Leaflet · serveur Python (http.server) · réponse en flux NDJSON</text>
+  </g>
+  <path class="l" d="M380 158 L380 186"/>
+
+  <!-- Mémoire et recherches automatiques -->
+  <g class="v">
+    <rect x="80" y="188" width="280" height="52" rx="7"/>
+    <text class="t" x="220" y="209">Mémoire et intentions</text>
+    <text class="s" x="220" y="227">état du voyage, regex, alias de villes, langue</text>
+    <rect x="400" y="188" width="280" height="52" rx="7"/>
+    <text class="t" x="540" y="209">Recherches automatiques</text>
+    <text class="s" x="540" y="227">outils lancés avant le modèle + directives</text>
+  </g>
+  <path class="l" d="M360 214 L398 214"/>
+  <path class="l" d="M540 240 L460 278"/><path class="l" d="M220 240 L300 278"/>
+
+  <!-- Agent -->
+  <g class="g">
+    <rect x="130" y="280" width="500" height="58" rx="7" style="stroke:#2F7D60; stroke-width:2"/>
+    <text class="t" x="380" y="303">Agent : boucle d'appels d'outils (14 outils)</text>
+    <text class="s" x="380" y="322">Gemma 4 E2B en local, 4 bits + décodage MTP · repli : API Gemini (Gemma 4 31B)</text>
+  </g>
+  <path class="l2" d="M250 338 L135 384"/><path class="l2" d="M380 338 L380 384"/><path class="l2" d="M510 338 L625 384"/>
+
+  <!-- Outils -->
+  <g class="g">
+    <rect x="15" y="386" width="230" height="52" rx="7"/>
+    <text class="t" x="130" y="407">Retrieval TF-IDF</text>
+    <text class="s" x="130" y="425">n-grammes de caractères, cosinus</text>
+    <rect x="265" y="386" width="230" height="52" rx="7"/>
+    <text class="t" x="380" y="407">Recherches exactes</text>
+    <text class="s" x="380" y="425">louages, trains, taxi, itinéraires</text>
+    <rect x="515" y="386" width="230" height="52" rx="7"/>
+    <text class="t" x="630" y="407">API gratuites</text>
+    <text class="s" x="630" y="425">OSRM, Nominatim, Xotelo, taux de change</text>
+  </g>
+  <path class="l" d="M200 484 L150 440"/><path class="l" d="M380 484 L380 440"/>
+
+  <!-- Données -->
+  <g class="b">
+    <rect x="15" y="486" width="480" height="52" rx="7"/>
+    <text class="t" x="255" y="507">Base de connaissances</text>
+    <text class="s" x="255" y="525">48 sites · 223 hôtels · 1 370 restaurants · louages, horaires SNCFT, métro</text>
+  </g>
+
+  <!-- Sortie de l'agent, contournée par la gauche -->
+  <path class="l" d="M130 309 L6 309 L6 600 L60 600 L60 616"/>
+
+  <!-- Sorties -->
+  <g class="b">
+    <rect x="15" y="618" width="230" height="58" rx="7"/>
+    <text class="t" x="130" y="640">Réponse</text>
+    <text class="s" x="130" y="658">texte en flux, carte, fiches</text>
+    <rect x="265" y="618" width="230" height="58" rx="7"/>
+    <text class="t" x="380" y="640">Synthèse vocale</text>
+    <text class="s" x="380" y="658">Piper (fr, en, ar), navigateur</text>
+    <rect x="515" y="618" width="230" height="58" rx="7"/>
+    <text class="t" x="630" y="640">Explicabilité et métriques</text>
+    <text class="s" x="630" y="658">XAI · retrieval · génération</text>
+  </g>
+  <path class="l" d="M245 647 L263 647"/><path class="l" d="M495 647 L513 647"/>
+</svg>
+
+<h2 class="saut">2. Choix techniques</h2>
+<table>
+  <tr><th>Étape</th><th>Choix techniques</th></tr>
+  <tr><td>Type de système</td><td>RAG agentique : retrieval TF-IDF pour les textes, recherches exactes dans des tables pour les prix et les horaires, puis génération par Gemma à partir de ce contexte. Le modèle peut appeler lui-même 14 outils ; l'application lance les recherches évidentes avant lui.</td></tr>
+  <tr><td>Données</td><td>Jeu construit pour le projet : 48 sites touristiques (fiches et extraits), 223 hôtels fusionnés de plusieurs sources, 1 370 restaurants, matrice de distances entre sites. Transport : tarifs officiels des louages, horaires et gares SNCFT, 109 extraits de fiches pratiques, correspondance des noms arabe → français, réseau métro, TGM et RFR du Grand Tunis (OpenStreetMap). Lignes douteuses écartées (louages « à vérifier », trains de durée nulle).</td></tr>
+  <tr><td>Prétraitement du texte</td><td>Normalisation Unicode (NFKD, accents retirés, minuscules). Détection de la langue du message (français, anglais, arabe). Extraction d'intentions par expressions régulières (taxi, louage, train, devise, hôtel, itinéraire…). Villes : alias (Djerba → Houmt Souk, Carthage → Tunis), puis appariement approché difflib (seuil 0,88), noms arabes traduits en français.</td></tr>
+  <tr><td>Retrieval</td><td>TF-IDF sur n-grammes de caractères (analyseur char_wb, 2 à 5, tf sous-linéaire), similarité cosinus, seuil de pertinence 0,10 (scikit-learn). Fiches transport : 3 à 5 caractères, score corps 0,6 + titre 0,4, seuil 0,12, prix retirés des extraits. Pas d'embeddings neuronaux : corpus petit (~160 documents), noms propres et fautes d'orthographe mieux gérés par les n-grammes de caractères, aucun modèle supplémentaire.</td></tr>
+  <tr><td>Recherches exactes</td><td>Prix et horaires jamais générés par le modèle : tarifs officiels des louages (sens direct, sinon sens inverse signalé), horaires SNCFT filtrés par heure, taxi calculé au barème officiel en millimes (compteur, nuit +50 %, aéroport, bagages) avec alerte si le prix demandé est anormal.</td></tr>
+  <tr><td>Modèle de langage</td><td>Gemma 4 E2B-it (Apache 2.0) exécuté en local avec Transformers : quantification 4 bits (bitsandbytes) pour tenir dans 4 Go de VRAM, décodage spéculatif MTP avec le brouillon gemma-4-E2B-it-assistant (même texte, plus rapide), 1 024 tokens maximum. Repli possible : API Gemini gratuite (gemma-4-31b-it).</td></tr>
+  <tr><td>Adaptation du modèle</td><td>Pas de fine-tuning : Gemma est utilisé pré-entraîné ; la connaissance du domaine vient du RAG et des outils, le comportement des consignes système et des directives injectées. Raisons : données qui changent (prix, horaires) mises à jour par simple fichier, pas de chiffres « appris » puis déformés, chaque réponse traçable, matériel limité (4 Go de VRAM) et pas de jeu de questions-réponses annoté.</td></tr>
+  <tr><td>Agent</td><td>Boucle d'appels de fonctions (function calling). Directives injectées dans le contexte (« utilise ce prix exact », « aucun prix publié », « réponds en anglais »…). Historique limité aux 3 derniers échanges complets (les plus anciens réduits à question → réponse). Réponse en un seul passage, sans relance du modèle, pour taxi, louage, train et devises.</td></tr>
+  <tr><td>Outils et API</td><td>Sites, hôtels, restaurants, trajet, itinéraire de plusieurs jours (plus proche voisin puis amélioration 2-opt), transport en commun du Grand Tunis, taxi, louage, train, infos transport, conversion de devises, offres d'hôtels, location de voiture. API gratuites : OSRM (itinéraire routier), Nominatim (géocodage, limité à la Tunisie), Xotelo (prix d'hôtels en direct), open.er-api.com (taux) et REST Countries (monnaie d'un pays).</td></tr>
+  <tr><td>Entrées multimodales</td><td>Voix : Whisper-base (Transformers.js, dans le navigateur). Images : envoyées telles quelles à Gemma (multimodal). PDF : texte extrait par pdf.js. Langue des signes : points MediaPipe (mains et buste) puis classifieur ASL ci-dessous ; lettres isolées : CNN pré-entraîné de SignFrame AI, converti en JSON.</td></tr>
+  <tr><td>Modèle entraîné : langue des signes</td><td>Seul modèle appris par nous, de zéro. Données : American Sign Language Dataset (Hugging Face), 26 lettres et 97 mots de voyage ; points MediaPipe sur 32 images (2 × 21 points de main, 7 du buste) ; copies exactes et tournées retirées, quasi-copies regroupées d'un seul côté → 5 445 séquences, 123 classes. 226 caractéristiques par image (normalisées par les épaules, forme de la main relative au poignet). Augmentation : miroir, rotation, échelle, bruit, rythme, images perdues. Modèle : CNN 1D temporel, 3 blocs résiduels dilatés (1, 2, 4), BatchNorm, dropout, moyenne + max dans le temps. AdamW 2e-3, OneCycle, label smoothing 0,1, lots de 64, 100 époques fixes. Exporté en JSON et exécuté dans le navigateur.</td></tr>
+  <tr><td>Sortie</td><td>Texte diffusé au fil de l'eau (flux NDJSON). Carte Leaflet / OpenStreetMap avec tracé, taxi animé et compteur. Fiches louage, train, taxi et hôtels. Lecture à voix haute par Piper (fr_FR-siwis, en_US-hfc_female, ar_JO-kareem), dans le navigateur.</td></tr>
+  <tr><td>Explicabilité (XAI)</td><td>Panneau « Pourquoi cette réponse ? » sous chaque réponse : outils appelés (par l'application ou par le modèle, et pourquoi), documents retrouvés avec leur score et les mots en commun avec la question, origine de chaque chiffre cité.</td></tr>
+  <tr><td>Métriques de retrieval</td><td>Par réponse : nombre de documents, score maximal et moyen, part au-dessus du seuil, recherches exactes réussies. Hors ligne, sur des questions annotées : sites Hit@1 1,00, Hit@3 1,00, Rappel@5 1,00, MRR 1,00, nDCG@5 0,99 ; fiches transport Hit@1 1,00, Précision@3 0,93 ; recherches exactes 8/8.</td></tr>
+  <tr><td>Métriques de génération</td><td>Par réponse : fidélité des chiffres (justifiés par les outils), lieux cités hors des résultats (hallucinations), part des documents repris, pertinence question / réponse (cosinus TF-IDF). Sur 8 questions avec Gemma en local : exactitude 100 %, fidélité 99 %, 0 réponse avec un lieu inventé, 88 % des documents repris, 72 s par réponse en moyenne.</td></tr>
+  <tr><td>Métriques langue des signes</td><td>Validation croisée à 5 blocs : top-1 86 %, top-3 94 % (lettres 77 %, mots 87 %). Test « autre provenance » (entraînement sur une source de vidéos, test sur l'autre) : 66 %.</td></tr>
+</table>
+
+</body>
+</html>
